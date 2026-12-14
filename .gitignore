@@ -3,4 +3,6 @@ dist
 *.db
 *.db-*
 .env
-data/
+# local database files (embedded Postgres / old SQLite), never committed
+/server/data/
+/data/
