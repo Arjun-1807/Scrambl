@@ -96,6 +96,8 @@ export interface Settings {
   cubeColors: string[]; // U R F D L B
   bldMethod: "op" | "m2" | "3style";
   showFingertricks: boolean;
+  showTriggers: boolean;
+  trainPick: "smart" | "realistic" | "uniform";
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -115,6 +117,8 @@ export const DEFAULT_SETTINGS: Settings = {
   cubeColors: ["#ffffff", "#e53935", "#43a047", "#fdd835", "#fb8c00", "#1e63d6"],
   bldMethod: "m2",
   showFingertricks: false,
+  showTriggers: false,
+  trainPick: "smart",
 };
 
 export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {

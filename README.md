@@ -4,6 +4,12 @@ A speedcubing timer and trainer for you and a few friends. It combines csTimer's
 
 ## Features
 
+**Learn (for beginners)**
+- A layer-by-layer beginner method in 7 steps, with goal pictures, the few algorithms you need, memory tips and 3D "show me" playback.
+- Guided solve: any scramble (random or pasted) is solved step by step the way the tutorial teaches, with a plain-language reason for every move and a 3D cube that follows along.
+- Step practice: positions where the earlier steps are already solved, so you can drill one step at a time, with a timer and per-step stats.
+- An interactive notation reference and a learning path from first solve to full CFOP, which tracks your OLL/PLL progress.
+
 **Timer**
 - Hold-to-start timer (space or touch), with a configurable hold delay.
 - WCA inspection, including voice alerts at 8 s and 12 s. Going over 15 s adds +2; over 17 s is a DNF.
@@ -29,6 +35,8 @@ A speedcubing timer and trainer for you and a few friends. It combines csTimer's
 - **Recap**: every selected case once, then a "Round complete" screen with options to repeat the slowest cases or those slower than your mean.
 - **Recognition**: see the case image, name it, and track recognition time.
 - Presets for 2-look OLL and 2-look PLL.
+- Hide cases you don't plan to learn, show algs grouped into triggers like (R U R' U'), and see how often each case comes up in real solves.
+- Case choice while training: smart (slow and new cases more often), realistic (as often as in real solves) or uniform. → shows the hint and ← hides it.
 
 **Solver-powered trainers**
 - **Cross**: choose the cross color(s) and an exact optimal length from 1 to 8 moves. A planning timer runs while you inspect. Afterwards you see every optimal solution, an optimal-cross comparison across all six colors, and optionally the best XCross for each slot.
@@ -78,6 +86,7 @@ Other useful commands:
 ```bash
 npm test                                   # verify OLL/PLL data (case uniqueness, F2L preserved)
 node web/scripts/test-plan.ts              # simulate thousands of BLD solves for each method
+node web/scripts/test-beginner.ts          # simulate the beginner-method solver (N=… env var)
 node web/scripts/gen-all.ts [f2l|zbll]     # regenerate F2L/ZBLL data
 node web/scripts/gen-comms.ts              # regenerate BLD comms/setups
 node web/scripts/gen-pairs.ts              # regenerate letter-pair word suggestions

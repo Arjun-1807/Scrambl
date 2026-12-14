@@ -22,3 +22,9 @@ cubing.js provides WCA scrambles, the 3x3 solver and the 2D/3D players. Smart cu
 ## Status (2026-12-14)
 All phases A–E done. Browser-tested: timer (+inspection), sessions, stats, settings, OLL/PLL/F2L/ZBLL pages, custom alg validation, train mode, cross & F2L trainers, all BLD tabs, mobile layouts. Docker image built and smoke-tested.
 Ideas for later: nicer ZBLL algs, Roux/CMLL/COLL alg sets in the trainer, more puzzle-specific stats.
+
+## 2026-12-14 (later): Learn section + jperm-inspired trainer features
+- web/src/learn/: rule-based beginner solver (beginner.ts, tested 100% via scripts/test-beginner.ts), guide, guided solve, step practice, notation, learning path. Route /learn.
+- Alg trainer: hide cases (kv hidden:<set>), trigger brackets (settings.showTriggers, trainer/triggers.ts), case frequency (sets.ts caseFrequency), pick modes (settings.trainPick), arrow-key hints.
+- Fingertricks: trainer/fingertricks.ts engine + FingertrickPanel + /trainer/fingertricks.
+- Ideas not done yet: 2x2 beginner/CLL/EG sets, COLL alg set, 4x4 parity guide.

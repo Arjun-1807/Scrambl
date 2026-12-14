@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
-import { SET_MAP, type AlgCase, algSolvesCase } from "./sets";
+import { SET_MAP, type AlgCase, type AlgSet, algSolvesCase, caseFrequency } from "./sets";
+import { bracketTriggers } from "./triggers";
+import { useKVValue, useSettings } from "../lib/store";
 import CaseImage from "./CaseImage";
 import { useCaseProgress, useSelection, useResults, defaultAlg, type Status } from "./progress";
 import TrainSession, { type TrainMode } from "./TrainSession";
@@ -24,19 +26,25 @@ export default function AlgSetPage() {
   const [openCase, setOpenCase] = useState<AlgCase | null>(null);
   const [session, setSession] = useState<TrainMode | null>(null);
   const [bulkOpen, setBulkOpen] = useState(false);
+  const [hiddenList, setHidden] = useKVValue<string[]>(`hidden:${setId}`, []);
+  const [showHidden, setShowHidden] = useState(false);
+  const [settings, setSettings] = useSettings();
+  const fa = (a: string) => (settings.showTriggers ? bracketTriggers(a) : a);
 
   const groups = useMemo(() => (set ? [...new Set(set.cases.map((c) => c.group.split(" · ")[0]))] : []), [set]);
   if (!set) return <Navigate to="/trainer" />;
 
   const sel = new Set(selection);
+  const hidden = new Set(hiddenList);
   const visible = set.cases.filter(
-    (c) => (group === "all" || c.group.split(" · ")[0] === group) && (statusFilter === "all" || (progress[c.id]?.status ?? "unknown") === statusFilter),
+    (c) => (showHidden || !hidden.has(c.id)) && (group === "all" || c.group.split(" · ")[0] === group) && (statusFilter === "all" || (progress[c.id]?.status ?? "unknown") === statusFilter),
   );
   const toggle = (id: string) => setSelection(sel.has(id) ? selection.filter((x) => x !== id) : [...selection, id]);
   const setStatus = (id: string, status: Status) => setProgress((p) => ({ ...p, [id]: { ...p[id], status } }));
   const counts = { learned: 0, learning: 0, unknown: 0 };
   set.cases.forEach((c) => counts[progress[c.id]?.status ?? "unknown"]++);
-  const selectedIds = set.cases.filter((c) => sel.has(c.id)).map((c) => c.id);
+  const selectedIds = set.cases.filter((c) => sel.has(c.id) && !hidden.has(c.id)).map((c) => c.id);
+  const toggleHidden = (id: string) => setHidden(hidden.has(id) ? hiddenList.filter((x) => x !== id) : [...hiddenList, id]);
 
   // group cases for display
   const byGroup = new Map<string, AlgCase[]>();
@@ -122,6 +130,13 @@ export default function AlgSetPage() {
             {s === "all" ? "Any status" : s === "unknown" ? "New" : s[0].toUpperCase() + s.slice(1)}
           </button>
         ))}
+        <span className="mx-2 text-line">|</span>
+        <button className={`chip ${showHidden ? "chip-on" : ""}`} onClick={() => setShowHidden(!showHidden)} title="Cases you hid because you don't plan to learn them">
+          {showHidden ? "Showing" : "Show"} hidden ({hiddenList.length})
+        </button>
+        <button className={`chip ${settings.showTriggers ? "chip-on" : ""}`} onClick={() => setSettings({ showTriggers: !settings.showTriggers })} title="Group algs into triggers like (R U R' U')">
+          (triggers)
+        </button>
       </div>
 
       {[...byGroup.entries()].map(([g, cases]) => (
@@ -140,25 +155,37 @@ export default function AlgSetPage() {
               return (
                 <div
                   key={c.id}
-                  className={`card p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-colors relative ${on ? "!border-accent bg-accent/5" : "hover:border-[#39405a]"}`}
+                  className={`card p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-colors relative ${hidden.has(c.id) ? "opacity-40" : ""} ${on ? "!border-accent bg-accent/5" : "hover:border-[#39405a]"}`}
                   onClick={() => toggle(c.id)}
                 >
                   <span className={`absolute top-2 left-2 w-2 h-2 rounded-full ${STATUS_COLOR[st]}`} />
                   <input type="checkbox" readOnly checked={on} className="absolute top-2 right-2 accent-[var(--color-accent)]" />
                   <CaseImage set={set} c={c} size={set.view === "f2l" ? 92 : 84} />
                   <div className="text-sm font-medium">{c.name}</div>
-                  <div className="font-mono text-[10.5px] text-muted text-center leading-snug line-clamp-2 min-h-[2.5em]">{defaultAlg(c, progress[c.id])}</div>
+                  <div className="font-mono text-[10.5px] text-muted text-center leading-snug line-clamp-2 min-h-[2.5em]">{fa(defaultAlg(c, progress[c.id]))}</div>
                   <div className="flex items-center justify-between w-full text-[11px] text-muted">
                     <span className="tabular">{s ? `${fmt(s.avg, 2)} · ${s.count}×` : "—"}</span>
-                    <button
-                      className="hover:text-accent px-1"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setOpenCase(c);
-                      }}
-                    >
-                      details
-                    </button>
+                    <span className="flex">
+                      <button
+                        className="hover:text-bad px-1"
+                        title={hidden.has(c.id) ? "Unhide this case" : "Hide this case (not planning to learn it)"}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleHidden(c.id);
+                        }}
+                      >
+                        {hidden.has(c.id) ? "unhide" : "hide"}
+                      </button>
+                      <button
+                        className="hover:text-accent px-1"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setOpenCase(c);
+                        }}
+                      >
+                        details
+                      </button>
+                    </span>
                   </div>
                 </div>
               );
@@ -235,6 +262,7 @@ function CaseModal({
   setId: string;
 }) {
   const set = SET_MAP[setId];
+  const [settings] = useSettings();
   const [newAlg, setNewAlg] = useState("");
   const [err, setErr] = useState("");
   const all = [...c.algs, ...(progress.custom ?? [])];
@@ -268,6 +296,9 @@ function CaseModal({
               </button>
             ))}
           </div>
+          <div className="text-xs text-muted tabular" title="How often this case comes up in real solves">
+            {freqPct(set, c)}% of {set.name} cases in real solves
+          </div>
           {stats && (
             <div className="text-sm text-muted tabular">
               {stats.count} solves · avg12 {fmt(stats.avg, 2)} · best {fmt(stats.best, 2)}
@@ -278,7 +309,7 @@ function CaseModal({
           <div className="label">Algorithms (click to make default)</div>
           {all.map((a, i) => (
             <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer ${a === chosen ? "border-accent bg-accent/10" : "border-line hover:border-[#39405a]"}`} onClick={() => update({ alg: a })}>
-              <span className="font-mono text-sm flex-1">{a}</span>
+              <span className="font-mono text-sm flex-1">{settings.showTriggers ? bracketTriggers(a) : a}</span>
               <span className="text-xs text-muted">{countMoves(a)}m</span>
               <ErgoBadge alg={a} />
               <button
@@ -390,4 +421,10 @@ function ErgoBadge({ alg }: { alg: string }) {
       {e.score}
     </span>
   );
+}
+
+function freqPct(set: AlgSet, c: AlgCase) {
+  const total = set.cases.reduce((a, x) => a + caseFrequency(set, x), 0);
+  const p = (100 * caseFrequency(set, c)) / total;
+  return p < 1 ? p.toFixed(2) : p.toFixed(1);
 }

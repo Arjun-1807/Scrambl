@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { type AlgSet, type AlgCase, trainingScramble } from "./sets";
+import { type AlgSet, type AlgCase, trainingScramble, caseFrequency } from "./sets";
+import { bracketTriggers } from "./triggers";
 import CaseImage from "./CaseImage";
 import { type CaseProgress, defaultAlg, type CaseStats, type Status } from "./progress";
 import { useTimer } from "../lib/useTimer";
@@ -30,6 +31,15 @@ function shuffle<T>(a: T[]): T[] {
 }
 
 /** Weighted pick: slower and unlearned cases come up more often; avoid immediate repeats. */
+function weightedPick(ids: string[], weights: number[]) {
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < ids.length; i++) {
+    r -= weights[i];
+    if (r <= 0 && weights[i] > 0) return ids[i];
+  }
+  return ids[ids.length - 1];
+}
+
 function smartPick(ids: string[], stats: Record<string, CaseStats>, progress: Record<string, CaseProgress>, last?: string) {
   const known = ids.map((id) => stats[id]?.avg).filter((x): x is number => x != null);
   const mean = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 1;
@@ -73,6 +83,8 @@ export default function TrainSession({
 }) {
   const [settings, setSettings] = useSettings();
   const showFt = settings.showFingertricks;
+  const pickMode = settings.trainPick;
+  const fa = (a: string) => (settings.showTriggers ? bracketTriggers(a) : a);
   const caseMap = useMemo(() => Object.fromEntries(set.cases.map((c) => [c.id, c])), [set]);
   const [queue, setQueue] = useState<string[]>(() => (mode === "recap" ? shuffle(caseIds) : []));
   const [current, setCurrent] = useState<{ c: AlgCase; scramble: string; preAuf: string } | null>(null);
@@ -99,7 +111,9 @@ export default function TrainSession({
         }
         [id, ...rest] = q;
         setQueue(rest);
-      } else id = smartPick(caseIds, statsRef.current, progress, lastId.current);
+      } else if (pickMode === "realistic") id = weightedPick(caseIds, caseIds.map((x) => caseFrequency(set, caseMap[x])));
+      else if (pickMode === "uniform") id = weightedPick(caseIds, caseIds.map((x) => (caseIds.length > 1 && x === lastId.current ? 0 : 1)));
+      else id = smartPick(caseIds, statsRef.current, progress, lastId.current);
       lastId.current = id;
       const c = caseMap[id];
       setHint(0);
@@ -113,7 +127,7 @@ export default function TrainSession({
       const { scramble, preAuf } = await trainingScramble(set, c);
       setCurrent((cur) => (cur && cur.c.id === c.id ? { c, scramble, preAuf } : cur));
     },
-    [queue, mode, caseIds, progress, caseMap, set],
+    [queue, mode, caseIds, progress, caseMap, set, pickMode],
   );
 
   useEffect(() => {
@@ -167,6 +181,18 @@ export default function TrainSession({
   const alg = (c: AlgCase) => defaultAlg(c, progress[c.id]);
   const algMoves = current ? expandAlg(alg(current.c)) : [];
 
+  // arrow keys: → reveals more of the hint, ← hides it
+  useEffect(() => {
+    if (mode === "drill") return;
+    const h = (e: KeyboardEvent) => {
+      if (!current || timer.phase === "running") return;
+      if (e.key === "ArrowRight") setHint((x) => Math.min(algMoves.length, x + Math.max(1, Math.ceil(algMoves.length / 4))));
+      else if (e.key === "ArrowLeft") setHint(0);
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [mode, current, timer.phase, algMoves.length]);
+
   const sessionTimes = attempts.filter((a) => !a.missed).map((a) => a.time);
   const sessionMean = sessionTimes.length ? sessionTimes.reduce((a, b) => a + b, 0) / sessionTimes.length : NaN;
 
@@ -200,8 +226,23 @@ export default function TrainSession({
         <span className="text-sm text-muted">
           {caseIds.length} cases {recapProgress && `· ${Math.max(0, caseIds.length - queue.length - (current ? 1 : 0))}/${caseIds.length} done`}
         </span>
+        {mode === "train" && (
+          <select
+            className="input !w-auto !py-1 text-xs ml-auto"
+            value={pickMode}
+            title="How cases are chosen"
+            onChange={(e) => {
+              setSettings({ trainPick: e.target.value as typeof pickMode });
+              e.currentTarget.blur();
+            }}
+          >
+            <option value="smart">Smart: slow & new cases more often</option>
+            <option value="realistic">Realistic: as often as in real solves</option>
+            <option value="uniform">Uniform: every case equally</option>
+          </select>
+        )}
         <button
-          className={`chip ml-auto ${showFt ? "chip-on" : ""}`}
+          className={`chip ${mode === "train" ? "" : "ml-auto"} ${showFt ? "chip-on" : ""}`}
           title="Show which finger does each move"
           onClick={(e) => {
             setSettings({ showFingertricks: !showFt });
@@ -260,7 +301,7 @@ export default function TrainSession({
                   {revealed ? (
                     <div className="flex flex-col items-center gap-3 fade-in">
                       <div className="text-2xl font-semibold">{current.c.name}</div>
-                      <div className="font-mono text-lg text-center">{alg(current.c)}</div>
+                      <div className="font-mono text-lg text-center">{fa(alg(current.c))}</div>
                       {showFt && <FtCompact alg={alg(current.c)} />}
                       <div className="flex gap-2">
                         <button className="btn btn-primary" onClick={() => nextCase()}>
@@ -337,7 +378,7 @@ export default function TrainSession({
                 </div>
                 <div className="font-mono text-sm text-center">
                   {lastShown.preAuf && <span className="text-accent">({lastShown.preAuf}) </span>}
-                  {alg(lastShown.c)}
+                  {fa(alg(lastShown.c))}
                 </div>
                 {showFt && <FtCompact alg={alg(lastShown.c)} />}
                 <div className="flex gap-1">

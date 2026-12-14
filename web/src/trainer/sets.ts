@@ -161,3 +161,25 @@ const U_LAYER = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 36, 3
 export function f2lMask(s: State): boolean[] {
   return Array.from(s, (sticker) => !U_LAYER.has(sticker));
 }
+
+/**
+ * How often a case comes up in real solves, relative to the others in its set:
+ * the number of distinct states U^a · case · U^b (all equally likely in a random solve).
+ */
+const freqCache = new Map<string, number>();
+export function caseFrequency(set: AlgSet, c: AlgCase): number {
+  const key = `${set.id}:${c.id}`;
+  let f = freqCache.get(key);
+  if (f === undefined) {
+    const base = caseCubie(set, c);
+    const seen = new Set<string>();
+    for (const a of U_POW) for (const b of U_POW) {
+      const x = cubieMultiply(cubieMultiply(a, base), b);
+      // OLL cases are defined by orientation only
+      seen.add((set.id === "oll" ? [x.co, x.eo] : [x.cp, x.co, x.ep, x.eo]).map((v) => v.join(",")).join("|"));
+    }
+    f = seen.size;
+    freqCache.set(key, f);
+  }
+  return f;
+}

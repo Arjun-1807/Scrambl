@@ -1,12 +1,13 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { Suspense, useState } from "react";
 import { useAuth } from "../lib/store";
-import { IconTimer, IconChart, IconTarget, IconEyeOff, IconSettings, IconLogout, IconMenu, IconX } from "./Icons";
+import { IconTimer, IconChart, IconTarget, IconBook, IconEyeOff, IconSettings, IconLogout, IconMenu, IconX } from "./Icons";
 import { useUI } from "../lib/ui";
 
 const NAV = [
   { to: "/", label: "Timer", icon: IconTimer, end: true },
   { to: "/stats", label: "Stats", icon: IconChart },
+  { to: "/learn", label: "Learn", icon: IconBook },
   { to: "/trainer", label: "Trainer", icon: IconTarget },
   { to: "/bld", label: "Blindfolded", icon: IconEyeOff },
   { to: "/settings", label: "Settings", icon: IconSettings },
