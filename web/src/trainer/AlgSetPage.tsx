@@ -1,1 +1,349 @@
-export default function AlgSetPage() { return <div className="p-6">AlgSetPage coming soon</div>; }
+import { useMemo, useState } from "react";
+import { Link, useParams, Navigate } from "react-router-dom";
+import { SET_MAP, type AlgCase, algSolvesCase } from "./sets";
+import CaseImage from "./CaseImage";
+import { useCaseProgress, useSelection, useResults, defaultAlg, type Status } from "./progress";
+import TrainSession, { type TrainMode } from "./TrainSession";
+import Modal from "../components/Modal";
+import { fmt } from "../lib/time";
+import { IconChevronLeft, IconPlay, IconTrash } from "../components/Icons";
+import { countMoves } from "../cube/cube.ts";
+
+const STATUS_COLOR: Record<Status, string> = { unknown: "bg-[#3a4152]", learning: "bg-warn", learned: "bg-good" };
+
+export default function AlgSetPage() {
+  const { setId = "" } = useParams();
+  const set = SET_MAP[setId];
+  const [progress, setProgress] = useCaseProgress(setId);
+  const [selection, setSelection] = useSelection(setId);
+  const { stats, add, remove, clear, results } = useResults(setId);
+  const [group, setGroup] = useState<string>("all");
+  const [statusFilter, setStatusFilter] = useState<Status | "all">("all");
+  const [openCase, setOpenCase] = useState<AlgCase | null>(null);
+  const [session, setSession] = useState<TrainMode | null>(null);
+  const [bulkOpen, setBulkOpen] = useState(false);
+
+  const groups = useMemo(() => (set ? [...new Set(set.cases.map((c) => c.group.split(" · ")[0]))] : []), [set]);
+  if (!set) return <Navigate to="/trainer" />;
+
+  const sel = new Set(selection);
+  const visible = set.cases.filter(
+    (c) => (group === "all" || c.group.split(" · ")[0] === group) && (statusFilter === "all" || (progress[c.id]?.status ?? "unknown") === statusFilter),
+  );
+  const toggle = (id: string) => setSelection(sel.has(id) ? selection.filter((x) => x !== id) : [...selection, id]);
+  const setStatus = (id: string, status: Status) => setProgress((p) => ({ ...p, [id]: { ...p[id], status } }));
+  const counts = { learned: 0, learning: 0, unknown: 0 };
+  set.cases.forEach((c) => counts[progress[c.id]?.status ?? "unknown"]++);
+  const selectedIds = set.cases.filter((c) => sel.has(c.id)).map((c) => c.id);
+
+  // group cases for display
+  const byGroup = new Map<string, AlgCase[]>();
+  visible.forEach((c) => {
+    const g = c.group;
+    if (!byGroup.has(g)) byGroup.set(g, []);
+    byGroup.get(g)!.push(c);
+  });
+
+  return (
+    <div className="p-4 md:p-6 max-w-7xl mx-auto flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-3">
+        <Link to="/trainer" className="btn btn-ghost btn-sm">
+          <IconChevronLeft size={16} />
+        </Link>
+        <div>
+          <h1 className="text-2xl font-bold">{set.name}</h1>
+          <div className="text-sm text-muted">{set.description}</div>
+        </div>
+      </div>
+      {set.note && <div className="text-sm bg-warn/10 border border-warn/30 rounded-xl px-4 py-2.5 text-warn">{set.note}</div>}
+
+      <div className="card p-4 flex flex-wrap items-center gap-3 sticky top-0 md:top-2 z-10">
+        <div className="flex gap-4 text-sm">
+          <span><span className="inline-block w-2 h-2 rounded-full bg-good mr-1.5" />{counts.learned} learned</span>
+          <span><span className="inline-block w-2 h-2 rounded-full bg-warn mr-1.5" />{counts.learning} learning</span>
+          <span><span className="inline-block w-2 h-2 rounded-full bg-[#3a4152] mr-1.5" />{counts.unknown} new</span>
+        </div>
+        <div className="text-sm text-muted ml-auto">{selectedIds.length} selected</div>
+        <div className="flex gap-2">
+          <button className="btn btn-primary" disabled={!selectedIds.length} onClick={() => setSession("train")} title="Solve the case from a real scramble">
+            <IconPlay size={14} /> Train
+          </button>
+          <button className="btn" disabled={!selectedIds.length} onClick={() => setSession("recap")} title="Every selected case exactly once">
+            Recap
+          </button>
+          <button className="btn" disabled={!selectedIds.length} onClick={() => setSession("drill")} title="Recognition only: see the case, name it">
+            Recognition
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2 items-center">
+        <span className="label mr-1">Select</span>
+        <button className="chip" onClick={() => setSelection([...new Set([...selection, ...visible.map((c) => c.id)])])}>
+          + all shown
+        </button>
+        <button className="chip" onClick={() => setSelection(selection.filter((id) => !visible.some((c) => c.id === id)))}>
+          − all shown
+        </button>
+        <button className="chip" onClick={() => setSelection([])}>
+          clear
+        </button>
+        {(["learning", "learned", "unknown"] as Status[]).map((s) => (
+          <button key={s} className="chip" onClick={() => setSelection(set.cases.filter((c) => (progress[c.id]?.status ?? "unknown") === s).map((c) => c.id))}>
+            only {s === "unknown" ? "new" : s}
+          </button>
+        ))}
+        {set.presets?.map((p) => (
+          <button key={p.name} className="chip" onClick={() => setSelection(p.ids)}>
+            {p.name}
+          </button>
+        ))}
+        <span className="flex-1" />
+        <button className="chip" onClick={() => setBulkOpen(true)}>
+          Bulk import algs
+        </button>
+      </div>
+
+      <div className="flex flex-wrap gap-2 items-center">
+        <span className="label mr-1">Show</span>
+        <button className={`chip ${group === "all" ? "chip-on" : ""}`} onClick={() => setGroup("all")}>
+          All groups
+        </button>
+        {groups.map((g) => (
+          <button key={g} className={`chip ${group === g ? "chip-on" : ""}`} onClick={() => setGroup(g)}>
+            {g}
+          </button>
+        ))}
+        <span className="mx-2 text-line">|</span>
+        {(["all", "unknown", "learning", "learned"] as const).map((s) => (
+          <button key={s} className={`chip ${statusFilter === s ? "chip-on" : ""}`} onClick={() => setStatusFilter(s)}>
+            {s === "all" ? "Any status" : s === "unknown" ? "New" : s[0].toUpperCase() + s.slice(1)}
+          </button>
+        ))}
+      </div>
+
+      {[...byGroup.entries()].map(([g, cases]) => (
+        <section key={g}>
+          <div className="flex items-center gap-2 mb-2">
+            <div className="text-sm font-semibold">{g}</div>
+            <button className="text-xs text-muted hover:text-accent" onClick={() => setSelection([...new Set([...selection, ...cases.map((c) => c.id)])])}>
+              select group
+            </button>
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
+            {cases.map((c) => {
+              const st = progress[c.id]?.status ?? "unknown";
+              const s = stats[c.id];
+              const on = sel.has(c.id);
+              return (
+                <div
+                  key={c.id}
+                  className={`card p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-colors relative ${on ? "!border-accent bg-accent/5" : "hover:border-[#39405a]"}`}
+                  onClick={() => toggle(c.id)}
+                >
+                  <span className={`absolute top-2 left-2 w-2 h-2 rounded-full ${STATUS_COLOR[st]}`} />
+                  <input type="checkbox" readOnly checked={on} className="absolute top-2 right-2 accent-[var(--color-accent)]" />
+                  <CaseImage set={set} c={c} size={set.view === "f2l" ? 92 : 84} />
+                  <div className="text-sm font-medium">{c.name}</div>
+                  <div className="font-mono text-[10.5px] text-muted text-center leading-snug line-clamp-2 min-h-[2.5em]">{defaultAlg(c, progress[c.id])}</div>
+                  <div className="flex items-center justify-between w-full text-[11px] text-muted">
+                    <span className="tabular">{s ? `${fmt(s.avg, 2)} · ${s.count}×` : "—"}</span>
+                    <button
+                      className="hover:text-accent px-1"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpenCase(c);
+                      }}
+                    >
+                      details
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
+      <div className="text-xs text-muted flex items-center gap-3">
+        {results.length} trainer times saved for {set.name}.
+        <ClearButton onClear={clear} />
+      </div>
+
+      {openCase && (
+        <CaseModal
+          c={openCase}
+          onClose={() => setOpenCase(null)}
+          progress={progress[openCase.id] ?? {}}
+          update={(patch) => setProgress((p) => ({ ...p, [openCase.id]: { ...p[openCase.id], ...patch } }))}
+          stats={stats[openCase.id]}
+          setId={setId}
+        />
+      )}
+      {bulkOpen && <BulkImport setId={setId} onClose={() => setBulkOpen(false)} />}
+
+      {session && (
+        <TrainSession
+          set={set}
+          caseIds={selectedIds}
+          mode={session}
+          progress={progress}
+          setStatus={setStatus}
+          stats={stats}
+          addResult={add}
+          removeResult={remove}
+          onExit={() => setSession(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function ClearButton({ onClear }: { onClear: () => void }) {
+  const [confirm, setConfirm] = useState(false);
+  return confirm ? (
+    <span className="flex gap-1">
+      <button className="btn btn-sm btn-danger" onClick={() => { onClear(); setConfirm(false); }}>
+        Delete all trainer times for this set
+      </button>
+      <button className="btn btn-sm" onClick={() => setConfirm(false)}>
+        Cancel
+      </button>
+    </span>
+  ) : (
+    <button className="hover:text-bad" onClick={() => setConfirm(true)}>
+      reset stats
+    </button>
+  );
+}
+
+function CaseModal({
+  c,
+  onClose,
+  progress,
+  update,
+  stats,
+  setId,
+}: {
+  c: AlgCase;
+  onClose: () => void;
+  progress: { status?: Status; alg?: string; custom?: string[] };
+  update: (p: Partial<{ status: Status; alg: string; custom: string[] }>) => void;
+  stats?: { count: number; best: number; avg: number };
+  setId: string;
+}) {
+  const set = SET_MAP[setId];
+  const [newAlg, setNewAlg] = useState("");
+  const [err, setErr] = useState("");
+  const all = [...c.algs, ...(progress.custom ?? [])];
+  const chosen = progress.alg || c.algs[0];
+  return (
+    <Modal open onClose={onClose} title={c.name} wide>
+      <div className="flex flex-col md:flex-row gap-6">
+        <div className="flex flex-col items-center gap-3">
+          <CaseImage set={set} c={c} size={180} />
+          <div className="text-xs text-muted">{c.group}</div>
+          <div className="flex gap-1">
+            {(["unknown", "learning", "learned"] as Status[]).map((s) => (
+              <button key={s} className={`chip ${(progress.status ?? "unknown") === s ? "chip-on" : ""}`} onClick={() => update({ status: s })}>
+                {s === "unknown" ? "new" : s}
+              </button>
+            ))}
+          </div>
+          {stats && (
+            <div className="text-sm text-muted tabular">
+              {stats.count} solves · avg12 {fmt(stats.avg, 2)} · best {fmt(stats.best, 2)}
+            </div>
+          )}
+        </div>
+        <div className="flex-1 flex flex-col gap-2">
+          <div className="label">Algorithms (click to make default)</div>
+          {all.map((a, i) => (
+            <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer ${a === chosen ? "border-accent bg-accent/10" : "border-line hover:border-[#39405a]"}`} onClick={() => update({ alg: a })}>
+              <span className="font-mono text-sm flex-1">{a}</span>
+              <span className="text-xs text-muted">{countMoves(a)}m</span>
+              {i >= c.algs.length && (
+                <button
+                  className="text-muted hover:text-bad"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    update({ custom: (progress.custom ?? []).filter((x) => x !== a), alg: chosen === a ? "" : chosen });
+                  }}
+                >
+                  <IconTrash size={14} />
+                </button>
+              )}
+            </div>
+          ))}
+          <div className="flex gap-2 mt-2">
+            <input className="input font-mono text-sm" placeholder="Add your own alg, e.g. R U R' U'…" value={newAlg} onChange={(e) => { setNewAlg(e.target.value); setErr(""); }} />
+            <button
+              className="btn"
+              onClick={() => {
+                const a = newAlg.trim();
+                if (!a) return;
+                if (!algSolvesCase(set, c, a)) return setErr("That alg doesn't solve this case (checked up to AUF).");
+                update({ custom: [...(progress.custom ?? []), a], alg: a });
+                setNewAlg("");
+              }}
+            >
+              Add
+            </button>
+          </div>
+          {err && <div className="text-sm text-bad">{err}</div>}
+          <div className="text-xs text-muted">Custom algs are checked against the case before they are saved. Rotations, wide moves, slices and (R U R' U')2 / [R, U] notation are supported.</div>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+function BulkImport({ setId, onClose }: { setId: string; onClose: () => void }) {
+  const set = SET_MAP[setId];
+  const [, setProgress] = useCaseProgress(setId);
+  const [text, setText] = useState("");
+  const [report, setReport] = useState<string>("");
+  function run() {
+    const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+    let ok = 0;
+    const failed: string[] = [];
+    const updates: Record<string, string> = {};
+    for (const line of lines) {
+      // "caseId: alg"  or just "alg" (matched automatically)
+      const m = /^([^:]+):\s*(.+)$/.exec(line);
+      let target: AlgCase | undefined;
+      let alg = line;
+      if (m) {
+        target = set.cases.find((c) => c.id.toLowerCase() === m[1].trim().toLowerCase() || c.name.toLowerCase() === m[1].trim().toLowerCase());
+        alg = m[2];
+      }
+      if (!target) target = set.cases.find((c) => algSolvesCase(set, c, alg));
+      if (target && algSolvesCase(set, target, alg)) {
+        updates[target.id] = alg;
+        ok++;
+      } else failed.push(line);
+    }
+    setProgress((p) => {
+      const n = { ...p };
+      for (const [id, alg] of Object.entries(updates)) n[id] = { ...n[id], custom: [...new Set([...(n[id]?.custom ?? []), alg])], alg };
+      return n;
+    });
+    setReport(`${ok} algs imported.${failed.length ? ` Not matched: ${failed.length}` : ""}`);
+  }
+  return (
+    <Modal open onClose={onClose} title={`Bulk import ${set.name} algs`} wide>
+      <div className="flex flex-col gap-3">
+        <div className="text-sm text-muted">
+          One alg per line. Each alg is matched to the case it solves automatically, or use <span className="font-mono">id: alg</span>. Imported algs become the default for their case.
+        </div>
+        <textarea className="input font-mono text-sm min-h-48" value={text} onChange={(e) => setText(e.target.value)} placeholder={"R U R' U R U2 R'\nPi1-1: R U2 R2 U' R2 U' R2 U2 R"} />
+        <div className="flex items-center gap-3">
+          <button className="btn btn-primary" onClick={run}>
+            Import
+          </button>
+          <span className="text-sm text-muted">{report}</span>
+        </div>
+      </div>
+    </Modal>
+  );
+}

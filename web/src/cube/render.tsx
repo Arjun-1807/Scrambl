@@ -114,7 +114,7 @@ export const LLView = memo(function LLView({
         const [x2, y2] = center(b);
         const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
         const sx = x1 + (dx / len) * 2.2, sy = y1 + (dy / len) * 2.2, ex = x2 - (dx / len) * 2.2, ey = y2 - (dy / len) * 2.2;
-        return <line key={i} x1={sx} y1={sy} x2={ex} y2={ey} stroke="#111" strokeWidth={0.9} markerEnd="url(#ah)" markerStart="url(#ah)" />;
+        return <line key={i} x1={sx} y1={sy} x2={ex} y2={ey} stroke="#111" strokeWidth={0.9} markerEnd="url(#ah)" />;
       })}
     </svg>
   );
