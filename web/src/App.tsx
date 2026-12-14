@@ -4,6 +4,7 @@ import { useAuth, useData, useKV, useSettings } from "./lib/store";
 import Layout from "./components/Layout";
 import LoginPage from "./pages/LoginPage";
 import TimerPage from "./pages/TimerPage";
+import HomePage from "./pages/HomePage";
 const StatsPage = lazy(() => import("./pages/StatsPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const TrainerHub = lazy(() => import("./trainer/TrainerHub"));
@@ -49,7 +50,9 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<TimerPage />} />
+        <Route index element={<Navigate to={settings.level === "advanced" || settings.level === "intermediate" ? "/timer" : "/home"} replace />} />
+        <Route path="home" element={<HomePage />} />
+        <Route path="timer" element={<TimerPage />} />
         <Route path="stats" element={<StatsPage />} />
         <Route path="trainer" element={<TrainerHub />} />
         <Route path="trainer/cross" element={<CrossTrainer />} />

@@ -1,3 +1,4 @@
+import PageTip from "../components/PageTip";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { solver } from "../lib/solverClient";
@@ -135,6 +136,9 @@ export default function CrossTrainer() {
 
   return (
     <div className="p-4 md:p-6 max-w-6xl mx-auto flex flex-col gap-5">
+      <PageTip id="cross" title="How the cross trainer works">
+        Every scramble has a best cross of exactly the length you choose. Scramble your cube, use the <b>planning timer</b> to work out the whole cross in your head, then do it without pausing. Afterwards you can compare with the shortest solutions. Start with 4–5 moves and go up.
+      </PageTip>
       <div className="flex items-center gap-3">
         <Link to="/trainer" className="btn btn-ghost btn-sm">
           <IconChevronLeft size={16} />

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { DEFAULT_SETTINGS, useAuth, useSettings } from "../lib/store";
+import { DEFAULT_SETTINGS, useAuth, useKV, useSettings } from "../lib/store";
 import { api } from "../lib/api";
 import { useUI } from "../lib/ui";
 
@@ -32,6 +32,26 @@ export default function SettingsPage() {
   return (
     <div className="p-4 md:p-6 max-w-3xl mx-auto flex flex-col gap-5">
       <h1 className="text-2xl font-bold">Settings</h1>
+
+      <section className="card p-5">
+        <div className="label mb-2">You & layout</div>
+        <Row title="Your level" desc="Decides what the Home page suggests next">
+          <select className="input !w-auto !py-1 text-sm" value={s.level || "beginner"} onChange={(e) => set({ level: e.target.value as typeof s.level })}>
+            <option value="new">Can't solve it yet</option>
+            <option value="beginner">Can solve it, slowly</option>
+            <option value="intermediate">Speedsolving with CFOP</option>
+            <option value="advanced">Experienced</option>
+          </select>
+        </Row>
+        <Row title="Simple mode" desc="Hides stats, blindfolded and other advanced tools from the menu, and shows only the main puzzles">
+          <Toggle on={s.simpleMode} onChange={(v) => set({ simpleMode: v })} />
+        </Row>
+        <Row title="Page tips" desc="The short 'how this page works' boxes you dismissed">
+          <button className="btn btn-sm" onClick={() => { useKV.getState().set("tipsHidden", []); toast("Tips will show again"); }}>
+            Show tips again
+          </button>
+        </Row>
+      </section>
 
       <section className="card p-5">
         <div className="label mb-2">Timer</div>

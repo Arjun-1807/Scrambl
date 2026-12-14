@@ -1,20 +1,23 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { Suspense, useState } from "react";
-import { useAuth } from "../lib/store";
-import { IconTimer, IconChart, IconTarget, IconBook, IconEyeOff, IconSettings, IconLogout, IconMenu, IconX } from "./Icons";
+import { useAuth, useSettings } from "../lib/store";
+import Onboarding from "./Onboarding";
+import { IconHome, IconTimer, IconChart, IconTarget, IconBook, IconEyeOff, IconSettings, IconLogout, IconMenu, IconX } from "./Icons";
 import { useUI } from "../lib/ui";
 
 const NAV = [
-  { to: "/", label: "Timer", icon: IconTimer, end: true },
-  { to: "/stats", label: "Stats", icon: IconChart },
-  { to: "/learn", label: "Learn", icon: IconBook },
-  { to: "/trainer", label: "Trainer", icon: IconTarget },
-  { to: "/bld", label: "Blindfolded", icon: IconEyeOff },
-  { to: "/settings", label: "Settings", icon: IconSettings },
+  { to: "/home", label: "Home", icon: IconHome, simple: true },
+  { to: "/learn", label: "Learn", icon: IconBook, simple: true },
+  { to: "/timer", label: "Timer", icon: IconTimer, simple: true },
+  { to: "/stats", label: "Stats", icon: IconChart, simple: false },
+  { to: "/trainer", label: "Trainer", icon: IconTarget, simple: true },
+  { to: "/bld", label: "Blindfolded", icon: IconEyeOff, simple: false },
+  { to: "/settings", label: "Settings", icon: IconSettings, simple: true },
 ];
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const [settings, setSettings] = useSettings();
   const focus = useUI((s) => s.focus);
   const toast = useUI((s) => s.toast);
   const [open, setOpen] = useState(false);
@@ -22,11 +25,10 @@ export default function Layout() {
 
   const nav = (
     <nav className="flex flex-col gap-1">
-      {NAV.map((n) => (
+      {NAV.filter((n) => !settings.simpleMode || n.simple).map((n) => (
         <NavLink
           key={n.to}
           to={n.to}
-          end={n.end}
           onClick={() => setOpen(false)}
           className={({ isActive }) =>
             `flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-colors ${
@@ -42,11 +44,19 @@ export default function Layout() {
           )}
         </NavLink>
       ))}
+      <button
+        className="mt-3 mx-1 text-left text-[11px] text-muted hover:text-text px-2 py-1.5 rounded-lg border border-dashed border-line"
+        onClick={() => setSettings({ simpleMode: !settings.simpleMode })}
+        title={settings.simpleMode ? "Show stats, blindfolded and advanced tools" : "Hide advanced tools for a calmer layout"}
+      >
+        {settings.simpleMode ? "✨ Simple mode · show everything" : "Switch to simple mode"}
+      </button>
     </nav>
   );
 
   return (
     <div className="h-full flex">
+      {settings.level === "" && <Onboarding />}
       <aside
         className={`hidden md:flex flex-col w-56 shrink-0 border-r border-line bg-panel/60 p-3 transition-opacity duration-200 ${
           focus ? "opacity-0 pointer-events-none" : ""

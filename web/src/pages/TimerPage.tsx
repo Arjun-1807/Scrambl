@@ -1,3 +1,4 @@
+import PageTip from "../components/PageTip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useData, useSettings } from "../lib/store";
 import { useUI } from "../lib/ui";
@@ -13,11 +14,14 @@ import { IconChevronLeft, IconChevronRight, IconCopy, IconEdit, IconRefresh, Ico
 import type { Solve } from "../lib/api";
 
 export function EventSelect({ value, onChange, className = "" }: { value: string; onChange: (v: string) => void; className?: string }) {
+  const [settings] = useSettings();
+  // simple mode: only the official puzzles (plus whatever is currently selected)
+  const show = (e: { id: string; group: string }) => !settings.simpleMode || e.group === "WCA" || e.id === value;
   return (
     <select className={`input !w-auto ${className}`} value={value} onChange={(e) => onChange(e.target.value)}>
-      {EVENT_GROUPS.map((g) => (
-        <optgroup key={g} label={g}>
-          {EVENTS.filter((e) => e.group === g).map((e) => (
+      {EVENT_GROUPS.filter((g) => EVENTS.some((e) => e.group === g && show(e))).map((g) => (
+        <optgroup key={g} label={settings.simpleMode && g === "WCA" ? "Puzzles" : g}>
+          {EVENTS.filter((e) => e.group === g && show(e)).map((e) => (
             <option key={e.id} value={e.id}>
               {e.name}
             </option>
@@ -274,6 +278,13 @@ export default function TimerPage() {
           </div>
         </div>
 
+        {!focus && (
+          <div className="px-3 pb-3">
+            <PageTip id="timer" title="Using the timer">
+              <b>1.</b> Scramble your cube with the moves shown (white on top, green in front). <b>2.</b> Hold <b>space</b> (or touch and hold the timer on a phone) until the numbers turn green, then let go to start. <b>3.</b> Press any key (or tap) to stop. Your times and averages appear in the times list.
+            </PageTip>
+          </div>
+        )}
         <div
           className={`px-6 text-center font-mono leading-relaxed transition-opacity whitespace-pre-line ${focus ? "opacity-0" : ""} ${loadingScr && !shownScramble ? "animate-pulse text-muted" : ""}`}
           style={{ fontSize: `clamp(14px, 2.4vw, ${settings.scrambleFontSize}px)` }}

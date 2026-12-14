@@ -1,3 +1,4 @@
+import PageTip from "../components/PageTip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { applyAlg, solved } from "../cube/cube.ts";
 import { CubeNet } from "../cube/render";
@@ -116,6 +117,9 @@ export default function MemoTrainer() {
 
   return (
     <div className="flex flex-col gap-5">
+      <PageTip id="bld" title="New to blindfolded?">
+        Read the <b>Learn</b> tab first, then learn the <b>Letter scheme</b>. Start with <b>Old Pochmann</b> (the beginner method): here you get a scramble, memorise it, and the app checks your letters and shows every step of the solution.
+      </PageTip>
       <div className="card p-4 flex flex-wrap items-center gap-3">
         <span className="label">Method</span>
         {METHODS.map((m) => (

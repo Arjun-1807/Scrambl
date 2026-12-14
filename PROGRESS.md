@@ -28,3 +28,7 @@ Ideas for later: nicer ZBLL algs, Roux/CMLL/COLL alg sets in the trainer, more p
 - Alg trainer: hide cases (kv hidden:<set>), trigger brackets (settings.showTriggers, trainer/triggers.ts), case frequency (sets.ts caseFrequency), pick modes (settings.trainPick), arrow-key hints.
 - Fingertricks: trainer/fingertricks.ts engine + FingertrickPanel + /trainer/fingertricks.
 - Ideas not done yet: 2x2 beginner/CLL/EG sets, COLL alg set, 4x4 parity guide.
+
+## 2026-12-14 (evening): beginner-friendliness
+- First-run onboarding (settings.level), Home page with one "next step" (pages/HomePage.tsx), simple mode (settings.simpleMode: fewer nav items, WCA puzzles only, folded options), trainer hub grouped Start here / Next / Advanced, `?preset=` focus on alg pages, dismissible PageTip boxes (kv tipsHidden). Routes: / redirects to /home or /timer; timer is /timer.
+- Unexplained: the devtester account's earlier test solves (ids 1-11) were gone from the DB; no code path found that deletes them automatically. Keep an eye on it.

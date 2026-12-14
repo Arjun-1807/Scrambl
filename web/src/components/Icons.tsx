@@ -36,3 +36,4 @@ export const IconDownload = make(["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "
 export const IconUpload = make(["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "M17 8l-5-5-5 5", "M12 3v12"]);
 export const IconMenu = make(["M3 12h18", "M3 6h18", "M3 18h18"]);
 export const IconBrain = make(["M9.5 2a2.5 2.5 0 0 1 2.5 2.5V20a2 2 0 0 1-4 .3A3 3 0 0 1 4.6 16 3 3 0 0 1 4 10.6 2.5 2.5 0 0 1 7 6.1 2.5 2.5 0 0 1 9.5 2z", "M14.5 2A2.5 2.5 0 0 0 12 4.5V20a2 2 0 0 0 4 .3 3 3 0 0 0 3.4-4.3 3 3 0 0 0 .6-5.4A2.5 2.5 0 0 0 17 6.1 2.5 2.5 0 0 0 14.5 2z"]);
+export const IconHome = make(["M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"]);

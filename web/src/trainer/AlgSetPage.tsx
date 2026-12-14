@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useParams, Navigate, useSearchParams } from "react-router-dom";
+import PageTip from "../components/PageTip";
 import { SET_MAP, type AlgCase, type AlgSet, algSolvesCase, caseFrequency } from "./sets";
 import { bracketTriggers } from "./triggers";
 import { useKVValue, useSettings } from "../lib/store";
@@ -30,6 +31,15 @@ export default function AlgSetPage() {
   const [showHidden, setShowHidden] = useState(false);
   const [settings, setSettings] = useSettings();
   const fa = (a: string) => (settings.showTriggers ? bracketTriggers(a) : a);
+  const [params, setParams] = useSearchParams();
+  const presetName = params.get("preset");
+  const preset = set?.presets?.find((p) => p.name === presetName);
+  const [moreOpen, setMoreOpen] = useState(!settings.simpleMode);
+  // opening a preset with nothing selected selects it, so Train works straight away
+  useEffect(() => {
+    if (preset && selection.length === 0) setSelection(preset.ids);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [presetName]);
 
   const groups = useMemo(() => (set ? [...new Set(set.cases.map((c) => c.group.split(" · ")[0]))] : []), [set]);
   if (!set) return <Navigate to="/trainer" />;
@@ -37,12 +47,12 @@ export default function AlgSetPage() {
   const sel = new Set(selection);
   const hidden = new Set(hiddenList);
   const visible = set.cases.filter(
-    (c) => (showHidden || !hidden.has(c.id)) && (group === "all" || c.group.split(" · ")[0] === group) && (statusFilter === "all" || (progress[c.id]?.status ?? "unknown") === statusFilter),
+    (c) => (!preset || preset.ids.includes(c.id)) && (showHidden || !hidden.has(c.id)) && (group === "all" || c.group.split(" · ")[0] === group) && (statusFilter === "all" || (progress[c.id]?.status ?? "unknown") === statusFilter),
   );
   const toggle = (id: string) => setSelection(sel.has(id) ? selection.filter((x) => x !== id) : [...selection, id]);
   const setStatus = (id: string, status: Status) => setProgress((p) => ({ ...p, [id]: { ...p[id], status } }));
   const counts = { learned: 0, learning: 0, unknown: 0 };
-  set.cases.forEach((c) => counts[progress[c.id]?.status ?? "unknown"]++);
+  set.cases.filter((c) => !preset || preset.ids.includes(c.id)).forEach((c) => counts[progress[c.id]?.status ?? "unknown"]++);
   const selectedIds = set.cases.filter((c) => sel.has(c.id) && !hidden.has(c.id)).map((c) => c.id);
   const toggleHidden = (id: string) => setHidden(hidden.has(id) ? hiddenList.filter((x) => x !== id) : [...hiddenList, id]);
 
@@ -61,11 +71,24 @@ export default function AlgSetPage() {
           <IconChevronLeft size={16} />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold">{set.name}</h1>
-          <div className="text-sm text-muted">{set.description}</div>
+          <h1 className="text-2xl font-bold">{preset ? preset.name : set.name}</h1>
+          <div className="text-sm text-muted">{preset ? `${preset.ids.length} beginner-friendly cases from ${set.name}` : set.description}</div>
         </div>
       </div>
       {set.note && <div className="text-sm bg-warn/10 border border-warn/30 rounded-xl px-4 py-2.5 text-warn">{set.note}</div>}
+      {preset && (
+        <div className="text-sm flex items-center gap-3 rounded-xl border border-line px-4 py-2.5">
+          <span className="text-muted">
+            Showing only the {preset.ids.length} cases of <b className="text-text">{preset.name}</b>.
+          </span>
+          <button className="chip ml-auto" onClick={() => setParams({})}>
+            Show all {set.cases.length} {set.name} cases
+          </button>
+        </div>
+      )}
+      <PageTip id="algset" title="Learning algorithms here">
+        <b>1.</b> Tap a case to select it (open <b>details</b> to see the algorithm play in 3D). <b>2.</b> Press <b>Train</b>: you get a scramble that leads to one of your selected cases. Solve it with the algorithm. <b>3.</b> Mark it <b>learning</b> → <b>learned</b> as it sticks. Stuck mid-solve? Press <b>Hint</b> (or →). Learn 2–3 new cases at a time, not more.
+      </PageTip>
 
       <div className="card p-4 flex flex-wrap items-center gap-3 sticky top-0 md:top-2 z-10">
         <div className="flex gap-4 text-sm">
@@ -87,25 +110,34 @@ export default function AlgSetPage() {
         </div>
       </div>
 
+      {selectedIds.length === 0 && <div className="text-sm text-accent">👆 Tap the cases you want to practise{set.presets?.length ? ", or pick a ready-made group," : ""} then press Train.</div>}
       <div className="flex flex-wrap gap-2 items-center">
-        <span className="label mr-1">Select</span>
+        {set.presets?.map((p) => (
+          <button key={p.name} className="chip" onClick={() => setSelection(p.ids)}>
+            Select {p.name}
+          </button>
+        ))}
         <button className="chip" onClick={() => setSelection([...new Set([...selection, ...visible.map((c) => c.id)])])}>
-          + all shown
-        </button>
-        <button className="chip" onClick={() => setSelection(selection.filter((id) => !visible.some((c) => c.id === id)))}>
-          − all shown
+          Select all shown
         </button>
         <button className="chip" onClick={() => setSelection([])}>
-          clear
+          Clear selection
+        </button>
+        <span className="flex-1" />
+        <button className={`chip ${moreOpen ? "chip-on" : ""}`} onClick={() => setMoreOpen(!moreOpen)}>
+          {moreOpen ? "Fewer options ▴" : "More options ▾"}
+        </button>
+      </div>
+      {moreOpen && (
+      <>
+      <div className="flex flex-wrap gap-2 items-center">
+        <span className="label mr-1">Select</span>
+        <button className="chip" onClick={() => setSelection(selection.filter((id) => !visible.some((c) => c.id === id)))}>
+          − all shown
         </button>
         {(["learning", "learned", "unknown"] as Status[]).map((s) => (
           <button key={s} className="chip" onClick={() => setSelection(set.cases.filter((c) => (progress[c.id]?.status ?? "unknown") === s).map((c) => c.id))}>
             only {s === "unknown" ? "new" : s}
-          </button>
-        ))}
-        {set.presets?.map((p) => (
-          <button key={p.name} className="chip" onClick={() => setSelection(p.ids)}>
-            {p.name}
           </button>
         ))}
         <span className="flex-1" />
@@ -138,6 +170,8 @@ export default function AlgSetPage() {
           (triggers)
         </button>
       </div>
+      </>
+      )}
 
       {[...byGroup.entries()].map(([g, cases]) => (
         <section key={g}>
