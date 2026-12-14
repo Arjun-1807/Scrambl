@@ -98,8 +98,6 @@ export interface Settings {
   showFingertricks: boolean;
   showTriggers: boolean;
   trainPick: "smart" | "realistic" | "uniform";
-  level: "" | "new" | "beginner" | "intermediate" | "advanced"; // "" = not asked yet
-  simpleMode: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -121,8 +119,6 @@ export const DEFAULT_SETTINGS: Settings = {
   showFingertricks: false,
   showTriggers: false,
   trainPick: "smart",
-  level: "",
-  simpleMode: false,
 };
 
 export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {

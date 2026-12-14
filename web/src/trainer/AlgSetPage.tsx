@@ -34,7 +34,7 @@ export default function AlgSetPage() {
   const [params, setParams] = useSearchParams();
   const presetName = params.get("preset");
   const preset = set?.presets?.find((p) => p.name === presetName);
-  const [moreOpen, setMoreOpen] = useState(!settings.simpleMode);
+  const [moreOpen, setMoreOpen] = useState(false);
   // opening a preset with nothing selected selects it, so Train works straight away
   useEffect(() => {
     if (preset && selection.length === 0) setSelection(preset.ids);

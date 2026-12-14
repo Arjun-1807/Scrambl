@@ -14,14 +14,11 @@ import { IconChevronLeft, IconChevronRight, IconCopy, IconEdit, IconRefresh, Ico
 import type { Solve } from "../lib/api";
 
 export function EventSelect({ value, onChange, className = "" }: { value: string; onChange: (v: string) => void; className?: string }) {
-  const [settings] = useSettings();
-  // simple mode: only the official puzzles (plus whatever is currently selected)
-  const show = (e: { id: string; group: string }) => !settings.simpleMode || e.group === "WCA" || e.id === value;
   return (
     <select className={`input !w-auto ${className}`} value={value} onChange={(e) => onChange(e.target.value)}>
-      {EVENT_GROUPS.filter((g) => EVENTS.some((e) => e.group === g && show(e))).map((g) => (
-        <optgroup key={g} label={settings.simpleMode && g === "WCA" ? "Puzzles" : g}>
-          {EVENTS.filter((e) => e.group === g && show(e)).map((e) => (
+      {EVENT_GROUPS.map((g) => (
+        <optgroup key={g} label={g}>
+          {EVENTS.filter((e) => e.group === g).map((e) => (
             <option key={e.id} value={e.id}>
               {e.name}
             </option>

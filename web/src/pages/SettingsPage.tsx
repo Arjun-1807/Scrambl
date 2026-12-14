@@ -34,18 +34,7 @@ export default function SettingsPage() {
       <h1 className="text-2xl font-bold">Settings</h1>
 
       <section className="card p-5">
-        <div className="label mb-2">You & layout</div>
-        <Row title="Your level" desc="Decides what the Home page suggests next">
-          <select className="input !w-auto !py-1 text-sm" value={s.level || "beginner"} onChange={(e) => set({ level: e.target.value as typeof s.level })}>
-            <option value="new">Can't solve it yet</option>
-            <option value="beginner">Can solve it, slowly</option>
-            <option value="intermediate">Speedsolving with CFOP</option>
-            <option value="advanced">Experienced</option>
-          </select>
-        </Row>
-        <Row title="Simple mode" desc="Hides stats, blindfolded and other advanced tools from the menu, and shows only the main puzzles">
-          <Toggle on={s.simpleMode} onChange={(v) => set({ simpleMode: v })} />
-        </Row>
+        <div className="label mb-2">Help</div>
         <Row title="Page tips" desc="The short 'how this page works' boxes you dismissed">
           <button className="btn btn-sm" onClick={() => { useKV.getState().set("tipsHidden", []); toast("Tips will show again"); }}>
             Show tips again

@@ -23,7 +23,7 @@ export default function LearningPath() {
   const M: Milestone[] = [
     { id: "notation", title: "Read move notation", when: "Start here", text: "Know what R, U', F2, r, M and x mean so you can follow any alg.", links: [{ to: "/learn/notation", label: "Notation" }] },
     { id: "beginner", title: "Solve with the beginner method", when: "First solve", text: "Learn the 7 steps and solve the cube on your own, without looking anything up.", links: [{ to: "/learn", label: "Beginner method" }, { to: "/learn/solve", label: "Guided solve" }, { to: "/learn/practice", label: "Step practice" }] },
-    { id: "timer", title: "Time your solves", when: "Right after", text: "Use the timer and aim for a steady average. Practice matters more than new algorithms.", links: [{ to: "/timer", label: "Timer" }] },
+    { id: "timer", title: "Time your solves", when: "Right after", text: "Use the timer and aim for a steady average. Practice matters more than new algorithms.", links: [{ to: "/", label: "Timer" }] },
     { id: "fingertricks", title: "Good fingertricks", when: "Early", text: "Turn with fingers and wrists instead of whole-hand grabs. It's much easier to learn good habits early than to fix them later.", links: [{ to: "/trainer/fingertricks", label: "Fingertricks" }] },
     {
       id: "4lll",

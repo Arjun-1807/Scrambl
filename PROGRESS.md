@@ -30,5 +30,6 @@ Ideas for later: nicer ZBLL algs, Roux/CMLL/COLL alg sets in the trainer, more p
 - Ideas not done yet: 2x2 beginner/CLL/EG sets, COLL alg set, 4x4 parity guide.
 
 ## 2026-12-14 (evening): beginner-friendliness
-- First-run onboarding (settings.level), Home page with one "next step" (pages/HomePage.tsx), simple mode (settings.simpleMode: fewer nav items, WCA puzzles only, folded options), trainer hub grouped Start here / Next / Advanced, `?preset=` focus on alg pages, dismissible PageTip boxes (kv tipsHidden). Routes: / redirects to /home or /timer; timer is /timer.
+- Timer stays the core/landing page (user feedback: no onboarding question, no home page, no simple mode; those were tried and removed).
+- Kept: plain-language trainer hub grouped Start here / Next / Advanced, `?preset=` focus on alg pages, extra alg-page filters folded under "More options", dismissible PageTip boxes (kv tipsHidden, "Show tips again" in Settings).
 - Unexplained: the devtester account's earlier test solves (ids 1-11) were gone from the DB; no code path found that deletes them automatically. Keep an eye on it.

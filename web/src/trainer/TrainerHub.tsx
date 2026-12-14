@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { SET_MAP } from "./sets";
 import CaseImage from "./CaseImage";
-import { useKV, useSettings } from "../lib/store";
+import { useKV } from "../lib/store";
 import type { CaseProgress } from "./progress";
 import PageTip from "../components/PageTip";
 
@@ -25,8 +25,7 @@ const Emoji = ({ e }: { e: string }) => <div className="w-16 h-16 grid place-ite
 
 export default function TrainerHub() {
   const kv = useKV((s) => s.data);
-  const [settings] = useSettings();
-  const [showAdvanced, setShowAdvanced] = useState(!settings.simpleMode);
+  const [showAdvanced, setShowAdvanced] = useState(true);
 
   const setCard = (id: string, title: string, subtitle: string, preset?: string, sampleIdx = 0) => {
     const set = SET_MAP[id];
