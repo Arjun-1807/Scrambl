@@ -12,6 +12,7 @@ import SessionManager from "../components/SessionManager";
 import AverageModal from "../components/AverageModal";
 import { IconChevronLeft, IconChevronRight, IconCopy, IconEdit, IconRefresh, IconSettings, IconTrash } from "../components/Icons";
 import type { Solve } from "../lib/api";
+import { isTouchDevice, useGestures, type SwipeDir } from "../lib/gestures";
 
 export function EventSelect({ value, onChange, className = "" }: { value: string; onChange: (v: string) => void; className?: string }) {
   return (
@@ -50,6 +51,10 @@ export default function TimerPage() {
   const [typed, setTyped] = useState("");
   const [lastSolveId, setLastSolveId] = useState<number | null>(null);
   const touchRef = useRef<HTMLDivElement>(null);
+  const [sheetOpen, setSheetOpen] = useState(false); // phones: times list slides up from the bottom
+  const sheetHandle = useRef<HTMLDivElement>(null);
+  useGestures(sheetHandle, { onSwipe: (d) => d === "down" && setSheetOpen(false), onTap: () => setSheetOpen(false) });
+  const touch = isTouchDevice();
 
   const newScramble = useCallback(
     async (ev = event) => {
@@ -79,7 +84,14 @@ export default function TimerPage() {
   }, [event, currentId]);
 
   const shownScramble = histIdx >= 0 ? history[histIdx] : scramble;
-  const anyModal = !!modalSolve || manageOpen || editScr || !!avgModal;
+  const anyModal = !!modalSolve || manageOpen || editScr || !!avgModal || sheetOpen;
+  const prevScramble = () => history.length > 0 && histIdx !== 0 && setHistIdx(histIdx === -1 ? history.length - 1 : histIdx - 1);
+  const nextScramble = () => (histIdx >= 0 ? setHistIdx(histIdx + 1 >= history.length ? -1 : histIdx + 1) : newScramble());
+  const onSwipe = (d: SwipeDir) => {
+    if (d === "left") nextScramble();
+    else if (d === "right") prevScramble();
+    else if (d === "up") setSheetOpen(true);
+  };
 
   const onStop = useCallback(
     async (r: { time_ms: number; penalty: number }) => {
@@ -106,6 +118,7 @@ export default function TimerPage() {
     onStart: () => settings.focusMode && setFocus(true),
     onCancel: () => setFocus(false),
     touchTarget: touchRef,
+    onSwipe,
   });
 
   useEffect(() => {
@@ -165,8 +178,16 @@ export default function TimerPage() {
 
   return (
     <div className="h-full flex flex-col lg:flex-row">
-      {/* left panel: stats + solves */}
-      <section className={`lg:w-80 shrink-0 border-b lg:border-b-0 lg:border-r border-line flex flex-col min-h-0 order-2 lg:order-1 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
+      {sheetOpen && <div className="lg:hidden fixed inset-0 z-40 bg-black/50 fade-in" onClick={() => setSheetOpen(false)} />}
+      {/* left panel: stats + solves. On phones it is a bottom sheet (swipe up on the timer, or the Times button). */}
+      <section
+        className={`lg:w-80 shrink-0 lg:border-r border-line flex flex-col min-h-0 lg:order-1 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}
+          max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:h-[82dvh] max-lg:bg-panel max-lg:rounded-t-2xl max-lg:border-t max-lg:shadow-2xl max-lg:transition-transform max-lg:duration-300 max-lg:pb-[env(safe-area-inset-bottom)] ${sheetOpen ? "" : "max-lg:translate-y-full max-lg:pointer-events-none"}`}
+      >
+        <div ref={sheetHandle} className="lg:hidden flex flex-col items-center pt-2 pb-1 touch-none">
+          <div className="w-10 h-1.5 rounded-full bg-line" />
+          <div className="text-[11px] text-muted mt-1">swipe down to close</div>
+        </div>
         <div className="p-3 flex items-center gap-2 border-b border-line">
           <select className="input !py-1.5 text-sm" value={currentId ?? ""} onChange={(e) => selectSession(Number(e.target.value))}>
             {sessions.map((s) => (
@@ -220,7 +241,7 @@ export default function TimerPage() {
             <span>mean {fmt(stats.mean, settings.decimals)}</span>
           </div>
         </div>
-        <div className="flex-1 min-h-0 overflow-auto max-h-72 lg:max-h-none">
+        <div className="flex-1 min-h-0 overflow-auto overscroll-contain">
           <table className="w-full text-sm tabular">
             <thead className="sticky top-0 bg-panel text-muted text-xs">
               <tr>
@@ -253,14 +274,14 @@ export default function TimerPage() {
       </section>
 
       {/* main */}
-      <section ref={touchRef} className="flex-1 min-w-0 min-h-[70vh] lg:min-h-0 flex flex-col order-1 lg:order-2 select-none relative">
+      <section ref={touchRef} className="flex-1 min-w-0 min-h-0 flex flex-col lg:order-2 select-none relative max-lg:touch-none">
         <div className={`flex flex-wrap items-center gap-2 p-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
           <EventSelect value={event} onChange={(v) => session && updateSession(session.id, { puzzle: v })} className="!py-1.5 text-sm" />
           <div className="flex items-center gap-1 ml-auto">
-            <button className="btn btn-ghost btn-sm" title="Previous scramble" disabled={history.length === 0 || histIdx === 0} onClick={() => setHistIdx(histIdx === -1 ? history.length - 1 : histIdx - 1)}>
+            <button className="btn btn-ghost btn-sm" title="Previous scramble" disabled={history.length === 0 || histIdx === 0} onClick={prevScramble}>
               <IconChevronLeft size={16} />
             </button>
-            <button className="btn btn-ghost btn-sm" title="Next scramble" onClick={() => (histIdx >= 0 ? setHistIdx(histIdx + 1 >= history.length ? -1 : histIdx + 1) : newScramble())}>
+            <button className="btn btn-ghost btn-sm" title="Next scramble" onClick={nextScramble}>
               <IconChevronRight size={16} />
             </button>
             <button className="btn btn-ghost btn-sm" title="New scramble (Alt+N)" onClick={() => newScramble()}>
@@ -278,7 +299,15 @@ export default function TimerPage() {
         {!focus && (
           <div className="px-3 pb-3">
             <PageTip id="timer" title="Using the timer">
-              <b>1.</b> Scramble your cube with the moves shown (white on top, green in front). <b>2.</b> Hold <b>space</b> (or touch and hold the timer on a phone) until the numbers turn green, then let go to start. <b>3.</b> Press any key (or tap) to stop. Your times and averages appear in the times list.
+              {touch ? (
+                <>
+                  <b>1.</b> Scramble your cube with the moves shown (white on top, green in front). <b>2.</b> Touch and hold anywhere here until the numbers turn green, then let go to start. <b>3.</b> Tap to stop. Swipe <b>left/right</b> for the next/previous scramble, <b>up</b> for your times.
+                </>
+              ) : (
+                <>
+                  <b>1.</b> Scramble your cube with the moves shown (white on top, green in front). <b>2.</b> Hold <b>space</b> until the numbers turn green, then let go to start. <b>3.</b> Press any key to stop. Your times and averages appear in the times list.
+                </>
+              )}
             </PageTip>
           </div>
         )}
@@ -350,7 +379,7 @@ export default function TimerPage() {
               )}
               {!focus && solves.length === 0 && (
                 <div className="mt-6 text-sm text-muted">
-                  Hold <span className="kbd">space</span> (or touch) until the time turns green, release to start.
+                  {touch ? "Touch and hold until the time turns green, let go to start." : <>Hold <span className="kbd">space</span> until the time turns green, release to start.</>}
                   {settings.inspection && " Inspection is on: tap once to start the 15s countdown."}
                 </div>
               )}
@@ -359,7 +388,10 @@ export default function TimerPage() {
         </div>
 
         <div className={`flex items-end justify-between p-3 gap-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
-          <div className="flex gap-2 text-xs">
+          <div className="flex flex-wrap gap-2 text-xs">
+            <button className="chip lg:hidden" onClick={() => setSheetOpen(true)}>
+              ▴ Times · {solves.length}
+            </button>
             <button className={`chip ${settings.inspection ? "chip-on" : ""}`} onClick={() => setSettings({ inspection: !settings.inspection })}>
               Inspection
             </button>
@@ -368,7 +400,7 @@ export default function TimerPage() {
             </button>
           </div>
           {settings.showScrambleImage && shownScramble && (
-            <div className="card p-2 w-[min(260px,45vw)]">
+            <div className="card p-2 w-[min(260px,40vw)] shrink-0">
               <ScramblePreview event={event} scramble={EVENT_MAP[event]?.group === "Relays" ? "" : shownScramble} size={20} />
             </div>
           )}

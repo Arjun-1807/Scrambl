@@ -1,5 +1,6 @@
+import { useGestures } from "../lib/gestures";
 import PageTip from "../components/PageTip";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { solver } from "../lib/solverClient";
 import { scrambleForCubie } from "../cube/solver333.ts";
@@ -94,6 +95,17 @@ export default function F2LTrainer() {
     return () => window.removeEventListener("keydown", h);
   }, [loading, problem, sol, next, reveal]);
 
+  // phones: tap the card = space (reveal, then next), swipe left = next case
+  const tapCard = useRef<HTMLDivElement>(null);
+  useGestures(tapCard, {
+    onTap: () => {
+      if (loading || !problem) return;
+      if (sol) next();
+      else reveal();
+    },
+    onSwipe: (d) => d === "left" && next(),
+  });
+
   const frameState = problem ? fromCubie(problem.frame) : null;
   const prefix = (problem ? [crossRot, SLOT_ROT[problem.slot]].filter(Boolean).join(" ") : "");
 
@@ -177,7 +189,7 @@ export default function F2LTrainer() {
         </div>
       </div>
 
-      <div className="card p-6 flex flex-col items-center gap-4">
+      <div ref={tapCard} className="card p-6 flex flex-col items-center gap-4 touch-pan-y">
         {!ready ? (
           <div className="text-muted animate-pulse py-10 text-center">
             Building F2L pruning tables (only once per visit, a few seconds)…

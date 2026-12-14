@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useGestures } from "../lib/gestures";
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { applyAlg, solved, countMoves } from "../cube/cube.ts";
 import { generateScramble } from "../lib/events";
 import { beginnerSolve, STAGES, type Segment } from "./beginner";
@@ -47,6 +48,10 @@ export default function GuidedSolve() {
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [go]);
+
+  // phones: swipe left = next step, right = back, tap = next
+  const tapCard = useRef<HTMLDivElement>(null);
+  useGestures(tapCard, { onTap: () => go(1), onSwipe: (d) => (d === "left" ? go(1) : d === "right" ? go(-1) : undefined) });
 
   return (
     <div className="flex flex-col gap-4">
@@ -116,7 +121,7 @@ export default function GuidedSolve() {
         </div>
 
         <div className="flex flex-col gap-3 min-w-0">
-          <div className="card p-5 min-h-36">
+          <div ref={tapCard} className="card p-5 min-h-36 touch-pan-y">
             {cur ? (
               <>
                 <div className="label mb-1">

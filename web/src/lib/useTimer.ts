@@ -1,3 +1,4 @@
+import { buzz, swipeDir, type SwipeDir } from "./gestures";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type TimerPhase = "idle" | "inspect" | "holding" | "ready" | "running" | "stopped";
@@ -17,6 +18,8 @@ interface Options {
   onCancel?: () => void;
   /** element that receives touch input; keyboard is global */
   touchTarget?: React.RefObject<HTMLElement | null>;
+  /** finger swipe on the touch target while the timer isn't running */
+  onSwipe?: (dir: SwipeDir) => void;
 }
 
 function speak(text: string) {
@@ -185,28 +188,63 @@ export function useTimer(opts: Options) {
     };
   }, [press, release, cancel]);
 
+  // Touch: hold to arm, release to start, touch to stop. A finger that moves (while not
+  // running) is a swipe instead: the hold is dropped and onSwipe gets the direction.
   useEffect(() => {
     const el = opts.touchTarget?.current;
     if (!el) return;
+    const skip = (e: TouchEvent) => !o.current.enabled || !!(e.target as HTMLElement).closest("button, a, input, select, textarea, [data-no-gesture]");
+    let start: { x: number; y: number; t: number } | null = null;
+    let swiping = false;
     const ts = (e: TouchEvent) => {
-      if (!o.current.enabled) return;
-      if ((e.target as HTMLElement).closest("button, a, input, select, textarea")) return;
+      if (skip(e)) return;
       e.preventDefault();
+      if (e.touches.length > 1) return;
+      const t = e.touches[0];
+      start = { x: t.clientX, y: t.clientY, t: performance.now() };
+      swiping = false;
       press();
     };
+    const tm = (e: TouchEvent) => {
+      if (!start || swiping || phaseRef.current === "running") return;
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - start.x, t.clientY - start.y) > 24) {
+        swiping = true;
+        // drop the hold without starting anything
+        clearTimeout(holdTimer.current);
+        if (phaseRef.current === "holding" || phaseRef.current === "ready") go(holdingFrom.current === "inspect" ? "inspect" : holdingFrom.current);
+      }
+    };
     const te = (e: TouchEvent) => {
-      if (!o.current.enabled) return;
-      if ((e.target as HTMLElement).closest("button, a, input, select, textarea")) return;
+      if (skip(e)) return;
       e.preventDefault();
+      if (swiping && start) {
+        const t = e.changedTouches[0];
+        const dir = swipeDir(t.clientX - start.x, t.clientY - start.y, performance.now() - start.t, 40);
+        start = null;
+        swiping = false;
+        if (dir) o.current.onSwipe?.(dir);
+        return;
+      }
+      start = null;
       release();
     };
     el.addEventListener("touchstart", ts, { passive: false });
+    el.addEventListener("touchmove", tm, { passive: true });
     el.addEventListener("touchend", te, { passive: false });
+    el.addEventListener("touchcancel", te, { passive: false });
     return () => {
       el.removeEventListener("touchstart", ts);
+      el.removeEventListener("touchmove", tm);
       el.removeEventListener("touchend", te);
+      el.removeEventListener("touchcancel", te);
     };
   }, [opts.touchTarget, press, release]);
+
+  // haptic ticks: when the timer turns green and when it stops
+  useEffect(() => {
+    if (phase === "ready" || phase === "stopped") buzz(phase === "ready" ? 15 : 25);
+  }, [phase]);
 
   return { phase, elapsed, inspectLeft, cancel, reset: () => go("idle") };
 }

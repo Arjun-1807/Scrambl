@@ -1,3 +1,4 @@
+import { useGestures } from "../lib/gestures";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type AlgSet, type AlgCase, trainingScramble, caseFrequency } from "./sets";
 import { bracketTriggers } from "./triggers";
@@ -156,6 +157,11 @@ export default function TrainSession({
     holdDelay: settings.holdDelay,
     enabled: mode !== "drill" && !roundDone && !!current?.scramble,
     touchTarget: touchRef,
+    // phones: swipe up = show more of the hint (like →), down = hide it (like ←)
+    onSwipe: (d) => {
+      if (d === "up") setHint((x) => Math.min(algMoves.length, x + Math.max(1, Math.ceil(algMoves.length / 4))));
+      else if (d === "down") setHint(0);
+    },
     onStop: ({ time_ms }) => {
       if (!current) return;
       record(current.c, time_ms, current.preAuf);
@@ -192,6 +198,18 @@ export default function TrainSession({
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [mode, current, timer.phase, algMoves.length]);
+
+  // drill mode on phones: tap = space (reveal, then next case)
+  useGestures(touchRef, {
+    enabled: mode === "drill",
+    onTap: () => {
+      if (!current || roundDone) return;
+      if (!revealed) {
+        setRevealed(true);
+        record(current.c, performance.now() - drillStart, "");
+      } else nextCase();
+    },
+  });
 
   const sessionTimes = attempts.filter((a) => !a.missed).map((a) => a.time);
   const sessionMean = sessionTimes.length ? sessionTimes.reduce((a, b) => a + b, 0) / sessionTimes.length : NaN;

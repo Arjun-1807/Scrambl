@@ -72,6 +72,13 @@ A speedcubing timer and trainer for you and a few friends. It combines csTimer's
   - Old Pochmann setups
 - A commutator drill that tracks your slowest pairs, and a "Learn" guide.
 
+## On phones
+
+- Bottom tab bar; pop-ups open as bottom sheets (swipe down to close).
+- Timer: touch and hold until green, let go to start, tap to stop. Swipe **left/right** for the next/previous scramble, **up** for your times. Short vibrations on green and stop (Android).
+- Trainers: tap the main card where desktop uses space (cross, F2L, memo, step practice, drill mode); swipe left for the next one. Guided solve: swipe left/right through the steps. Alg trainer: swipe up/down to show/hide the hint.
+- "Add to Home Screen" opens it full screen like an app.
+
 ## Development
 
 ```bash

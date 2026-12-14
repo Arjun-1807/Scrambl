@@ -1,3 +1,4 @@
+import { useGestures } from "../lib/gestures";
 import PageTip from "../components/PageTip";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -126,6 +127,18 @@ export default function CrossTrainer() {
     return () => window.removeEventListener("keydown", h);
   }, [problem, loading, revealed, t0, next, reveal]);
 
+  // phones: tap the card = space, swipe left = next scramble
+  const tapCard = useRef<HTMLDivElement>(null);
+  useGestures(tapCard, {
+    onTap: () => {
+      if (!problem || loading) return;
+      if (revealed) next();
+      else if (t0 == null) setT0(performance.now());
+      else reveal();
+    },
+    onSwipe: (d) => d === "left" && next(),
+  });
+
   const toggle = (key: "colors" | "moves", v: number) => {
     const cur = o[key];
     const nextVals = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v];
@@ -181,7 +194,7 @@ export default function CrossTrainer() {
         </div>
       </div>
 
-      <div className="card p-6 flex flex-col items-center gap-4 min-h-64">
+      <div ref={tapCard} className="card p-6 flex flex-col items-center gap-4 min-h-64 touch-pan-y">
         {!ready || (loading && !problem) ? (
           <div className="text-muted animate-pulse py-10">Preparing cross tables…</div>
         ) : problem ? (

@@ -61,3 +61,20 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .toggle.on { background: var(--color-accent); }
 .toggle.on::after { transform: translateX(16px); }
 twisty-player { width: 100%; height: 100%; }
+
+/* ---------- phones & touch ---------- */
+html, body { overscroll-behavior: none; }            /* no pull-to-refresh / bounce stealing timer touches */
+* { -webkit-tap-highlight-color: transparent; }
+button, a, .chip, .btn, [role=switch] { touch-action: manipulation; } /* no double-tap zoom delay */
+@media (pointer: coarse) {
+  /* iOS zooms into any field under 16px when you tap it */
+  input, select, textarea, .input { font-size: 16px !important; }
+  /* bigger hit targets for fingers */
+  .btn-sm { min-height: 34px; }
+  .chip { padding: .35rem .75rem; }
+  .btn:hover, .btn-ghost:hover { background: inherit; }
+}
+@media (max-width: 639px) {
+  .sheet-up { animation: sheet-up .22s ease-out; }
+}
+@keyframes sheet-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }

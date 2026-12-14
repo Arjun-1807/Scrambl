@@ -1,3 +1,4 @@
+import { useGestures, isTouchDevice } from "../lib/gestures";
 import PageTip from "../components/PageTip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { applyAlg, solved } from "../cube/cube.ts";
@@ -87,6 +88,13 @@ export default function MemoTrainer() {
     return () => window.removeEventListener("keydown", h);
   }, [advance, phase]);
 
+  // phones: tap the card instead of pressing space
+  const tapCard = useRef<HTMLDivElement>(null);
+  useGestures(tapCard, { onTap: () => phase !== "done" && advance() });
+  const touch = isTouchDevice();
+  const key = touch ? "Tap here" : <>Press <span className="kbd">space</span></>;
+  const keyLower = touch ? "tap here" : <>press <span className="kbd">space</span></>;
+
   async function saveResult(ok: boolean) {
     setSuccess(ok);
     try {
@@ -130,14 +138,14 @@ export default function MemoTrainer() {
         <span className="text-xs text-muted ml-auto">{method.description}</span>
       </div>
 
-      <div className="card p-6 flex flex-col items-center gap-4">
+      <div ref={tapCard} className="card p-6 flex flex-col items-center gap-4 touch-pan-y">
         <div className="text-xs text-muted">Hold the cube with white on top and green in front, then scramble</div>
         <div className={`font-mono text-center text-xl md:text-2xl ${running ? "opacity-30" : ""}`}>{scramble || "…"}</div>
         <div className={`timer-digits text-7xl ${phase === "memo" ? "text-warn" : phase === "exec" ? "text-accent" : ""}`}>{fmt(shownTime, 2)}</div>
         <div className="text-sm text-muted h-5">
-          {phase === "ready" && <>Press <span className="kbd">space</span> to start memorising</>}
-          {phase === "memo" && <>Memorising… press <span className="kbd">space</span> when you put the blindfold on</>}
-          {phase === "exec" && <>Executing… press <span className="kbd">space</span> when done</>}
+          {phase === "ready" && <>{key} to start memorising</>}
+          {phase === "memo" && <>Memorising… {keyLower} when you put the blindfold on</>}
+          {phase === "exec" && <>Executing… {keyLower} when done</>}
           {phase === "done" && <>memo {fmt(memoTime, 2)} · execution {fmt(execTime, 2)}</>}
         </div>
         <div className="flex flex-wrap gap-2 justify-center">

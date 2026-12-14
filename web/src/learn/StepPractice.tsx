@@ -1,3 +1,4 @@
+import { useGestures } from "../lib/gestures";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { applyAlg, solved, toCubie } from "../cube/cube.ts";
@@ -85,6 +86,10 @@ export default function StepPractice() {
     return () => window.removeEventListener("keydown", h);
   }, [toggleTimer]);
 
+  // phones: tap the card = space (start/stop the timer), swipe left = next position
+  const tapCard = useRef<HTMLDivElement>(null);
+  useGestures(tapCard, { onTap: toggleTimer, onSwipe: (d) => d === "left" && next() });
+
   const frame = stageFrame(stage);
   const baseSetup = pos ? `${pos.scramble} ${frame}`.trim() : "";
   const setup = pos ? [baseSetup, ...pos.segments.slice(0, Math.max(0, segIdx)).map((s) => s.alg)].join(" ") : "";
@@ -100,7 +105,7 @@ export default function StepPractice() {
         ))}
       </div>
       <div className="grid lg:grid-cols-[1fr_300px] gap-4">
-        <div className="card p-6 flex flex-col items-center gap-4">
+        <div ref={tapCard} className="card p-6 flex flex-col items-center gap-4 touch-pan-y">
           <div className="label">
             Step {stage}: {STAGES[stage - 1].title}
           </div>
