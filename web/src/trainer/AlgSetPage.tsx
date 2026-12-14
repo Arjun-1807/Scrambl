@@ -237,6 +237,20 @@ function CaseModal({
   const [err, setErr] = useState("");
   const all = [...c.algs, ...(progress.custom ?? [])];
   const chosen = progress.alg || c.algs[0];
+  function addCustom() {
+    const a = newAlg.trim();
+    if (!a) return;
+    let ok = false;
+    try {
+      ok = algSolvesCase(set, c, a);
+    } catch {
+      return setErr("Couldn't parse that alg.");
+    }
+    if (!ok) return setErr("That alg doesn't solve this case (checked up to AUF).");
+    update({ custom: [...(progress.custom ?? []), a], alg: a });
+    setNewAlg("");
+  }
+
   return (
     <Modal open onClose={onClose} title={c.name} wide>
       <div className="flex flex-col md:flex-row gap-6">
@@ -276,17 +290,8 @@ function CaseModal({
             </div>
           ))}
           <div className="flex gap-2 mt-2">
-            <input className="input font-mono text-sm" placeholder="Add your own alg, e.g. R U R' U'…" value={newAlg} onChange={(e) => { setNewAlg(e.target.value); setErr(""); }} />
-            <button
-              className="btn"
-              onClick={() => {
-                const a = newAlg.trim();
-                if (!a) return;
-                if (!algSolvesCase(set, c, a)) return setErr("That alg doesn't solve this case (checked up to AUF).");
-                update({ custom: [...(progress.custom ?? []), a], alg: a });
-                setNewAlg("");
-              }}
-            >
+            <input className="input font-mono text-sm" placeholder="Add your own alg, e.g. R U R' U'…" value={newAlg} onChange={(e) => { setNewAlg(e.target.value); setErr(""); }} onKeyDown={(e) => e.key === "Enter" && addCustom()} />
+            <button className="btn" onClick={addCustom}>
               Add
             </button>
           </div>

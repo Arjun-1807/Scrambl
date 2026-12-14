@@ -116,7 +116,7 @@ export default function StatsPage() {
             <LineChart data={chart} margin={{ left: -10, right: 10 }}>
               <CartesianGrid stroke="#232836" vertical={false} />
               <XAxis dataKey="i" tick={tick} stroke="#232836" />
-              <YAxis tick={tick} stroke="#232836" domain={["auto", "auto"]} tickFormatter={(v) => fmt(v * 1000, 0)} />
+              <YAxis tick={tick} stroke="#232836" domain={["auto", "auto"]} tickFormatter={(v: number) => (v < 20 ? v.toFixed(1) : fmt(v * 1000, 0))} />
               <Tooltip contentStyle={{ background: "#12151c", border: "1px solid #232836", borderRadius: 10 }} formatter={(v: number) => fmt(v * 1000, d)} labelFormatter={(l) => `Solve ${l}`} />
               <Line type="monotone" dataKey="time" stroke="#4b5468" dot={false} strokeWidth={1} isAnimationActive={false} connectNulls />
               <Line type="monotone" dataKey="ao5" stroke="var(--color-accent)" dot={false} strokeWidth={2} isAnimationActive={false} />

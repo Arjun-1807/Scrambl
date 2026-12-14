@@ -5,6 +5,7 @@ import ZBLL from "../data/zbll.json";
 import { applyAlg, invertAlg, solved, toCubie, type Cubie, type State, cubieMultiply, fromCubie, randomInt } from "../cube/cube.ts";
 import { U_POW, canonicalLL } from "../cube/llcase.ts";
 import { randomSubsetCubie, SUBSETS, scrambleForCubie } from "../cube/solver333.ts";
+import { standardFromRotated } from "../cube/orient.ts";
 
 export interface AlgCase {
   id: string;
@@ -137,7 +138,9 @@ export async function trainingScramble(set: AlgSet, c: AlgCase): Promise<{ scram
   else if (set.kind === "f2l") before = randomSubsetCubie(SUBSETS.ll);
   else before = U_POW[randomInt(4)];
   // state = before * case * U^a  -> solver does U^-a then the alg
-  const st = cubieMultiply(cubieMultiply(before, caseC), U_POW[a]);
+  let st = cubieMultiply(cubieMultiply(before, caseC), U_POW[a]);
+  // F2L is trained white-cross-on-bottom: scramble in standard orientation, then the solver does z2
+  if (set.kind === "f2l") st = standardFromRotated(st, "z2");
   const scramble = await scrambleForCubie(st);
   const preAuf = ["", "U'", "U2", "U"][a];
   return { scramble, preAuf };

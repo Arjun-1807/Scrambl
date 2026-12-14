@@ -297,7 +297,12 @@ export default function TrainSession({
                     )}
                   </div>
                 )}
-                {!running && !lastShown && <div className="text-sm text-muted">Hold space (or touch) to start, any key to stop.</div>}
+                {!running && !lastShown && (
+                  <div className="text-sm text-muted text-center">
+                    {set.kind === "f2l" && <div>Scramble with white on top and green in front, then rotate <b className="text-text">z2</b> (white cross on the bottom).</div>}
+                    Hold space (or touch) to start, any key to stop.
+                  </div>
+                )}
               </>
             )}
           </div>
