@@ -1,16 +1,16 @@
-import { useEffect } from "react";
+import { lazy, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth, useData, useKV, useSettings } from "./lib/store";
 import Layout from "./components/Layout";
 import LoginPage from "./pages/LoginPage";
 import TimerPage from "./pages/TimerPage";
-import StatsPage from "./pages/StatsPage";
-import SettingsPage from "./pages/SettingsPage";
-import TrainerHub from "./trainer/TrainerHub";
-import AlgSetPage from "./trainer/AlgSetPage";
-import CrossTrainer from "./trainer/CrossTrainer";
-import F2LTrainer from "./trainer/F2LTrainer";
-import BldPage from "./bld/BldPage";
+const StatsPage = lazy(() => import("./pages/StatsPage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const TrainerHub = lazy(() => import("./trainer/TrainerHub"));
+const AlgSetPage = lazy(() => import("./trainer/AlgSetPage"));
+const CrossTrainer = lazy(() => import("./trainer/CrossTrainer"));
+const F2LTrainer = lazy(() => import("./trainer/F2LTrainer"));
+const BldPage = lazy(() => import("./bld/BldPage"));
 
 function Loading() {
   return (

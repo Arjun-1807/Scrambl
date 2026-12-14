@@ -1,0 +1,97 @@
+# Scrambl
+
+A speedcubing timer and trainer for you and a few friends. It combines csTimer's timer, scrambles, sessions and stats with a Strati-style trainer for OLL, PLL, ZBLL, F2L, cross and blindfolded. Smart-cube and Bluetooth support are intentionally left out.
+
+## Features
+
+**Timer**
+- Hold-to-start timer (space or touch), with a configurable hold delay.
+- WCA inspection, including voice alerts at 8 s and 12 s. Going over 15 s adds +2; over 17 s is a DNF.
+- Typing mode, focus mode, and OK / +2 / DNF penalties.
+- Scrambles:
+  - every WCA event (random-state, from cubing.js)
+  - 3x3 subsets: LL, PLL, ZBLL, COLL, LSLL, F2L, Roux CMLL, edges/corners only, <R,U>, <R,U,L>, <M,U>
+  - big cubes up to 11x11
+  - relays
+- 2D scramble previews.
+- Sessions per puzzle: create, rename, delete, and move solves between sessions.
+- Import from csTimer exports, export to Scrambl JSON, csTimer JSON, or CSV.
+- Stats:
+  - mo3 and ao5 through ao1000 (WCA trimming), with current and best values
+  - mean, standard deviation, progress chart, distribution and PB history
+  - average details you can copy as text
+- Keyboard shortcuts: Alt+1/2/3 sets the last solve to OK/+2/DNF, Alt+Z deletes it, Alt+N gives a new scramble, Esc cancels.
+
+**Algorithm trainer** (OLL 57, PLL 21, F2L 41, ZBLL 472)
+- Case images: top view with PLL arrows, an OLL view, and a 3D F2L view.
+- Each case has a status (new / learning / learned) and multiple algs. You can add your own; custom algs are checked against the case before they are saved. Bulk import is supported.
+- **Train**: real random-state scrambles that land on the case (with random AUF). Includes a progressive hint, last-case review and per-case stats. Case choice is weighted toward slow and new cases.
+- **Recap**: every selected case once, then a "Round complete" screen with options to repeat the slowest cases or those slower than your mean.
+- **Recognition**: see the case image, name it, and track recognition time.
+- Presets for 2-look OLL and 2-look PLL.
+
+**Solver-powered trainers**
+- **Cross**: choose the cross color(s) and an exact optimal length from 1 to 8 moves. A planning timer runs while you inspect. Afterwards you see every optimal solution, an optimal-cross comparison across all six colors, and optionally the best XCross for each slot.
+- **Advanced F2L**: options for:
+  - target slot
+  - pieces in the U layer only, or anywhere (including stuck in other slots)
+  - other slots solved (and kept solved) or free
+  - an allowed move set such as RU, RUF or RUFL
+
+  It then shows optimal solutions, plus solutions one or two moves longer if you ask for them.
+
+**Blindfolded**
+- Methods: Old Pochmann, M2/OP and 3-Style (UF/UFR). The memo trainer:
+  - times memo and execution separately
+  - checks the letters you traced
+  - shows the full memo with letter-pair images
+  - gives step-by-step execution, verified by simulating it on the cube
+- Letter scheme editor (Speffz by default, fully customisable) and a sticker quiz to learn it.
+- Letter pairs:
+  - images/words for all 576 pairs, with dictionary suggestions
+  - pronounceable sounds for audio memo, plus text-to-speech
+  - SM-2 spaced-repetition flashcards
+  - a memo drill
+- Algorithm tables:
+  - 378 corner and 440 edge 3-style commutators (generated and verified)
+  - M2 setups with the special cases
+  - Old Pochmann setups
+- A commutator drill that tracks your slowest pairs, and a "Learn" guide.
+
+## Development
+
+```bash
+npm install
+npm run dev        # API on :3001, web on :5173 (proxying /api)
+```
+
+Open http://localhost:5173 and create an account.
+
+Other useful commands:
+
+```bash
+npm test                                   # verify OLL/PLL data (case uniqueness, F2L preserved)
+node web/scripts/test-plan.ts              # simulate thousands of BLD solves for each method
+node web/scripts/gen-all.ts [f2l|zbll]     # regenerate F2L/ZBLL data
+node web/scripts/gen-comms.ts              # regenerate BLD comms/setups
+node web/scripts/gen-pairs.ts              # regenerate letter-pair word suggestions
+```
+
+Requires Node 22.18+. The server runs TypeScript directly through Node type stripping and uses the built-in `node:sqlite`, so there are no native dependencies.
+
+## Hosting for friends
+
+```bash
+INVITE_CODE=some-secret docker compose up -d --build
+```
+
+- Data lives in the `scrambl-data` volume, as a single SQLite file.
+- `REGISTRATION=invite` (the compose default) means friends need the invite code to sign up. Use `open` to allow anyone, or `closed` to stop new sign-ups.
+- Put it behind HTTPS, for example with Caddy (`reverse_proxy localhost:3001`) or a Cloudflare Tunnel, and set `COOKIE_SECURE=true`.
+- Without Docker: `npm run build && npm start`. Environment variables are listed in `.env.example`.
+
+## Notes
+
+- ZBLL algs are computer-generated (two-phase), so they are correct but not finger-friendly. Add your own per case, or paste a whole alg sheet into "Bulk import algs".
+- F2L algs are optimal solutions in <R,U,F,L>, chosen for ergonomics. The numbering is Scrambl's own, not the standard F2L 1-41 numbering.
+- About 0.5% of random 3-Style scrambles (several twisted or flipped pieces at once) are marked "check manually" in the memo trainer.

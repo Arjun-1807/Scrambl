@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useAuth } from "../lib/store";
 import { IconTimer, IconChart, IconTarget, IconEyeOff, IconSettings, IconLogout, IconMenu, IconX } from "./Icons";
 import { useUI } from "../lib/ui";
@@ -90,7 +90,9 @@ export default function Layout() {
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] card px-4 py-2 text-sm shadow-xl fade-in">{toast}</div>
       )}
       <main key={loc.pathname.split("/")[1]} className="flex-1 min-w-0 h-full overflow-auto pt-12 md:pt-0">
-        <Outlet />
+        <Suspense fallback={<div className="p-6 text-muted animate-pulse">Loading…</div>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );
