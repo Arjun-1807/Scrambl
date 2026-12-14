@@ -9,7 +9,7 @@ cubing.js provides WCA scrambles, the 3x3 solver and the 2D/3D players. Smart cu
 ## Phases
 - [x] A. Scaffold, auth, DB, app shell (Strati-like UI), timer, scrambles, sessions, stats, settings
 - [x] B. Cube lib (facelets, cubies, SVG case images), verified OLL/PLL/F2L/ZBLL data, alg trainer (Train/Drill/Recap, statuses, per-case stats)
-- [ ] C. Cross trainer (move-count filter) and F2L trainer (optimal solutions via worker)
+- [x] C. Cross trainer (move-count filter) and F2L trainer (optimal solutions via worker)
 - [ ] D. BLD: letter scheme, memo tracing (OP/OP, M2/OP, 3-style), generated comm/setup tables, letter-pair words, flashcards, drills
 - [ ] E. Browser testing via Claude in Chrome, Docker, README
 
