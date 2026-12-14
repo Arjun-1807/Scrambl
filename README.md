@@ -111,26 +111,23 @@ Render runs the app, Neon stores the data. Both have free plans.
 
 1. **Neon.** Create a project at neon.tech. On its dashboard, copy the connection string (it looks like `postgresql://user:password@ep-....neon.tech/neondb?sslmode=require`). The tables are created automatically on first start.
 2. **Push this repo to GitHub.**
-3. **Render.** At render.com: *New > Blueprint*, pick the repo. It reads `render.yaml` and asks for:
-   - `DATABASE_URL`: the Neon connection string
-   - `INVITE_CODE`: a code your friends need to sign up
-   (`REGISTRATION=invite`, `COOKIE_SECURE=true` and a random `JWT_SECRET` are set for you.)
-4. Open `https://<your-app>.onrender.com`, sign up with the invite code, and send friends the link and code.
+3. **Render.** At render.com: *New > Blueprint*, pick the repo. It reads `render.yaml` and asks for `DATABASE_URL`: paste the Neon connection string. (`COOKIE_SECURE=true` and a random `JWT_SECRET` are set for you.)
+4. Open `https://<your-app>.onrender.com`, sign up, and send your friends the link. Anyone with the link can make an account.
 5. **Stop it sleeping (optional).** Render's free plan sleeps after 15 idle minutes; the next visit then takes about a minute. Either:
    - add a free monitor at uptimerobot.com that checks `https://<your-app>.onrender.com/api/health` every 5-10 minutes (most reliable), or
    - in the GitHub repo: *Settings > Secrets and variables > Actions > Variables*, add `APP_URL` = `https://<your-app>.onrender.com`. The `keep-alive` workflow then pings it every 10 minutes.
    One always-on free service uses about 744 of Render's 750 free hours a month.
 
-Every push to GitHub redeploys automatically; data stays in Neon. Once everyone has joined, set `REGISTRATION=closed` in Render.
+Every push to GitHub redeploys automatically; data stays in Neon. If you ever want to stop new sign-ups, set `REGISTRATION=closed` in Render's environment settings (or `invite` plus an `INVITE_CODE` to require a code).
 
 ### Your own server: Docker
 
 ```bash
-INVITE_CODE=some-secret docker compose up -d --build
+docker compose up -d --build
 ```
 
 - Data lives in the `scrambl-data` volume (embedded Postgres). Set `DATABASE_URL` to use a hosted Postgres instead.
-- `REGISTRATION=invite` (the compose default) means friends need the invite code to sign up. Use `open` to allow anyone, or `closed` to stop new sign-ups.
+- Anyone with the link can sign up. Set `REGISTRATION=closed` to stop new sign-ups, or `invite` with an `INVITE_CODE` to require a code.
 - Put it behind HTTPS, for example with Caddy (`reverse_proxy localhost:3001`) or a Cloudflare Tunnel, and set `COOKIE_SECURE=true`.
 - Without Docker: `npm run build && npm start`. Environment variables are listed in `.env.example`.
 

@@ -1,4 +1,4 @@
-# Render Blueprint: New > Blueprint, pick this repo. Fill in the values marked sync: false.
+# Render Blueprint: New > Blueprint, pick this repo. Fill in DATABASE_URL.
 services:
   - type: web
     name: scrambl
@@ -12,10 +12,8 @@ services:
         value: "22"
       - key: DATABASE_URL # Neon connection string
         sync: false
-      - key: INVITE_CODE # friends need this to sign up
-        sync: false
-      - key: REGISTRATION
-        value: invite
+      - key: REGISTRATION # open: anyone with the link can sign up. Set to closed once everyone has joined.
+        value: open
       - key: COOKIE_SECURE
         value: "true"
       - key: JWT_SECRET

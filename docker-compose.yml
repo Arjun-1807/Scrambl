@@ -5,9 +5,9 @@ services:
     ports:
       - "3001:3001"
     environment:
-      # open | invite | closed. With "invite", new users need INVITE_CODE to sign up.
-      REGISTRATION: ${REGISTRATION:-invite}
-      INVITE_CODE: ${INVITE_CODE:-change-me}
+      # open (anyone with the link can sign up) | closed (no new accounts) | invite (needs INVITE_CODE)
+      REGISTRATION: ${REGISTRATION:-open}
+      INVITE_CODE: ${INVITE_CODE:-}
       # set to true when served over HTTPS (behind Caddy / nginx / Cloudflare)
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
     volumes:
