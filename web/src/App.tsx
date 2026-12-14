@@ -10,6 +10,7 @@ const TrainerHub = lazy(() => import("./trainer/TrainerHub"));
 const AlgSetPage = lazy(() => import("./trainer/AlgSetPage"));
 const CrossTrainer = lazy(() => import("./trainer/CrossTrainer"));
 const F2LTrainer = lazy(() => import("./trainer/F2LTrainer"));
+const FingertricksPage = lazy(() => import("./trainer/FingertricksPage"));
 const BldPage = lazy(() => import("./bld/BldPage"));
 
 function Loading() {
@@ -51,6 +52,7 @@ export default function App() {
         <Route path="stats" element={<StatsPage />} />
         <Route path="trainer" element={<TrainerHub />} />
         <Route path="trainer/cross" element={<CrossTrainer />} />
+        <Route path="trainer/fingertricks" element={<FingertricksPage />} />
         <Route path="trainer/f2l-solver" element={<F2LTrainer />} />
         <Route path="trainer/:setId" element={<AlgSetPage />} />
         <Route path="bld/*" element={<BldPage />} />

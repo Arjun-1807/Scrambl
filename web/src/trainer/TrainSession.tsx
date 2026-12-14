@@ -4,6 +4,8 @@ import CaseImage from "./CaseImage";
 import { type CaseProgress, defaultAlg, type CaseStats, type Status } from "./progress";
 import { useTimer } from "../lib/useTimer";
 import { useSettings } from "../lib/store";
+import { FingertrickLine } from "./FingertrickPanel";
+import { fingertricks, gripText } from "./fingertricks";
 import { fmt } from "../lib/time";
 import { IconX, IconEye } from "../components/Icons";
 import { expandAlg } from "../cube/cube.ts";
@@ -69,7 +71,8 @@ export default function TrainSession({
   removeResult: (id: number) => Promise<void>;
   onExit: () => void;
 }) {
-  const [settings] = useSettings();
+  const [settings, setSettings] = useSettings();
+  const showFt = settings.showFingertricks;
   const caseMap = useMemo(() => Object.fromEntries(set.cases.map((c) => [c.id, c])), [set]);
   const [queue, setQueue] = useState<string[]>(() => (mode === "recap" ? shuffle(caseIds) : []));
   const [current, setCurrent] = useState<{ c: AlgCase; scramble: string; preAuf: string } | null>(null);
@@ -197,7 +200,17 @@ export default function TrainSession({
         <span className="text-sm text-muted">
           {caseIds.length} cases {recapProgress && `· ${Math.max(0, caseIds.length - queue.length - (current ? 1 : 0))}/${caseIds.length} done`}
         </span>
-        <span className="text-sm text-muted ml-auto tabular">
+        <button
+          className={`chip ml-auto ${showFt ? "chip-on" : ""}`}
+          title="Show which finger does each move"
+          onClick={(e) => {
+            setSettings({ showFingertricks: !showFt });
+            e.currentTarget.blur();
+          }}
+        >
+          ✋ Fingertricks {showFt ? "on" : "off"}
+        </button>
+        <span className="text-sm text-muted tabular">
           {attempts.length} attempts · mean {fmt(sessionMean, 2)}
         </span>
         <button className="btn btn-sm" onClick={onExit}>
@@ -248,6 +261,7 @@ export default function TrainSession({
                     <div className="flex flex-col items-center gap-3 fade-in">
                       <div className="text-2xl font-semibold">{current.c.name}</div>
                       <div className="font-mono text-lg text-center">{alg(current.c)}</div>
+                      {showFt && <FtCompact alg={alg(current.c)} />}
                       <div className="flex gap-2">
                         <button className="btn btn-primary" onClick={() => nextCase()}>
                           Next (space)
@@ -289,7 +303,12 @@ export default function TrainSession({
                     <button className="btn btn-sm" onClick={() => setHint((h) => Math.min(algMoves.length, h + Math.max(1, Math.ceil(algMoves.length / 4))))}>
                       <IconEye size={14} /> Hint
                     </button>
-                    {hint > 0 && (
+                    {hint > 0 && showFt && (
+                      <div className="fade-in max-w-2xl">
+                        <FingertrickLine steps={(fingertricks(alg(current.c), 1)[0]?.steps ?? []).slice(0, hint)} preAuf={current.preAuf || undefined} />
+                      </div>
+                    )}
+                    {hint > 0 && !showFt && (
                       <div className="font-mono text-sm text-muted fade-in">
                         {current.preAuf && <span className="text-accent">({current.preAuf}) </span>}
                         {algMoves.slice(0, hint).join(" ")} {hint < algMoves.length && "…"}
@@ -320,6 +339,7 @@ export default function TrainSession({
                   {lastShown.preAuf && <span className="text-accent">({lastShown.preAuf}) </span>}
                   {alg(lastShown.c)}
                 </div>
+                {showFt && <FtCompact alg={alg(lastShown.c)} />}
                 <div className="flex gap-1">
                   {(["unknown", "learning", "learned"] as Status[]).map((s) => (
                     <button key={s} className={`chip ${(progress[lastShown.c.id]?.status ?? "unknown") === s ? "chip-on" : ""}`} onClick={() => setStatus(lastShown.c.id, s)}>
@@ -370,6 +390,19 @@ export default function TrainSession({
           </aside>
         </div>
       )}
+    </div>
+  );
+}
+
+function FtCompact({ alg }: { alg: string }) {
+  const v = fingertricks(alg, 1)[0];
+  if (!v) return null;
+  return (
+    <div className="flex flex-col items-center gap-1 max-w-md">
+      <FingertrickLine steps={v.steps} />
+      <div className="text-[11px] text-muted text-center">
+        Start: {gripText(v.start)}. Hover a move for details. All options are in the case details.
+      </div>
     </div>
   );
 }

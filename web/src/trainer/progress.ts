@@ -7,6 +7,7 @@ export interface CaseProgress {
   status?: Status;
   alg?: string; // chosen default alg (may be custom)
   custom?: string[]; // user-added algs
+  note?: string; // personal notes (fingertricks, recognition)
 }
 
 export function useCaseProgress(setId: string) {

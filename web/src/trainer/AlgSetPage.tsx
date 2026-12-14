@@ -8,6 +8,8 @@ import Modal from "../components/Modal";
 import { fmt } from "../lib/time";
 import { IconChevronLeft, IconPlay, IconTrash } from "../components/Icons";
 import { countMoves } from "../cube/cube.ts";
+import FingertrickPanel, { playerOpts } from "./FingertrickPanel";
+import { ergonomics } from "./fingertricks";
 
 const STATUS_COLOR: Record<Status, string> = { unknown: "bg-[#3a4152]", learning: "bg-warn", learned: "bg-good" };
 
@@ -227,8 +229,8 @@ function CaseModal({
 }: {
   c: AlgCase;
   onClose: () => void;
-  progress: { status?: Status; alg?: string; custom?: string[] };
-  update: (p: Partial<{ status: Status; alg: string; custom: string[] }>) => void;
+  progress: { status?: Status; alg?: string; custom?: string[]; note?: string };
+  update: (p: Partial<{ status: Status; alg: string; custom: string[]; note: string }>) => void;
   stats?: { count: number; best: number; avg: number };
   setId: string;
 }) {
@@ -237,6 +239,8 @@ function CaseModal({
   const [err, setErr] = useState("");
   const all = [...c.algs, ...(progress.custom ?? [])];
   const chosen = progress.alg || c.algs[0];
+  const [ftAlg, setFtAlg] = useState<string | null>(null);
+  const shownFt = ftAlg && all.includes(ftAlg) ? ftAlg : chosen;
   function addCustom() {
     const a = newAlg.trim();
     if (!a) return;
@@ -276,6 +280,17 @@ function CaseModal({
             <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer ${a === chosen ? "border-accent bg-accent/10" : "border-line hover:border-[#39405a]"}`} onClick={() => update({ alg: a })}>
               <span className="font-mono text-sm flex-1">{a}</span>
               <span className="text-xs text-muted">{countMoves(a)}m</span>
+              <ErgoBadge alg={a} />
+              <button
+                className={`text-xs px-1.5 rounded ${a === shownFt ? "text-accent" : "text-muted hover:text-text"}`}
+                title="Show fingertricks for this alg"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setFtAlg(a);
+                }}
+              >
+                ✋
+              </button>
               {i >= c.algs.length && (
                 <button
                   className="text-muted hover:text-bad"
@@ -298,6 +313,19 @@ function CaseModal({
           {err && <div className="text-sm text-bad">{err}</div>}
           <div className="text-xs text-muted">Custom algs are checked against the case before they are saved. Rotations, wide moves, slices and (R U R' U')2 / [R, U] notation are supported.</div>
         </div>
+      </div>
+      <div className="border-t border-line mt-5 pt-4 flex flex-col gap-3">
+        <div className="flex items-baseline gap-2">
+          <div className="label">Fingertricks</div>
+          <span className="font-mono text-sm">{shownFt}</span>
+        </div>
+        <FingertrickPanel alg={shownFt} {...playerOpts(setId)} />
+        <textarea
+          className="input text-sm min-h-16"
+          placeholder="My notes for this case: the fingertricks / grip that work for me, recognition tips…"
+          defaultValue={progress.note ?? ""}
+          onBlur={(e) => e.target.value !== (progress.note ?? "") && update({ note: e.target.value })}
+        />
       </div>
     </Modal>
   );
@@ -350,5 +378,16 @@ function BulkImport({ setId, onClose }: { setId: string; onClose: () => void }) 
         </div>
       </div>
     </Modal>
+  );
+}
+
+function ErgoBadge({ alg }: { alg: string }) {
+  const e = useMemo(() => ergonomics(alg), [alg]);
+  if (!e) return null;
+  const cls = e.score >= 85 ? "text-good" : e.score >= 65 ? "text-warn" : "text-bad";
+  return (
+    <span className={`text-[11px] tabular ${cls}`} title={`Fingertrick smoothness (higher is better) · ${e.regrips} regrip(s)`}>
+      {e.score}
+    </span>
   );
 }

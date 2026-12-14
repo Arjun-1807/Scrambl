@@ -40,6 +40,12 @@ A speedcubing timer and trainer for you and a few friends. It combines csTimer's
 
   It then shows optimal solutions, plus solutions one or two moves longer if you ask for them.
 
+**Fingertricks**
+- Every alg gets suggested fingertricks: which finger or wrist does each move, the starting grip, and where to regrip. When several ways are close, up to 3 are shown, ranked by effort.
+- A 3D step-through player synced with the finger descriptions, and a smoothness score on every alg.
+- A "✋ Fingertricks" toggle while training (hints and the last case), plus personal notes per case.
+- A Fingertricks section with lessons on core techniques, trigger drills, an analyser for any alg (with comparison), and a metronome.
+
 **Blindfolded**
 - Methods: Old Pochmann, M2/OP and 3-Style (UF/UFR). The memo trainer:
   - times memo and execution separately

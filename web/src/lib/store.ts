@@ -95,6 +95,7 @@ export interface Settings {
   confirmDelete: boolean;
   cubeColors: string[]; // U R F D L B
   bldMethod: "op" | "m2" | "3style";
+  showFingertricks: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -113,6 +114,7 @@ export const DEFAULT_SETTINGS: Settings = {
   confirmDelete: true,
   cubeColors: ["#ffffff", "#e53935", "#43a047", "#fdd835", "#fb8c00", "#1e63d6"],
   bldMethod: "m2",
+  showFingertricks: false,
 };
 
 export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {

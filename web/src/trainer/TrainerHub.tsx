@@ -57,6 +57,9 @@ export default function TrainerHub() {
           <Card to="/bld" title="Blindfolded" subtitle="Letter schemes, memo tracing (OP, M2, 3-style), commutators and letter-pair images.">
             <div className="w-16 h-16 grid place-items-center text-3xl">◉</div>
           </Card>
+          <Card to="/trainer/fingertricks" title="Fingertricks" subtitle="Grip and finger technique for every move, trigger drills, alg analyser with 3D playback and a metronome.">
+            <div className="w-16 h-16 grid place-items-center text-3xl">✋</div>
+          </Card>
         </div>
       </section>
     </div>
