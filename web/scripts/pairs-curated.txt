@@ -1,0 +1,578 @@
+# Hand-picked letter-pair images (Speffz letters A-X). One pair per line: "AB: word, word".
+# Rules: concrete things you can picture. Q counts as "qu", X as "x" or "ex". Empty = make your own.
+AA: aardvark, alarm clock, atlas
+AB: abbey, album, abacus
+AC: acorn, actor, accordion
+AD: adder, admiral, adapter
+AE: aeroplane, aerosol can, aerial
+AF: afro, affogato, Africa
+AG: agent, agate, alligator
+AH: ahoy (pirate), ah-choo (sneeze)
+AI: air balloon, airport, aisle
+AJ: ajar door, Ajax
+AK: akita, ankle, akimbo
+AL: alien, alligator, album
+AM: ambulance, amber, amulet
+AN: anchor, ant, antelope
+AO: aorta, A-OK hand
+AP: apple, apron, ape
+AQ: aquarium, Aquaman, aqualung
+AR: arrow, armchair, army
+AS: astronaut, ashtray, asparagus
+AT: atlas, attic, athlete
+AU: aunt, auction, autograph
+AV: avocado, avalanche, aviator
+AW: award, awning
+AX: axe, axolotl, axle
+BA: banana, ball, bat
+BB: BB gun, bubble, baby
+BC: bicycle, bacon, bucket
+BD: bed, badge, bird
+BE: bee, bear, bell
+BF: buffalo, beef, buffet
+BG: bag, bagel, bug
+BH: bath, bush, beehive
+BI: bike, bison, bible
+BJ: banjo, Beijing
+BK: book, beak, baker
+BL: blanket, ball, blimp
+BM: bomb, BMX bike, bumblebee
+BN: bun, bench, bonfire
+BO: boat, bone, box
+BP: bagpipe, bumper car
+BQ: banquet, bouquet, bisque
+BR: bread, bridge, broom
+BS: bus, basket, bison
+BT: bat, boot, bottle
+BU: bucket, bull, bunny
+BV: beaver, bivouac tent
+BW: bowl, bow tie, bowling pin
+BX: box, boxer
+CA: cat, car, cake
+CB: cab, cobra, cabbage
+CC: cactus, coconut, cocoa
+CD: CD, candle, cider
+CE: ceiling, cello, cereal
+CF: coffee, café, chef
+CG: cage, cigar, cougar
+CH: chair, cheese, chicken
+CI: city, circus, cigarette
+CJ: conjurer, cajun shrimp
+CK: cake, cookie, cockpit
+CL: clock, clown, cloud
+CM: camel, camera, comb
+CN: cannon, canoe, cone
+CO: coat, cow, coin
+CP: cap, cape, cup
+CQ: cheque, croquet, conquistador
+CR: crab, crown, crayon
+CS: castle, cash, cassette
+CT: cat, coat, city
+CU: cup, cube, cucumber
+CV: cave, cove, caviar
+CW: cow, cowboy, crowbar
+CX: cox (rowing), coax cable
+DA: daisy, dart, dad
+DB: dumbbell, double-decker bus, dab
+DC: deck chair, duck, decoy
+DD: daddy, dodo
+DE: deer, desk, devil
+DF: daffodil, defender, duffel bag
+DG: dog, dagger, dragon
+DH: dish, dahlia, dhow
+DI: dice, diamond, dinosaur
+DJ: DJ, dojo, Dijon mustard
+DK: donkey, desk, dock
+DL: doll, dolphin, dial
+DM: dome, dam, demon
+DN: dinner, dinosaur, donut
+DO: door, donkey, dove
+DP: diaper, dipstick, dolphin
+DQ: Don Quixote, Dairy Queen
+DR: dragon, drum, dress
+DS: desk, dust, desert
+DT: date, dentist, dot
+DU: duck, duvet, dumbbell
+DV: diver, dove, DVD
+DW: dwarf, dewdrop, dowel
+DX: Dexter, Dixie cup
+EA: eagle, ear, earth
+EB: eBay, e-book, ebony
+EC: echo, eclipse, éclair
+ED: Edison bulb, edamame, edge
+EE: eel, elephant, eye
+EF: Eiffel Tower, elf, effigy
+EG: egg, eggplant, ego
+EH: ether, Ethernet cable, eight
+EI: eight, Einstein, eider duck
+EJ: ejector seat, eject button
+EK: elk, EKG monitor
+EL: elephant, elf, elbow
+EM: emu, emerald, email
+EN: engine, envelope, entrance
+EO: Elmo, Eeyore
+EP: épée (sword), epaulette, Epcot
+EQ: equator, equals sign, equalizer
+ER: eraser, earring, ermine
+ES: escalator, espresso, escargot
+ET: E.T., Etch A Sketch, Eton mess
+EU: euro coin, eucalyptus, euphonium
+EV: evergreen tree, Eve, evil eye
+EW: ewe, ewer (jug), Ewok
+EX: exit sign, excavator, explosion
+FA: fan, farm, face
+FB: FBI agent, fob watch, fiber
+FC: falcon, fence, face
+FD: fedora, fudge, food
+FE: feather, fence, ferry
+FF: fife, fluff, FIFA
+FG: fig, fog, frog
+FH: fish, fishhook, Fahrenheit
+FI: fire, finger, fist
+FJ: fjord, fajita, Fiji
+FK: fork, flake, fake moustache
+FL: flag, flame, flute
+FM: foam, film, FM radio
+FN: funnel, fin, fan
+FO: fox, football, fossil
+FP: flip-flops, flapjack, flipper
+FQ: FAQ page, frequency dial
+FR: frog, fridge, fruit
+FS: fist, fossil, fish
+FT: foot, feet, fiat car
+FU: fudge, funnel, fur
+FV: five, fava bean, fever
+FW: flower, fowl, fawn
+FX: fax machine, fox, flax
+GA: gate, galaxy, garden
+GB: goblin, gerbil, garbage
+GC: gecko, glacier
+GD: Godzilla, gold, garden
+GE: gem, genie, gear
+GF: gift, golf, goofy
+GG: goggles, gaggle of geese, giggle
+GH: ghost, gherkin
+GI: giant, giraffe, gift
+GJ: G.I. Joe
+GK: goalkeeper, geek
+GL: glass, glove, glue
+GM: gum, gnome, gym
+GN: gun, gong, gnome
+GO: goat, gold, goose
+GP: grape, GPS, guppy
+GQ: GQ magazine
+GR: grass, grenade, gorilla
+GS: gas can, goose, ghost
+GT: guitar, goat, gate
+GU: guru, gull, gum
+GV: glove, gravy, gavel
+GW: gown, glowstick
+GX: galaxy
+HA: hat, hammer, hand
+HB: hobbit, hubcap, herb
+HC: hockey stick, hiccup, hacker
+HD: head, hedgehog, hood
+HE: helmet, heart, hen
+HF: hoof, half moon
+HG: hog, hug, hag
+HH: hashtag, hush
+HI: hippo, hill, hive
+HJ: hijab, hijacker
+HK: hook, hawk, Hulk
+HL: hole, hula hoop, helmet
+HM: ham, hammer, hamster
+HN: honey, hen, hunter
+HO: horse, house, hose
+HP: harp, hoop, hip
+HQ: HQ building, harlequin
+HR: horn, hair, hare
+HS: hose, house, horse
+HT: hut, hot dog, hat
+HU: Hulk, hula hoop, husky
+HV: hive, hoover
+HW: hawk, howler monkey
+HX: hex key, hexagon
+IA: iguana, Italy
+IB: ibex, ibis
+IC: ice cube, icicle, ice cream
+ID: ID card, idol, idea bulb
+IE: iceberg, Ireland
+IF: infant, inferno
+IG: igloo, iguana, ignition key
+IH: IHOP pancakes, ichthyosaur
+II: iris, ibis
+IJ: injection, injury
+IK: IKEA, ink, inkwell
+IL: island, illusionist
+IM: imp, impala, iMac
+IN: ink, insect, inn
+IO: iPod, iodine
+IP: iPad, iPhone, iPod
+IQ: IQ test
+IR: iron, iris
+IS: island, insect, Israel
+IT: Italy, itch
+IU: ibuprofen
+IV: ivy, IV drip, ivory
+IW: iWatch, Iwo Jima
+IX: IX (Roman nine)
+JA: jam, jar, jacket
+JB: jab, jumbo jet
+JC: jacket, Jacuzzi, juice
+JD: Jedi, judge, jade
+JE: jeep, jelly, jet
+JF: jiffy bag
+JG: jug, juggler, jaguar
+JH: jackhammer, John (toilet)
+JI: jigsaw, jingle bell
+JJ: jujitsu
+JK: joker, jukebox, jockey
+JL: jelly, jail, julep
+JM: jam, jumper, jumbo
+JN: jungle, jeans, junk
+JO: jogger, joystick, jockey
+JP: jeep, jump rope
+JQ: jonquil, Jacques Cousteau
+JR: jar, jersey, jury
+JS: jester, jasmine
+JT: jet, jet ski, jetty
+JU: judge, jug, juice
+JV: javelin, java
+JW: jaw, jewel, jawbreaker
+JX: jinx
+KA: kangaroo, karate, kayak
+KB: kebab, kibble
+KC: ketchup, kickboxer
+KD: kid, kidney bean, kiddie pool
+KE: kettle, key, kelp
+KF: knife, kung fu, KFC
+KG: keg, king
+KH: khaki, khan
+KI: kite, king, kiwi
+KJ: kajal, Kojak
+KK: kick, kayak, Kit Kat
+KL: koala, kilt, kale
+KM: kimono, kumquat
+KN: knight, knife, knot
+KO: knockout punch, koala, Kodak
+KP: kipper, keypad, kelp
+KQ: kumquat
+KR: karaoke, Kermit, korma
+KS: kiss, kiosk
+KT: kitten, kite, kettle
+KU: kung fu, kudu
+KV: Kevlar vest, kava
+KW: kiwi, Kawasaki
+KX: Kleenex
+LA: lamp, ladder, lake
+LB: lobster, label, lab coat
+LC: lock, lace, lychee
+LD: lid, ladder, lady
+LE: leaf, lemon, leg
+LF: loaf, life jacket, lift
+LG: log, Lego, leg
+LH: lighthouse, lightning
+LI: lion, lime, lip
+LJ: lumberjack
+LK: lake, leek, lucky cat
+LL: llama, lollipop, lily
+LM: lamb, lemon, lime
+LN: lantern, lens, lion
+LO: lotus, lobster, locket
+LP: lip, laptop, lamp
+LQ: liquorice, liquid soap, lacquer
+LR: lorry, lord, larva
+LS: lasso, laser, lipstick
+LT: lettuce, latte, lotion
+LU: luggage, lung, lute
+LV: lava, liver, Louvre
+LW: lawnmower, lawyer, lawn
+LX: lox bagel, Lexus, latex gloves
+MA: map, magnet, mask
+MB: mobile phone, mamba, mumble
+MC: microphone, macaroni, match
+MD: medal, mud, maid
+ME: melon, mermaid, medal
+MF: muffin, mafia boss
+MG: mug, magnet, magician
+MH: mohawk, moth
+MI: mirror, milk, mitten
+MJ: mahjong, mojito, majorette
+MK: monkey, milk, mask
+ML: mole, mailbox, melon
+MM: mummy, mime, M&M's
+MN: money, moon, mango
+MO: mop, mouse, moose
+MP: map, mop, MP3 player
+MQ: mosquito, mosque, marquee
+MR: mirror, Mars bar, mermaid
+MS: mouse, moose, mask
+MT: mitten, meteor, mat
+MU: mummy, mug, mushroom
+MV: movie camera, Marvel hero
+MW: mower, meowing cat
+MX: mixer, Mexico, Max
+NA: nail, napkin, nachos
+NB: nebula, nab (handcuffs)
+NC: nickel, nectarine, nachos
+ND: noodle, needle
+NE: nest, net, necklace
+NF: NFL football, Nefertiti
+NG: nugget, nougat
+NH: nightmare, night owl
+NI: nickel, nightingale, nib
+NJ: ninja star
+NK: Nike shoe, neck, nuke
+NL: nail, nylon, Nile
+NM: Nemo, name tag, nimbus cloud
+NN: nun, nanny, Nintendo
+NO: nose, noodle, notebook
+NP: napkin, nappy, Neptune
+NQ: Nesquik
+NR: nurse, Nerf gun, narwhal
+NS: nest, nose, NASA
+NT: nut, net, notebook
+NU: nun, nut, nurse
+NV: navy ship, novel, navel orange
+NW: newt, newspaper, Newton
+NX: Nixon, Nexus phone
+OA: oak, oar, oats
+OB: oboe, obelisk, orb
+OC: octopus, ocean, ocelot
+OD: odometer, Odin
+OE: oven, ogre
+OF: office, officer, off-roader
+OG: ogre, organ
+OH: orchid, orchestra
+OI: oil, ointment, oink
+OJ: orange juice
+OK: okra, oak, OK hand
+OL: olive, Olympic rings, oil
+OM: omelette, Omega watch
+ON: onion, onesie
+OO: ooze, Oompa-Loompa
+OP: opera, opal, opossum
+OQ: opaque glass
+OR: orange, orca, organ
+OS: ostrich, oyster, Oscar statue
+OT: otter, oats
+OU: Ouija board, outhouse
+OV: oven, oval, ovation
+OW: owl, owlet
+OX: ox, oxygen tank, Oxford shoe
+PA: panda, parrot, palm
+PB: pebble, pub, peanut butter
+PC: PC, pickle, peach
+PD: pudding, paddle, podium
+PE: pen, pear, penguin
+PF: puffin, pufferfish
+PG: pig, pigeon, pagoda
+PH: phone, photo, pharaoh
+PI: pizza, piano, pie
+PJ: pyjamas
+PK: poker chip, puck, Pikachu
+PL: plane, plate, planet
+PM: pumpkin, palm tree, puma
+PN: pin, pan, penny
+PO: pony, pot, potato
+PP: puppy, pepper, pipe
+PQ: plaque, parquet floor
+PR: pirate, parrot, prince
+PS: pasta, possum, pistachio
+PT: pot, potato, pet
+PU: puppet, pumpkin, puma
+PV: pavilion, PVC pipe
+PW: paw, pew, power plug
+PX: pixel, Pixar lamp, pox
+QA: quail, quarter coin, quack
+QB: quarterback
+QC: quiche
+QD: quad bike, Quidditch
+QE: queen, queue
+QF: quaff (goblet)
+QG: quagmire
+QH: quahog clam
+QI: quill, quilt, quiz
+QJ:
+QK: quokka, earthquake
+QL: quilt, quail
+QM: Quasimodo
+QN: quinoa, queen
+QO: quokka, quote marks
+QP: quipu
+QQ: quack-quack
+QR: QR code, quarry
+QS: quesadilla
+QT: Q-tip
+QU: quiz, queue
+QV: quiver
+QW: QWERTY keyboard
+QX: Don Quixote
+RA: rabbit, rat, radio
+RB: robot, ribbon, rabbit
+RC: rocket, racket, rice
+RD: radio, radish, rodeo
+RE: reindeer, referee, record
+RF: raft, roof, rifle
+RG: rug, rugby ball, rag
+RH: rhino, rhubarb, rhombus
+RI: ring, river, rifle
+RJ: rajah
+RK: rake, rock, rickshaw
+RL: roller skate, rolling pin, reel
+RM: ram, rum barrel, remote control
+RN: rainbow, runner, reindeer
+RO: robot, rope, rose
+RP: rope, rapper, ripple
+RQ: racquet, Roquefort cheese
+RR: roaring lion, rear-view mirror
+RS: rose, raisin, Russian doll
+RT: rat, rattle, retriever
+RU: rug, ruby, ruler
+RV: raven, RV camper, revolver
+RW: rowboat
+RX: Rolex watch, Rx pill bottle
+SA: sandwich, saw, sail
+SB: submarine, sabre, subway
+SC: scarf, scooter, scorpion
+SD: soda, sandal, seed
+SE: seal, seesaw, seahorse
+SF: sofa, safe, saffron
+SG: sugar, sign, sage
+SH: shark, ship, shoe
+SI: sink, singer, sieve
+SJ: sloppy joe
+SK: ski, skull, skate
+SL: sled, slide, sloth
+SM: smoke, smiley face, salmon
+SN: snake, snail, snow
+SO: sock, sofa, soap
+SP: spider, spoon, spaghetti
+SQ: squid, squirrel, square
+SR: sardine, syrup, sari
+SS: sushi, sausage
+ST: star, statue, stool
+SU: sun, suit, sushi
+SV: seven, silver, sieve
+SW: swan, sword, swing
+SX: saxophone, six (dice)
+TA: taco, tank, table
+TB: tuba, table, tablet
+TC: taco, torch, ticket
+TD: teddy, toad, tadpole
+TE: tent, teeth, telescope
+TF: toffee, tofu
+TG: tiger, toga, tag
+TH: throne, thumb, thermometer
+TI: tie, tire, tiara
+TJ: Taj Mahal
+TK: tank, ticket, tiki mask
+TL: tulip, toilet, tail
+TM: tomato, tambourine, timer
+TN: tuna, tennis racket, tent
+TO: toast, tomato, toothbrush
+TP: teapot, tape, tepee
+TQ: tequila, torque wrench
+TR: tree, train, tractor
+TS: tusk, tissue, toaster
+TT: tattoo, totem pole, tutu
+TU: tuba, turtle, tulip
+TV: TV
+TW: tower, towel, twins
+TX: taxi, tuxedo, Texas hat
+UA: UAV drone, uakari monkey
+UB: Uber car, U-boat
+UC: unicorn
+UD: udder
+UE: UEFA trophy, ute (pickup)
+UF: UFO
+UG: Ugg boots, ugly duckling
+UH: U-Haul van
+UI: unicycle, uniform
+UJ: Union Jack
+UK: ukulele
+UL: ultrasound scanner, ulna bone
+UM: umbrella, umpire
+UN: underpants, uncle, undertaker
+UO: Uno cards
+UP: uppercut, upside-down cake
+UQ:
+UR: urn, Uranus, urchin
+US: USB stick, usher
+UT: utensils
+UU: Uluru
+UV: UV lamp
+UW: underwater diver
+UX:
+VA: vase, van, vampire
+VB: vibraphone
+VC: vacuum, vicar, Velcro
+VD: video camera, voodoo doll
+VE: vest, Venus, velvet
+VF: V for Vendetta mask
+VG: veggie burger, Las Vegas
+VH: VHS tape
+VI: violin, Viking, vine
+VJ:
+VK: Viking, vodka
+VL: volcano, villa, violin
+VM: vampire, vermin
+VN: van, vine, vending machine
+VO: volcano, voodoo doll, volleyball
+VP: viper, vampire
+VQ:
+VR: VR headset, virus
+VS: vase, vest
+VT: vet, vat, Vatican
+VU: vulture, Vulcan
+VV: vuvuzela
+VW: VW Beetle
+VX: Vox amplifier
+WA: wand, wagon, walrus
+WB: web, wombat
+WC: witch, watch, WC (toilet)
+WD: wedding cake, wood, wand
+WE: well, web, weasel
+WF: waffle, wolf, Wi-Fi
+WG: wig, wagon, wing
+WH: whale, wheel, whistle
+WI: window, witch, windmill
+WJ:
+WK: wok, walkie-talkie
+WL: wallet, wall, wellies
+WM: worm, wombat
+WN: wine, wand, window
+WO: wolf, wok, worm
+WP: wasp, whip
+WQ:
+WR: wrench, wrestler, wreath
+WS: wasp, whistle
+WT: water, waiter
+WU:
+WV: wave, weaver
+WW: WWE wrestler
+WX: wax candle
+XA: exam paper
+XB: Xbox
+XC: excavator, exclamation mark
+XD: XD laughing face
+XE: Xena, xenomorph alien
+XF: X-Files
+XG: X-Games
+XH: exhaust pipe
+XI: exit sign
+XJ:
+XK:
+XL: XL T-shirt
+XM: X-Men, Xmas tree
+XN: xenon headlight
+XO: XO kisses, exorcist
+XP: explosion, explorer
+XQ:
+XR: X-ray
+XS: XS T-shirt
+XT: extinguisher
+XU:
+XV: Xavier
+XW: X-wing fighter
+XX: XXL shirt

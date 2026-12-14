@@ -8,7 +8,7 @@ import { api, type TrainerResult } from "../lib/api";
 import { fmt } from "../lib/time";
 import { METHODS, METHOD_MAP, letterFor, pairs, schemeLabels } from "./bldcore";
 import { buildPlan } from "./plan";
-import { useScheme, usePairImages, pairWord, defaultSound, speak } from "./useBld";
+import { useScheme, usePairImages, pairWord, pairSound, useSoundStyle, speak, type PairImage } from "./useBld";
 import { IconRefresh, IconEye } from "../components/Icons";
 
 type Phase = "ready" | "memo" | "exec" | "done";
@@ -238,8 +238,9 @@ export default function MemoTrainer() {
   );
 }
 
-function MemoRow({ title, letters, images, alphabet }: { title: string; letters: string[]; images: Record<string, { word?: string }>; alphabet: string }) {
+function MemoRow({ title, letters, images }: { title: string; letters: string[]; images: Record<string, PairImage>; alphabet: string }) {
   const ps = pairs(letters);
+  const [soundStyle] = useSoundStyle();
   return (
     <div>
       <div className="label mb-1">
@@ -247,9 +248,9 @@ function MemoRow({ title, letters, images, alphabet }: { title: string; letters:
       </div>
       <div className="flex flex-wrap gap-2">
         {ps.map((p, i) => (
-          <button key={i} className="card px-3 py-1.5 text-left hover:border-accent/60" title="Click to hear the sound" onClick={() => speak(pairWord(images, p) || defaultSound(p, alphabet))}>
+          <button key={i} className="card px-3 py-1.5 text-left hover:border-accent/60" title="Click to hear the sound" onClick={() => speak(pairWord(images, p) || pairSound(images, p, soundStyle))}>
             <div className="font-mono font-bold text-lg leading-none">{p}</div>
-            <div className="text-xs text-muted">{p.length === 2 ? pairWord(images, p) || defaultSound(p, alphabet) : "(single)"}</div>
+            <div className="text-xs text-muted">{p.length === 2 ? pairWord(images, p) || pairSound(images, p, soundStyle) : "(single)"}</div>
           </button>
         ))}
         {ps.length === 0 && <span className="text-sm text-muted">Nothing to solve</span>}

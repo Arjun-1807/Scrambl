@@ -89,7 +89,7 @@ export default function LearnPage() {
             <B>Journey / memory palace</B>: place each image at a fixed spot along a route you know (front door, hallway, kitchen…). Great for multi-blind.
           </li>
           <li>
-            <B>Audio (sounds)</B>: say each pair as a one-syllable sound and repeat the "chant" in your head, popular for edges because it's fast. Every pair has a default sound you can change.
+            <B>Audio (sounds)</B>: say each pair as a one-syllable sound and repeat the "chant" in your head, popular for edges because it's fast. Every pair has a default sound made from its letters (AF → "af", BD → "bud") that you can change.
           </li>
           <li>
             Memo the part you execute last (corners) first, or repeat the edges right before you start so they're fresh.
