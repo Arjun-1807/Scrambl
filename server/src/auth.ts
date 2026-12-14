@@ -1,22 +1,19 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { randomBytes } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { db } from "./db.ts";
 
 const COOKIE = "scrambl_token";
 const MAX_AGE_S = 60 * 60 * 24 * 60; // 60 days
 
-function loadSecret(): string {
+/** JWT_SECRET if set, otherwise one generated once and kept in the database
+ *  (so logins survive restarts even on hosts without a persistent disk). */
+async function loadSecret(): Promise<string> {
   if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
-  // Persist a generated secret next to the DB so logins survive restarts.
-  const file = resolve(dirname(resolve(process.env.DB_PATH ?? "data/scrambl.db")), ".jwt_secret");
-  if (existsSync(file)) return readFileSync(file, "utf8").trim();
-  const s = randomBytes(48).toString("hex");
-  writeFileSync(file, s, { mode: 0o600 });
-  return s;
+  await db.run("INSERT INTO app_meta (key, value) VALUES ('jwt_secret', ?) ON CONFLICT (key) DO NOTHING", [randomBytes(48).toString("hex")]);
+  return (await db.one("SELECT value FROM app_meta WHERE key = 'jwt_secret'"))!.value;
 }
-const SECRET = loadSecret();
+const SECRET = await loadSecret();
 
 export interface AuthedRequest extends Request {
   userId: number;

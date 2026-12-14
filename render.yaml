@@ -1,0 +1,22 @@
+# Render Blueprint: New > Blueprint, pick this repo. Fill in the values marked sync: false.
+services:
+  - type: web
+    name: scrambl
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL # Neon connection string
+        sync: false
+      - key: INVITE_CODE # friends need this to sign up
+        sync: false
+      - key: REGISTRATION
+        value: invite
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true

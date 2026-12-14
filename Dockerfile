@@ -11,7 +11,7 @@ RUN npm run build
 # ---- runtime ----
 FROM node:22-slim
 WORKDIR /app
-ENV NODE_ENV=production PORT=3001 DB_PATH=/data/scrambl.db
+ENV NODE_ENV=production PORT=3001 DATA_DIR=/data
 COPY package.json package-lock.json ./
 COPY server/package.json server/
 COPY web/package.json web/
