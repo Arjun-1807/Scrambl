@@ -1,4 +1,5 @@
 import { useGestures } from "../lib/gestures";
+import { InlineLoader, Loader } from "../components/CubeLoader";
 import PageTip from "../components/PageTip";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -231,7 +232,7 @@ export default function CrossTrainer() {
 
       <div ref={tapCard} className="card p-6 flex flex-col items-center gap-4 min-h-64 touch-pan-y">
         {!ready || (loading && !problem) ? (
-          <div className="text-muted animate-pulse py-10">Preparing cross tables…</div>
+          <Loader label="Preparing cross tables…" />
         ) : problem ? (
           <>
             <div className="text-xs text-muted">
@@ -269,7 +270,7 @@ export default function CrossTrainer() {
             <div className="font-semibold mb-2">
               Optimal {colorName(problem!.color)} crosses ({trained?.optimal ?? "…"} moves)
             </div>
-            {!trained && <div className="text-muted text-sm animate-pulse">Solving…</div>}
+            {!trained && <div className="text-sm py-1"><InlineLoader label="Solving…" /></div>}
             <div className="flex flex-col gap-1">
               {trained?.list.map((s, i) => (
                 <button
@@ -305,7 +306,7 @@ export default function CrossTrainer() {
                 ))}
               </div>
             )}
-            {o.xcross && !xcross && <div className="text-muted text-sm mt-4 animate-pulse">Finding XCross solutions…</div>}
+            {o.xcross && !xcross && <div className="text-sm mt-4"><InlineLoader label="Finding XCross solutions…" /></div>}
           </div>
           <div className="card p-4">
             <div className="font-semibold mb-2">Color neutrality</div>

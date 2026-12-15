@@ -1,4 +1,5 @@
 import { useGestures } from "../lib/gestures";
+import { InlineLoader } from "../components/CubeLoader";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type AlgSet, type AlgCase, trainingScramble, caseFrequency } from "./sets";
 import { bracketTriggers } from "./triggers";
@@ -352,7 +353,7 @@ export default function TrainSession({
             ) : (
               <>
                 <div className={`font-mono text-center max-w-3xl transition-opacity ${running ? "opacity-0" : ""}`} style={{ fontSize: `clamp(16px, 2.6vw, ${settings.scrambleFontSize + 2}px)` }}>
-                  {current?.scramble || <span className="text-muted animate-pulse">Generating scramble…</span>}
+                  {current?.scramble || <InlineLoader label="Generating scramble…" />}
                 </div>
                 <div className={`timer-digits ${phaseColor}`} style={{ fontSize: "clamp(64px, 12vw, 140px)", lineHeight: 1 }}>
                   {running ? fmt(timer.elapsed, 1) : fmt(timer.phase === "holding" || timer.phase === "ready" ? 0 : lastShown?.time ?? 0, 2)}

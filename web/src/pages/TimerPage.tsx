@@ -1,4 +1,5 @@
 import PageTip from "../components/PageTip";
+import { InlineLoader } from "../components/CubeLoader";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useData, useSettings } from "../lib/store";
 import { useUI } from "../lib/ui";
@@ -312,7 +313,7 @@ export default function TimerPage() {
           </div>
         )}
         <div
-          className={`px-6 pt-4 text-center font-mono leading-relaxed transition-opacity whitespace-pre-line max-w-4xl mx-auto [word-spacing:.3em] text-text/90 ${focus ? "opacity-0" : ""} ${loadingScr && !shownScramble ? "animate-pulse text-muted" : ""}`}
+          className={`px-6 pt-4 text-center font-mono leading-relaxed transition-opacity whitespace-pre-line max-w-4xl mx-auto [word-spacing:.3em] text-text/90 ${focus ? "opacity-0" : ""} ${loadingScr && !shownScramble ? "text-muted" : ""}`}
           style={{ fontSize: `clamp(14px, 2.4vw, ${settings.scrambleFontSize}px)` }}
         >
           {editScr ? (
@@ -328,7 +329,7 @@ export default function TimerPage() {
               }}
             />
           ) : (
-            shownScramble || (loadingScr ? "Generating scramble…" : event === "none" ? "" : "…")
+            shownScramble || (loadingScr ? <span className="font-sans text-[15px]"><InlineLoader label="Generating scramble…" size={20} /></span> : event === "none" ? "" : "…")
           )}
           {histIdx >= 0 && <div className="text-xs text-warn mt-1">viewing previous scramble</div>}
         </div>

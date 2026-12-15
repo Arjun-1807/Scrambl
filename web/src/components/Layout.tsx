@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Loader } from "./CubeLoader";
 import { Suspense } from "react";
 import { useAuth } from "../lib/store";
 import { IconTimer, IconChart, IconTarget, IconBook, IconEyeOff, IconSettings, IconLogout } from "./Icons";
@@ -123,7 +124,7 @@ export default function Layout() {
         <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 text-sm shadow-xl fade-in bg-text text-bg rounded-md font-medium">{toast}</div>
       )}
       <main key={loc.pathname.split("/")[1]} className={`flex-1 min-w-0 h-full overflow-auto overscroll-contain md:pb-0 ${focus ? "" : "pb-[calc(3.5rem+env(safe-area-inset-bottom))]"} pt-[env(safe-area-inset-top)] md:pt-0`}>
-        <Suspense fallback={<div className="p-6 text-muted animate-pulse">Loading…</div>}>
+        <Suspense fallback={<Loader className="h-full" />}>
           <Outlet />
         </Suspense>
       </main>

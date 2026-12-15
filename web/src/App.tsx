@@ -1,4 +1,5 @@
 import { lazy, useEffect } from "react";
+import { Loader } from "./components/CubeLoader";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth, useData, useKV, useSettings, resolveTheme } from "./lib/store";
 import Layout from "./components/Layout";
@@ -16,8 +17,8 @@ const LearnHub = lazy(() => import("./learn/LearnHub"));
 
 function Loading() {
   return (
-    <div className="h-full grid place-items-center text-muted">
-      <div className="animate-pulse">Loading…</div>
+    <div className="h-full grid place-items-center">
+      <Loader size={48} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useGestures } from "../lib/gestures";
+import { Loader } from "../components/CubeLoader";
 import PageTip from "../components/PageTip";
 import { useCallback, useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
@@ -195,9 +196,7 @@ export default function F2LTrainer() {
 
       <div ref={tapCard} className="card p-6 flex flex-col items-center gap-4 touch-pan-y">
         {!ready ? (
-          <div className="text-muted animate-pulse py-10 text-center">
-            Building F2L pruning tables (only once per visit, a few seconds)…
-          </div>
+          <Loader label="Building F2L tables (once per visit, a few seconds)…" />
         ) : problem ? (
           <>
             <div className="text-xs text-muted">
@@ -224,7 +223,7 @@ export default function F2LTrainer() {
             {o.showImage && <div className="text-xs text-muted">Image is shown from the angle of the solution ({prefix || "no rotation"}); grey = last layer.</div>}
           </>
         ) : (
-          <div className="text-muted animate-pulse py-10">Generating…</div>
+          <Loader label="Generating a case…" />
         )}
       </div>
 
