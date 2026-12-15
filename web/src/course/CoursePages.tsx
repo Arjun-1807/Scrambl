@@ -168,7 +168,6 @@ export function PlacementPage() {
                 <div className="font-semibold text-[15px]">{l.title}</div>
                 <div className="text-[13px] text-muted">{l.text}</div>
               </div>
-              <span className="text-muted">→</span>
             </button>
           ))}
         </div>

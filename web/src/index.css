@@ -1,10 +1,14 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+@import "@fontsource-variable/martian-mono";
 
 /*
- * Tailwind tokens point at theme variables (--t-*). <html data-theme="dark|light"> picks the set;
- * any element can carry data-theme too (the settings previews do).
+ * Scrambl design tokens. The idea: the interface is the cube's plastic body (quiet surfaces,
+ * hardly any colour); colour appears only where a sticker would (small rounded squares that mark
+ * what's active) and in the cube pictures. One accent: sticker blue.
+ * Type: Instrument Sans for the interface; Martian Mono only for notation and times.
+ * <html data-theme="dark|light"> picks the set; any element can carry data-theme (previews).
  */
 @theme {
   --color-bg: var(--t-bg);
@@ -18,33 +22,33 @@
   --color-good: var(--t-good);
   --color-bad: var(--t-bad);
   --color-warn: var(--t-warn);
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Dark: neutral graphite, not blue-black. Borders do the separating; no glow, no gradients. */
+/* Walnut (dark): the light theme at night. Warm espresso surfaces rather than blue-grey, warm white ink. */
 :root, [data-theme="dark"] {
-  --t-bg: #0c0c0e; --t-panel: #131315; --t-panel2: #1b1b1e; --t-line: #26262a; --t-line-strong: #34343a;
-  --t-text: #ededef; --t-muted: #8e8e96; --t-faint: #5c5c63;
-  --t-accent: #4493f8; --t-on-accent: #ffffff;
-  --t-good: #3fb950; --t-bad: #f85149; --t-warn: #d29922;
-  --t-invert: #ededef; --t-on-invert: #0c0c0e;
+  --t-bg: #1b1916; --t-panel: #23201c; --t-panel2: #2c2823; --t-line: #35302a; --t-line-strong: #4a443b;
+  --t-text: #efe9de; --t-muted: #a69d8f; --t-faint: #6e665a;
+  --t-accent: #79a3ff; --t-on-accent: #0f1a33;
+  --t-good: #6fcf7f; --t-bad: #ff7a6b; --t-warn: #e6b450;
+  --t-invert: #efe9de; --t-on-invert: #1b1916;
   --t-card-shadow: none;
-  --t-pop-shadow: 0 8px 30px rgb(0 0 0 / .45);
-  --t-sticker-off: #46464d;
+  --t-pop-shadow: 0 10px 34px rgb(0 0 0 / .45);
+  --t-sticker-off: #4a443b;
   color-scheme: dark;
 }
 
-/* Light: warm stone and paper tones instead of pure white, so it's easy on the eyes; warm greys for text and lines. */
+/* Linen (light): warm paper on linen, ink-brown text, the same sticker blue. */
 [data-theme="light"] {
-  --t-bg: #ece8e1; --t-panel: #f7f4ee; --t-panel2: #e6e1d8; --t-line: #dcd6cb; --t-line-strong: #c9c2b5;
-  --t-text: #24211c; --t-muted: #6e675d; --t-faint: #a59e92;
-  --t-accent: #2563c9; --t-on-accent: #ffffff;
-  --t-good: #2f7d3b; --t-bad: #c43c2f; --t-warn: #9a6200;
-  --t-invert: #2a2620; --t-on-invert: #f7f4ee;
-  --t-card-shadow: 0 1px 2px rgb(60 45 20 / .06);
-  --t-pop-shadow: 0 8px 30px rgb(60 45 20 / .14);
-  --t-sticker-off: #d3cdc2;
+  --t-bg: #efebe4; --t-panel: #f9f7f2; --t-panel2: #e7e1d7; --t-line: #ddd6ca; --t-line-strong: #c8c0b2;
+  --t-text: #221f1a; --t-muted: #6f685d; --t-faint: #a49d91;
+  --t-accent: #2456c8; --t-on-accent: #ffffff;
+  --t-good: #2e7a3a; --t-bad: #c2402f; --t-warn: #956000;
+  --t-invert: #2a2620; --t-on-invert: #f9f7f2;
+  --t-card-shadow: 0 1px 0 rgb(80 60 30 / .06), 0 1px 3px rgb(80 60 30 / .05);
+  --t-pop-shadow: 0 10px 34px rgb(80 60 30 / .14);
+  --t-sticker-off: #d4ccbf;
   color-scheme: light;
 }
 
@@ -62,13 +66,13 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "ss01" 0;
 }
 [data-theme] { color: var(--color-text); }
-h1, h2, h3, .display { letter-spacing: -0.02em; font-weight: 600; }
-h1 { letter-spacing: -0.03em; }
+h1, h2, h3, .display { letter-spacing: -0.015em; font-weight: 600; font-stretch: 92%; }
+h1 { letter-spacing: -0.025em; font-stretch: 88%; }
 * { scrollbar-width: thin; scrollbar-color: var(--t-line-strong) transparent; }
 ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
 :focus-visible { outline: 2px solid color-mix(in srgb, var(--color-accent) 70%, transparent); outline-offset: 2px; }
@@ -76,10 +80,10 @@ h1 { letter-spacing: -0.03em; }
 /* ---------- components ---------- */
 /* in the components layer, so utility classes on an element can still override them */
 @layer components {
-.card { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 10px; box-shadow: var(--t-card-shadow); }
+.card { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 14px; box-shadow: var(--t-card-shadow); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  height: 32px; padding: 0 .8rem; border-radius: 7px; font-size: 13px; font-weight: 500; white-space: nowrap;
+  height: 32px; padding: 0 .85rem; border-radius: 8px; font-size: 13px; font-weight: 500; white-space: nowrap;
   background: var(--color-panel); border: 1px solid var(--color-line); color: var(--color-text);
   box-shadow: var(--t-card-shadow);
   transition: background .12s, border-color .12s, color .12s, opacity .12s; cursor: pointer; user-select: none;
@@ -92,9 +96,9 @@ h1 { letter-spacing: -0.03em; }
 .btn-ghost:hover { background: var(--color-panel2); border-color: transparent; color: var(--color-text); }
 .btn-danger { color: var(--color-bad); }
 .btn-danger:hover { background: color-mix(in srgb, var(--color-bad) 10%, transparent); border-color: color-mix(in srgb, var(--color-bad) 35%, transparent); }
-.btn-sm { height: 28px; padding: 0 .6rem; font-size: 12.5px; border-radius: 6px; }
+.btn-sm { height: 28px; padding: 0 .65rem; font-size: 12.5px; border-radius: 7px; }
 .input {
-  background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 7px; box-shadow: var(--t-card-shadow);
+  background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 8px; box-shadow: var(--t-card-shadow);
   padding: .45rem .7rem; color: var(--color-text); font-size: 13.5px; outline: none; width: 100%; font-family: inherit;
   transition: border-color .12s, box-shadow .12s;
 }
@@ -102,7 +106,7 @@ h1 { letter-spacing: -0.03em; }
 .input:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent); }
 select.input { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238e8e96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E"); background-position: right 8px center; background-repeat: no-repeat; padding-right: 1.9rem; }
 .chip {
-  display: inline-flex; align-items: center; gap: .35rem; height: 26px; padding: 0 .65rem; border-radius: 6px;
+  display: inline-flex; align-items: center; gap: .35rem; height: 26px; padding: 0 .7rem; border-radius: 7px;
   font-size: 12.5px; font-weight: 500; border: 1px solid var(--color-line); background: var(--color-panel); color: var(--color-muted); cursor: pointer;
   transition: color .12s, border-color .12s, background .12s;
 }
@@ -111,16 +115,16 @@ select.input { appearance: none; cursor: pointer; background-image: url("data:im
 .chip-on:hover { color: var(--color-accent); }
 .label { font-size: 12px; color: var(--color-muted); font-weight: 500; }
 /* a joined group of buttons */
-.seg { display: inline-flex; border: 1px solid var(--color-line); border-radius: 7px; background: var(--color-panel); box-shadow: var(--t-card-shadow); padding: 2px; gap: 2px; }
-.seg > button { height: 26px; padding: 0 .65rem; border-radius: 5px; font-size: 12.5px; font-weight: 500; color: var(--color-muted); display: inline-flex; align-items: center; gap: .3rem; transition: background .12s, color .12s; }
+.seg { display: inline-flex; border: 1px solid var(--color-line); border-radius: 9px; background: var(--color-panel); box-shadow: var(--t-card-shadow); padding: 2px; gap: 2px; }
+.seg > button { height: 26px; padding: 0 .65rem; font-size: 12.5px; font-weight: 500; color: var(--color-muted); display: inline-flex; align-items: center; gap: .3rem; transition: background .12s, color .12s; border-radius: 6px; }
 .seg > button:hover:not(:disabled) { color: var(--color-text); background: var(--color-panel2); }
 .seg > button:disabled { opacity: .35; }
 .seg > button.on { color: var(--color-text); background: var(--color-panel2); box-shadow: inset 0 0 0 1px var(--color-line); }
 .seg > button.on-bad { color: var(--color-bad); }
-.kbd { font-family: var(--font-mono); font-size: 11px; padding: .05rem .35rem; border: 1px solid var(--color-line); border-bottom-width: 2px; border-radius: 4px; background: var(--color-panel); color: var(--color-muted); }
+.kbd { font-family: var(--font-sans); font-weight: 600; font-size: 11px; padding: .05rem .35rem; border: 1px solid var(--color-line); border-bottom-width: 2px; border-radius: 4px; background: var(--color-panel); color: var(--color-muted); }
 .tabular, .num { font-variant-numeric: tabular-nums; }
-.timer-digits { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.045em; }
-.timer-digits .frac { opacity: .5; font-size: .62em; letter-spacing: -0.03em; margin-left: .02em; }
+.timer-digits { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 500; font-stretch: 75%; letter-spacing: -0.035em; }
+.timer-digits .frac { opacity: .4; font-size: .5em; letter-spacing: -0.02em; margin-left: .03em; }
 .fade-in { animation: fade .18s ease-out; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .toggle { width: 34px; height: 20px; border-radius: 999px; background: var(--t-line-strong); position: relative; transition: background .15s; cursor: pointer; flex-shrink: 0; }
@@ -129,6 +133,10 @@ select.input { appearance: none; cursor: pointer; background-image: url("data:im
 .toggle.on::after { transform: translateX(14px); }
 }
 twisty-player { width: 100%; height: 100%; }
+/* notation (scrambles, algorithms): Martian Mono, a little condensed so long scrambles still fit */
+.font-mono, code { font-stretch: 87.5%; letter-spacing: -0.01em; font-weight: 380; }
+/* the "sticker": a small rounded square in the accent that marks what's active */
+.sticker { display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--color-accent); flex-shrink: 0; }
 
 /* ---------- phones & touch ---------- */
 html, body { overscroll-behavior: none; }            /* no pull-to-refresh / bounce stealing timer touches */

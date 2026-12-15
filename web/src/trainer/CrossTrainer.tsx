@@ -192,7 +192,7 @@ export default function CrossTrainer() {
           <h1 className="text-2xl font-bold">Cross trainer</h1>
           <div className="text-sm text-muted">Every scramble has an optimal cross of exactly the length you pick. Plan it in inspection, then compare with all optimal solutions.{" "}
             <Link to="/learn/f2l" className="text-accent whitespace-nowrap">
-              New to this? Read the lesson →
+              New to this? Read the lesson
             </Link>
           </div>
         </div>

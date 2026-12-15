@@ -83,7 +83,7 @@ export function TrainCTA({ to, title, children }: { to: string; title: string; c
         <div className="text-muted">{children}</div>
       </div>
       <Link to={to} className="btn btn-primary">
-        Start training →
+        Start training
       </Link>
     </div>
   );

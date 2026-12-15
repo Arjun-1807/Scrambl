@@ -89,7 +89,7 @@ export default function TrainerHub() {
         <Step title="Start here">
           Once you can solve the cube: two small sets of algorithms that replace the slow last steps of the beginner method.{" "}
           <Link to="/learn/last-layer" className="text-accent whitespace-nowrap">
-            New to them? Read the lesson first →
+            New to them? Read the lesson first
           </Link>
         </Step>
         <div className="grid sm:grid-cols-2 gap-3">

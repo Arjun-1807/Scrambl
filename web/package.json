@@ -11,8 +11,8 @@
     "test:course": "esbuild scripts/test-course.tsx --bundle --platform=node --format=esm --jsx=automatic --external:cubing --log-level=warning --outfile=node_modules/.cache/test-course.mjs && node node_modules/.cache/test-course.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
     "cubing": "^0.66.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

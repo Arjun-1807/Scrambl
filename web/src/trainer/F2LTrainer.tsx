@@ -123,7 +123,7 @@ export default function F2LTrainer() {
           <h1 className="text-2xl font-bold">Advanced F2L</h1>
           <div className="text-sm text-muted">Random F2L situations with the cross solved. Find the most efficient way to solve the pair, then compare with optimal solutions in your move set.{" "}
             <Link to="/learn/f2l" className="text-accent whitespace-nowrap">
-              New to F2L? Read the lesson →
+              New to F2L? Read the lesson
             </Link>
           </div>
         </div>

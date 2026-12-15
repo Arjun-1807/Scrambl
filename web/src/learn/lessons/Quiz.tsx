@@ -70,7 +70,7 @@ export default function Quiz({ title, intro, make, extra }: { title: string; int
                 {picked === q.answer ? "✓ Right!" : `✗ It's ${q.answer}.`} {q.explain && <span className="text-muted">{q.explain}</span>}
               </div>
               <button className="btn btn-primary self-start" onClick={next}>
-                Next →
+                Next
               </button>
             </div>
           )}

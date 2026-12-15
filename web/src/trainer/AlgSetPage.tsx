@@ -80,7 +80,7 @@ export default function AlgSetPage() {
               <>
                 {" "}
                 <Link to={lesson} className="text-accent whitespace-nowrap">
-                  New to these? Read the lesson →
+                  New to these? Read the lesson
                 </Link>
               </>
             )}

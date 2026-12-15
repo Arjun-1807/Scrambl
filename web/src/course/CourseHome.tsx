@@ -92,7 +92,7 @@ export default function CourseHome() {
 
 function Welcome({ onBeginning }: { onBeginning: () => void }) {
   return (
-    <section className="card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-center">
+    <section className="card p-6 md:p-8">
       <div className="flex-1">
         <h2 className="text-[26px] leading-tight">Learn to solve, one short lesson at a time</h2>
         <p className="text-muted mt-2 max-w-md">From your first turn to full CFOP. Each lesson takes a few minutes: watch it, answer a question, try it on your cube. Practise a little every day to build a streak.</p>
@@ -105,21 +105,7 @@ function Welcome({ onBeginning }: { onBeginning: () => void }) {
           </button>
         </div>
       </div>
-      <MiniPath />
     </section>
-  );
-}
-
-/** Decoration for the welcome card: a few lesson nodes. */
-function MiniPath() {
-  return (
-    <div className="hidden md:flex flex-col items-center gap-2 pr-4" aria-hidden>
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} className={`w-11 h-11 rounded-full grid place-items-center ${i < 2 ? "bg-accent text-on-accent" : i === 2 ? "border-2 border-accent bg-panel" : "bg-panel2"}`} style={{ marginLeft: [0, 40, 10, -30][i] }}>
-          {i < 2 && <Check />}
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -138,7 +124,6 @@ function Practice() {
         <Link key={x.to} to={x.to} className="flex items-center gap-2 py-1.5 text-[13.5px] text-muted hover:text-text group">
           <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
           <span className="flex-1">{x.n ? <><span className="text-text font-medium num">Review {x.n}</span> {x.label}</> : x.label}</span>
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
         </Link>
       ))}
     </div>

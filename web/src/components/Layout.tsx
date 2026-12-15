@@ -60,14 +60,15 @@ export default function Layout() {
           to={n.to}
           end={n.end}
           className={({ isActive }) =>
-            `flex items-center gap-2.5 h-8 px-2.5 rounded-md text-[13.5px] font-medium transition-colors ${
-              isActive ? "bg-panel2 text-text" : "text-muted hover:text-text hover:bg-panel2/60"
+            `flex items-center gap-2.5 h-9 pl-1.5 pr-2.5 rounded-lg text-[14px] transition-colors ${
+              isActive ? "text-text font-semibold" : "text-muted font-medium hover:text-text"
             }`
           }
         >
           {({ isActive }) => (
             <>
-              <n.icon size={16} className={isActive ? "text-text" : ""} />
+              <span className={`sticker transition-transform duration-200 ${isActive ? "scale-100" : "scale-0"}`} />
+              <n.icon size={16} className={isActive ? "text-text" : "opacity-80"} />
               <span>{n.label}</span>
             </>
           )}
@@ -112,6 +113,7 @@ export default function Layout() {
               {({ isActive }) => (
                 <>
                   <n.icon size={20} className={isActive ? "text-text" : ""} />
+                  <span className={`sticker absolute top-1.5 transition-transform ${isActive ? "scale-100" : "scale-0"}`} />
                   <span>{n.short ?? n.label}</span>
                 </>
               )}
