@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { shuffle } from "../learn/lessons/Quiz";
 import type { Opt, Step } from "./types";
 import Visual from "./Visual";
+import { IconChevronLeft } from "../components/Icons";
 
 export interface RunResult {
   correct: number; // first-try correct answers
@@ -26,23 +27,27 @@ export default function StepRunner({ steps, mode, onFinish, onExit }: { steps: S
   const initial = useMemo<Item[]>(() => steps.map((s) => ({ step: s, order: s.t === "choice" ? shuffle(s.opts.map((_, i) => i)) : [], retry: false })), [steps]);
   const [queue, setQueue] = useState(initial);
   const [i, setI] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
+  // the answer picked at each position of the queue, so going back shows it (and can't be re-scored)
+  const [picks, setPicks] = useState<Record<number, number>>({});
   const [score, setScore] = useState<RunResult>({ correct: 0, asked: 0, mistakes: 0 });
 
   const item = queue[i];
   const step = item?.step;
+  const picked = picks[i] ?? null;
   const answered = picked != null;
   const right = answered && picked === 0; // option 0 is the correct one
 
   const next = () => {
     if (i + 1 >= queue.length) return onFinish(score);
     setI(i + 1);
-    setPicked(null);
+  };
+  const back = () => {
+    if (i > 0) setI(i - 1);
   };
 
   const choose = (opt: number) => {
     if (answered || step?.t !== "choice") return;
-    setPicked(opt);
+    setPicks((p) => ({ ...p, [i]: opt }));
     const ok = opt === 0;
     if (!item.retry) setScore((s) => ({ ...s, asked: s.asked + 1, correct: s.correct + (ok ? 1 : 0), mistakes: s.mistakes + (ok ? 0 : 1) }));
     else if (!ok) setScore((s) => ({ ...s, mistakes: s.mistakes + 1 }));
@@ -59,6 +64,7 @@ export default function StepRunner({ steps, mode, onFinish, onExit }: { steps: S
         e.preventDefault();
         next();
       } else if (e.key === "Escape") onExit();
+      if (e.key === "ArrowLeft" || e.key === "Backspace") back();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -149,6 +155,11 @@ export default function StepRunner({ steps, mode, onFinish, onExit }: { steps: S
       {/* bottom: feedback + action */}
       <div className={`border-t transition-colors ${!answered ? "border-line" : right ? "border-good/40 bg-good/[.07]" : "border-bad/40 bg-bad/[.07]"}`}>
         <div className="max-w-xl mx-auto px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex items-center gap-4 min-h-20">
+          {i > 0 && (
+            <button className="btn !h-10 !pl-2 !pr-3 shrink-0 self-center" onClick={back} title="Previous step (←)">
+              <IconChevronLeft size={16} /> Back
+            </button>
+          )}
           {step.t === "choice" ? (
             answered ? (
               <>

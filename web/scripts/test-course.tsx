@@ -4,6 +4,7 @@ import { UNITS, LESSONS, LEVELS } from "../src/course/content";
 import type { Step } from "../src/course/types";
 import { streakOf, addDays, type Activity } from "../src/lib/activity";
 import { edgePattern } from "../src/learn/lessons/analysis";
+import { applyAlg, isSolved, solved } from "../src/cube/cube";
 
 let fails = 0;
 const check = (ok: boolean, msg: string) => {
@@ -23,11 +24,14 @@ function checkSteps(where: string, steps: Step[]) {
     const keys = s.opts.map(key);
     check(keys.length >= 2, `${at}: fewer than 2 options`);
     check(new Set(keys).size === keys.length, `${at}: duplicate options ${JSON.stringify(keys)}`);
-    // "Which move is this?" must show the move that is the answer
-    if (s.visual?.kind === "move" && typeof s.q === "string" && s.q.startsWith("Which")) {
+    // "Which move is this?" must show the move that is the answer ("Which moves undo …?" shows the move to undo)
+    if (s.visual?.kind === "move" && typeof s.q === "string" && /^Which (move|algorithm|is)\b.* this\?$/.test(s.q)) {
       const ans = String(s.opts[0]).split(" ")[0];
       const shown = s.visual.alg.trim();
       check(shown === String(s.opts[0]) || shown === ans, `${at}: shows "${shown}" but answer is "${s.opts[0]}"`);
+    }
+    if (s.visual?.kind === "move" && typeof s.q === "string" && /undo/.test(s.q)) {
+      check(isSolved(applyAlg(solved(), `${s.visual.alg} ${s.opts[0]}`)), `${at}: "${s.opts[0]}" doesn't undo "${s.visual.alg}"`);
     }
     // shape questions must show that shape
     if (s.visual?.kind === "ll" && s.q === "What shape is on top?") {

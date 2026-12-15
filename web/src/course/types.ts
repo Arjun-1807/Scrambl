@@ -10,6 +10,9 @@ export type Visual =
   | { kind: "f2l"; alg: string } // 2D front-right slot, 3D on request
   | { kind: "pieces"; which: "centres" | "edges" | "corners" }
   | { kind: "cross" } // the white cross seen from above
+  | { kind: "iso"; setup?: string; show?: string[] } // still 3D picture after `setup`; `show` = slots to keep in colour (UF, UFR, centres, cross, …)
+  | { kind: "opposites" } // the three pairs of opposite colours
+  | { kind: "faces" } // unfolded cube with the face letters
   | { kind: "node"; node: ReactNode };
 
 /** An answer: text, or a picture with an optional caption. In authored steps the FIRST option is correct. */
