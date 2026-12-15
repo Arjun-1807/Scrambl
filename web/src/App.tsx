@@ -43,7 +43,7 @@ export default function App() {
     const apply = () => {
       const t = resolveTheme(settings.theme);
       document.documentElement.dataset.theme = t;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f6f6f7" : "#0c0c0e");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#ece8e1" : "#0c0c0e");
     };
     apply();
     try {

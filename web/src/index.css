@@ -35,16 +35,16 @@
   color-scheme: dark;
 }
 
-/* Light: white surfaces on a faint grey ground, hairline borders, soft one-pixel shadows. */
+/* Light: warm stone and paper tones instead of pure white, so it's easy on the eyes; warm greys for text and lines. */
 [data-theme="light"] {
-  --t-bg: #f6f6f7; --t-panel: #ffffff; --t-panel2: #f0f0f2; --t-line: #e4e4e7; --t-line-strong: #d1d1d6;
-  --t-text: #18181b; --t-muted: #67676f; --t-faint: #a1a1a8;
-  --t-accent: #0969da; --t-on-accent: #ffffff;
-  --t-good: #1a7f37; --t-bad: #cf222e; --t-warn: #9a6700;
-  --t-invert: #18181b; --t-on-invert: #ffffff;
-  --t-card-shadow: 0 1px 2px rgb(0 0 0 / .04);
-  --t-pop-shadow: 0 8px 30px rgb(0 0 0 / .12);
-  --t-sticker-off: #cfcfd4;
+  --t-bg: #ece8e1; --t-panel: #f7f4ee; --t-panel2: #e6e1d8; --t-line: #dcd6cb; --t-line-strong: #c9c2b5;
+  --t-text: #24211c; --t-muted: #6e675d; --t-faint: #a59e92;
+  --t-accent: #2563c9; --t-on-accent: #ffffff;
+  --t-good: #2f7d3b; --t-bad: #c43c2f; --t-warn: #9a6200;
+  --t-invert: #2a2620; --t-on-invert: #f7f4ee;
+  --t-card-shadow: 0 1px 2px rgb(60 45 20 / .06);
+  --t-pop-shadow: 0 8px 30px rgb(60 45 20 / .14);
+  --t-sticker-off: #d3cdc2;
   color-scheme: light;
 }
 
