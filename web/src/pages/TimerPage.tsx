@@ -11,7 +11,7 @@ import ScramblePreview from "../components/ScramblePreview";
 import SolveModal from "../components/SolveModal";
 import SessionManager from "../components/SessionManager";
 import AverageModal from "../components/AverageModal";
-import { IconChevronLeft, IconChevronRight, IconCopy, IconEdit, IconRefresh, IconSettings, IconTrash } from "../components/Icons";
+import { IconChevronLeft, IconChevronUp, IconChevronRight, IconCopy, IconEdit, IconRefresh, IconSettings, IconTrash } from "../components/Icons";
 import type { Solve } from "../lib/api";
 import { isTouchDevice, useGestures, type SwipeDir } from "../lib/gestures";
 
@@ -276,13 +276,13 @@ export default function TimerPage() {
 
       {/* main */}
       <section ref={touchRef} className="flex-1 min-w-0 min-h-0 flex flex-col lg:order-2 select-none relative max-lg:touch-none">
-        <div className={`flex flex-wrap items-center gap-2 px-4 py-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
-          <EventSelect value={event} onChange={(v) => session && updateSession(session.id, { puzzle: v })} className="!w-auto font-medium" />
-          <div className="seg ml-auto [&>button]:!px-2">
-            <button title="Previous scramble" disabled={history.length === 0 || histIdx === 0} onClick={prevScramble}>
+        <div className={`flex items-center gap-2 px-4 py-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
+          <EventSelect value={event} onChange={(v) => session && updateSession(session.id, { puzzle: v })} className="!w-auto min-w-0 max-w-[60%] font-medium" />
+          <div className="seg ml-auto shrink-0 [&>button]:!px-2">
+            <button className="max-sm:!hidden" title="Previous scramble" disabled={history.length === 0 || histIdx === 0} onClick={prevScramble}>
               <IconChevronLeft size={16} />
             </button>
-            <button title="Next scramble" onClick={nextScramble}>
+            <button className="max-sm:!hidden" title="Next scramble" onClick={nextScramble}>
               <IconChevronRight size={16} />
             </button>
             <button title="New scramble (Alt+N)" onClick={() => newScramble()}>
@@ -314,7 +314,7 @@ export default function TimerPage() {
         )}
         <div
           className={`px-6 pt-4 text-center font-mono leading-relaxed transition-opacity whitespace-pre-line max-w-4xl mx-auto [word-spacing:.3em] text-text/90 ${focus ? "opacity-0" : ""} ${loadingScr && !shownScramble ? "text-muted" : ""}`}
-          style={{ fontSize: `clamp(14px, 2.4vw, ${settings.scrambleFontSize}px)` }}
+          style={{ fontSize: `clamp(15px, max(2.4vw, 4.2vw - 4px), ${settings.scrambleFontSize}px)` }}
         >
           {editScr ? (
             <CustomScramble
@@ -351,12 +351,12 @@ export default function TimerPage() {
             <div className="flex flex-col items-center">
               {/* while solving (or inspecting) the side panels are hidden but still take space, so the digits
                   are drawn in a full-screen layer to sit in the true centre; afterwards they return here */}
-              <div className={`timer-digits transition-colors ${phaseColor} ${focus && settings.focusMode ? "invisible" : ""}`} style={{ fontSize: `clamp(64px, 14vw, ${settings.timerFontSize}px)`, lineHeight: 1 }}>
+              <div className={`timer-digits transition-colors ${phaseColor} ${focus && settings.focusMode ? "invisible" : ""}`} style={{ fontSize: `clamp(64px, max(14vw, 28vw - 8px), ${settings.timerFontSize}px)`, lineHeight: 1 }}>
                 <Digits text={display} />
               </div>
               {focus && settings.focusMode && (
                 <div className="fixed inset-0 z-40 grid place-items-center pointer-events-none">
-                  <div className={`timer-digits transition-colors ${phaseColor}`} style={{ fontSize: `clamp(64px, 14vw, ${settings.timerFontSize}px)`, lineHeight: 1 }}>
+                  <div className={`timer-digits transition-colors ${phaseColor}`} style={{ fontSize: `clamp(64px, max(14vw, 28vw - 8px), ${settings.timerFontSize}px)`, lineHeight: 1 }}>
                     <Digits text={display} />
                   </div>
                 </div>
@@ -401,9 +401,9 @@ export default function TimerPage() {
         </div>
 
         <div className={`flex items-end justify-between px-4 py-3 gap-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
-          <div className="flex flex-wrap gap-2 text-xs">
+          <div className="flex flex-wrap gap-2 text-xs min-w-0">
             <button className="chip lg:hidden" onClick={() => setSheetOpen(true)}>
-              ▴ Times · {solves.length}
+              <IconChevronUp size={13} /> Times {solves.length}
             </button>
             <button className={`chip ${settings.inspection ? "chip-on" : ""}`} onClick={() => setSettings({ inspection: !settings.inspection })}>
               Inspection
@@ -413,7 +413,7 @@ export default function TimerPage() {
             </button>
           </div>
           {settings.showScrambleImage && shownScramble && (
-            <div className="p-2 w-[min(240px,40vw)] shrink-0 opacity-90">
+            <div className="p-1 sm:p-2 w-[min(240px,32vw)] shrink-0 opacity-90">
               <ScramblePreview event={event} scramble={EVENT_MAP[event]?.group === "Relays" ? "" : shownScramble} size={20} />
             </div>
           )}

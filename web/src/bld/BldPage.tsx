@@ -18,7 +18,7 @@ export default function BldPage() {
     <div className="p-4 md:p-6 max-w-7xl mx-auto flex flex-col gap-5">
       <div>
         <h1 className="text-2xl font-bold">Blindfolded</h1>
-        <div className="flex flex-wrap gap-1 mt-3 border-b border-line">
+        <div className="no-scrollbar flex gap-1 mt-3 border-b border-line overflow-x-auto whitespace-nowrap max-md:-mx-4 max-md:px-4 [&>*]:shrink-0">
           {TABS.map((t) => (
             <NavLink
               key={t.to}

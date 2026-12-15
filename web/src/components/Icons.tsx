@@ -24,6 +24,7 @@ export const IconTrash = make(["M3 6h18", "M8 6V4h8v2", "M19 6l-1 14H6L5 6"]);
 export const IconRefresh = make(["M21 12a9 9 0 1 1-3-6.7L21 8", "M21 3v5h-5"]);
 export const IconChevronLeft = make(["M15 18l-6-6 6-6"]);
 export const IconChevronRight = make(["M9 18l6-6-6-6"]);
+export const IconChevronUp = make(["M18 15l-6-6-6 6"]);
 export const IconX = make(["M18 6L6 18", "M6 6l12 12"]);
 export const IconCopy = make(["M9 9h11v11H9z", "M5 15H4V4h11v1"]);
 export const IconEdit = make(["M12 20h9", "M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"]);

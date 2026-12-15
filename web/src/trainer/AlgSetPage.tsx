@@ -102,13 +102,13 @@ export default function AlgSetPage() {
         <b>1.</b> Tap a case to select it (open <b>details</b> to see the algorithm play in 3D). <b>2.</b> Press <b>Train</b>: you get a scramble that leads to one of your selected cases. Solve it with the algorithm. <b>3.</b> Mark it <b>learning</b> → <b>learned</b> as it sticks. Stuck mid-solve? Press <b>Hint</b> (or →). Learn 2–3 new cases at a time, not more.
       </PageTip>
 
-      <div className="card p-4 flex flex-wrap items-center gap-3 sticky top-0 md:top-2 z-10">
-        <div className="flex gap-4 text-sm">
+      <div className="card p-3 sm:p-4 flex flex-wrap items-center gap-3 sticky top-0 md:top-2 z-10">
+        <div className="flex max-sm:basis-full sm:flex-1 gap-x-4 gap-y-1 text-sm whitespace-nowrap">
           <span><span className="inline-block w-2 h-2 rounded-full bg-good mr-1.5" />{counts.learned} learned</span>
           <span><span className="inline-block w-2 h-2 rounded-full bg-warn mr-1.5" />{counts.learning} learning</span>
           <span><span className="inline-block w-2 h-2 rounded-full bg-line mr-1.5" />{counts.unknown} new</span>
+          <span className="text-muted ml-auto">{selectedIds.length} selected</span>
         </div>
-        <div className="text-sm text-muted ml-auto">{selectedIds.length} selected</div>
         <div className="flex gap-2">
           <button className="btn btn-primary" disabled={!selectedIds.length} onClick={() => setSession("train")} title="Solve the case from a real scramble">
             <IconPlay size={14} /> Train

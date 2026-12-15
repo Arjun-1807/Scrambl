@@ -40,7 +40,7 @@ function Hub() {
     <div className="p-4 md:px-10 md:py-8 max-w-6xl mx-auto flex flex-col gap-6">
       <div>
         <h1 className="text-[28px] leading-tight">Learn</h1>
-        <div className="flex flex-wrap items-center gap-1 mt-4 border-b border-line">
+        <div className="no-scrollbar flex items-center gap-1 mt-4 border-b border-line overflow-x-auto whitespace-nowrap max-md:-mx-4 max-md:px-4 [&>*]:shrink-0">
           <NavLink to="/learn" end className={tab}>
             Course
           </NavLink>

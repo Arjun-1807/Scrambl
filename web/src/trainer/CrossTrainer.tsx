@@ -184,8 +184,8 @@ export default function CrossTrainer() {
       <PageTip id="cross" title="How the cross trainer works">
         Every scramble has a best cross of exactly the length you choose. Scramble your cube, use the <b>planning timer</b> to work out the whole cross in your head, then do it without pausing. Afterwards you can compare with the shortest solutions. Start with 4–5 moves and go up.
       </PageTip>
-      <div className="flex items-center gap-3">
-        <Link to="/trainer" className="btn btn-ghost btn-sm">
+      <div className="flex items-center gap-3 max-sm:flex-col max-sm:items-start max-sm:gap-2">
+        <Link to="/trainer" className="btn btn-ghost btn-sm max-sm:-ml-2">
           <IconChevronLeft size={16} />
         </Link>
         <div>

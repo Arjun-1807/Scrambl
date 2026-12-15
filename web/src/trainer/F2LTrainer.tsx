@@ -115,8 +115,8 @@ export default function F2LTrainer() {
       <PageTip id="f2l-solver" title="How the F2L trainer works">
         It sets up an F2L situation (the cross and other slots done) for the slot you choose. Solve that pair your way, then reveal the shortest solutions to see if there's a better one. The defaults are a good start; change the options later.
       </PageTip>
-      <div className="flex items-center gap-3">
-        <Link to="/trainer" className="btn btn-ghost btn-sm">
+      <div className="flex items-center gap-3 max-sm:flex-col max-sm:items-start max-sm:gap-2">
+        <Link to="/trainer" className="btn btn-ghost btn-sm max-sm:-ml-2">
           <IconChevronLeft size={16} />
         </Link>
         <div>

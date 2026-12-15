@@ -51,6 +51,8 @@ export default function Layout() {
   const focus = useUI((s) => s.focus);
   const toast = useUI((s) => s.toast);
   const loc = useLocation();
+  // lessons, tests and the level check take the whole phone screen (they have their own close button)
+  const immersive = /^\/learn\/(lesson|test|start)(\/|$)/.test(loc.pathname);
 
   const nav = (
     <nav className="flex flex-col gap-px">
@@ -100,7 +102,7 @@ export default function Layout() {
 
       {/* phones: tab bar along the bottom, within thumb reach */}
       <nav
-        className={`md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-line bg-bg/95 backdrop-blur pb-[env(safe-area-inset-bottom)] transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}
+        className={`md:hidden ${immersive ? "!hidden" : ""} fixed bottom-0 inset-x-0 z-30 border-t border-line bg-bg/95 backdrop-blur pb-[env(safe-area-inset-bottom)] transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}
       >
         <div className="grid grid-cols-6 h-14">
           {NAV.map((n) => (
@@ -108,12 +110,12 @@ export default function Layout() {
               key={n.to}
               to={n.to}
               end={n.end}
-              className={({ isActive }) => `relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${isActive ? "text-text" : "text-muted"}`}
+              className={({ isActive }) => `relative flex flex-col items-center justify-center gap-0.5 text-[10.5px] ${isActive ? "text-text font-semibold" : "text-muted font-medium"}`}
             >
               {({ isActive }) => (
                 <>
                   <n.icon size={20} className={isActive ? "text-text" : ""} />
-                  <span className={`sticker absolute top-1.5 transition-transform ${isActive ? "scale-100" : "scale-0"}`} />
+                  <span className={`absolute top-0 h-[3px] w-5 rounded-b-[3px] bg-accent transition-transform duration-200 origin-top ${isActive ? "scale-y-100" : "scale-y-0"}`} />
                   <span>{n.short ?? n.label}</span>
                 </>
               )}
@@ -125,7 +127,7 @@ export default function Layout() {
       {toast && (
         <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 text-sm shadow-xl fade-in bg-text text-bg rounded-md font-medium">{toast}</div>
       )}
-      <main key={loc.pathname.split("/")[1]} className={`flex-1 min-w-0 h-full overflow-auto overscroll-contain md:pb-0 ${focus ? "" : "pb-[calc(3.5rem+env(safe-area-inset-bottom))]"} pt-[env(safe-area-inset-top)] md:pt-0`}>
+      <main key={loc.pathname.split("/")[1]} className={`flex-1 min-w-0 h-full overflow-auto overscroll-contain md:pb-0 ${focus || immersive ? "" : "pb-[calc(3.5rem+env(safe-area-inset-bottom))]"} pt-[env(safe-area-inset-top)] md:pt-0`}>
         <Suspense fallback={<Loader className="h-full" />}>
           <Outlet />
         </Suspense>
