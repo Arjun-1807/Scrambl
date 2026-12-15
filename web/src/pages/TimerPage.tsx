@@ -348,9 +348,18 @@ export default function TimerPage() {
             </div>
           ) : (
             <div className="flex flex-col items-center">
-              <div className={`timer-digits transition-colors ${phaseColor}`} style={{ fontSize: `clamp(64px, 14vw, ${settings.timerFontSize}px)`, lineHeight: 1 }}>
+              {/* while solving (or inspecting) the side panels are hidden but still take space, so the digits
+                  are drawn in a full-screen layer to sit in the true centre; afterwards they return here */}
+              <div className={`timer-digits transition-colors ${phaseColor} ${focus && settings.focusMode ? "invisible" : ""}`} style={{ fontSize: `clamp(64px, 14vw, ${settings.timerFontSize}px)`, lineHeight: 1 }}>
                 {display}
               </div>
+              {focus && settings.focusMode && (
+                <div className="fixed inset-0 z-40 grid place-items-center pointer-events-none">
+                  <div className={`timer-digits transition-colors ${phaseColor}`} style={{ fontSize: `clamp(64px, 14vw, ${settings.timerFontSize}px)`, lineHeight: 1 }}>
+                    {display}
+                  </div>
+                </div>
+              )}
               {!focus && lastShown && timer.phase !== "holding" && timer.phase !== "ready" && (
                 <div className="flex gap-1 mt-4 fade-in">
                   {[

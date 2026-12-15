@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --disable-warning=ExperimentalWarning scripts/verify.ts",
+    "test": "node --disable-warning=ExperimentalWarning scripts/verify.ts && node --disable-warning=ExperimentalWarning scripts/test-lessons.ts",
     "gen": "node scripts/gen-all.ts"
   },
   "dependencies": {

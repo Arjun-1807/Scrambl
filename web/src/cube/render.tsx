@@ -70,18 +70,21 @@ export const LLView = memo(function LLView({
   colors,
   mode = "full",
   arrows,
+  mask,
 }: {
   state: State;
   size?: number;
   colors?: string[];
   mode?: "full" | "oll";
   arrows?: [number, number][]; // pairs of U-face indices 0..8 for PLL arrows
+  mask?: boolean[]; // facelet positions to show; the rest are grey
 }) {
   const pal = palette(colors);
   const u = 10; // sticker unit, total grid = 3 stickers + 2 side strips (0.38 each)
   const side = 0.38 * u;
   const g = 0.9;
   const fill = (i: number) => {
+    if (mask && !mask[i]) return GRAY;
     const c = colorOf(state[i]);
     if (mode === "oll") return c === 0 ? pal[0] : GRAY;
     return pal[c];

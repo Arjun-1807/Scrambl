@@ -6,7 +6,8 @@ import { solver } from "../lib/solverClient";
 import { scrambleForCubie } from "../cube/solver333.ts";
 import { CROSS_COLORS, standardFromRotated, viewAfterRotation, SLOT_ROT } from "../cube/orient.ts";
 import { applyAlg, solved, type Cubie } from "../cube/cube.ts";
-import { CubeNet } from "../cube/render";
+import { CubeNet, LLView } from "../cube/render";
+import CubePlayer from "../learn/CubePlayer";
 import { useKVValue, useSettings } from "../lib/store";
 import { fmt } from "../lib/time";
 import { IconChevronLeft, IconRefresh } from "../components/Icons";
@@ -29,6 +30,30 @@ interface Problem {
 
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
+// the cross seen from above once the cube is turned over: centre, the four edges and their side stickers
+const CROSS_MASK = Array.from({ length: 54 }, (_, i) => [1, 3, 4, 5, 7, 10, 19, 37, 46].includes(i));
+
+/** After the solutions are shown: the chosen solution played from the scramble, then the cube turns over to show the finished cross. */
+function SolvedCross({ problem, rot, solution, colorName, planned, nonce }: { problem: Problem; rot: string; solution: string; colorName: string; planned: number | null; nonce: number }) {
+  const [settings] = useSettings();
+  const end = applyAlg(solved(), `${problem.scramble} ${rot} ${solution} z2`);
+  const moves = solution.trim().split(/\s+/).filter(Boolean).length;
+  return (
+    <div className="card p-4 flex flex-col sm:flex-row items-center gap-5 fade-in">
+      <CubePlayer setup={`${problem.scramble} ${rot}`} alg={`${solution} z2`} nonce={nonce} size={200} tempo={1.2} />
+      <div className="flex flex-col items-center sm:items-start gap-3">
+        <div className="text-lg font-semibold text-good">
+          ✓ {colorName} cross solved in {moves} move{moves === 1 ? "" : "s"}
+        </div>
+        <LLView state={end} size={120} mask={CROSS_MASK} colors={settings.cubeColors} />
+        <div className="text-sm text-muted text-center sm:text-left max-w-72">
+          {planned != null ? `Planned in ${fmt(planned, 2)}. ` : ""}Every edge sits next to its matching centre. The cube turns over at the end so you can see it. Tap another solution to watch that one.
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function CrossTrainer() {
   const [opts, setOpts] = useKVValue<Opts>("crossTrainer", DEFAULT);
   const o = { ...DEFAULT, ...opts };
@@ -42,6 +67,9 @@ export default function CrossTrainer() {
   const [t0, setT0] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [history, setHistory] = useState<{ n: number; time: number }[]>([]);
+  const [chosen, setChosen] = useState(0);
+  const [replay, setReplay] = useState(0);
+  const [planned, setPlanned] = useState<number | null>(null);
   const raf = useRef(0);
 
   useEffect(() => {
@@ -53,6 +81,8 @@ export default function CrossTrainer() {
     setRevealed(false);
     setSolutions([]);
     setXcross(null);
+    setChosen(0);
+    setPlanned(null);
     setT0(null);
     setElapsed(0);
     const color = pick(o.colors.length ? o.colors : [0]);
@@ -86,6 +116,7 @@ export default function CrossTrainer() {
       const t = performance.now() - t0;
       setElapsed(t);
       setHistory((h) => [...h, { n: problem.n, time: t }]);
+      setPlanned(t);
     }
     setT0(null);
     setRevealed(true);
@@ -158,7 +189,11 @@ export default function CrossTrainer() {
         </Link>
         <div>
           <h1 className="text-2xl font-bold">Cross trainer</h1>
-          <div className="text-sm text-muted">Every scramble has an optimal cross of exactly the length you pick. Plan it in inspection, then compare with all optimal solutions.</div>
+          <div className="text-sm text-muted">Every scramble has an optimal cross of exactly the length you pick. Plan it in inspection, then compare with all optimal solutions.{" "}
+            <Link to="/learn/f2l" className="text-accent whitespace-nowrap">
+              New to this? Read the lesson →
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -224,6 +259,10 @@ export default function CrossTrainer() {
         ) : null}
       </div>
 
+      {revealed && trained && trained.list.length > 0 && (
+        <SolvedCross problem={problem!} rot={trained.rot} solution={trained.list[Math.min(chosen, trained.list.length - 1)]} colorName={colorName(problem!.color) ?? ""} planned={planned} nonce={replay} />
+      )}
+
       {revealed && (
         <div className="grid md:grid-cols-[1fr_280px] gap-5 fade-in">
           <div className="card p-4">
@@ -233,10 +272,19 @@ export default function CrossTrainer() {
             {!trained && <div className="text-muted text-sm animate-pulse">Solving…</div>}
             <div className="flex flex-col gap-1">
               {trained?.list.map((s, i) => (
-                <div key={i} className="font-mono text-sm py-1 border-b border-line/40">
+                <button
+                  key={i}
+                  className={`font-mono text-sm py-1 px-1.5 -mx-1.5 text-left rounded border-b border-line/40 hover:bg-panel2 ${i === chosen ? "bg-accent/10 text-text" : ""}`}
+                  onClick={() => {
+                    setChosen(i);
+                    setReplay((n) => n + 1);
+                  }}
+                  title="Watch this solution"
+                >
                   {trained.rot && <span className="text-accent">{trained.rot} </span>}
                   {s}
-                </div>
+                  {i === chosen && <span className="text-xs text-muted font-sans ml-2">▶ shown above</span>}
+                </button>
               ))}
             </div>
             {xcross && (

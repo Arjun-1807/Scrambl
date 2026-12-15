@@ -52,7 +52,12 @@ export default function TrainerHub() {
 
       <section>
         <div className="label mb-1">1 · Start here</div>
-        <div className="text-sm text-muted mb-3">Once you can solve the cube: two small sets of algorithms that replace the slow last steps of the beginner method.</div>
+        <div className="text-sm text-muted mb-3">
+          Once you can solve the cube: two small sets of algorithms that replace the slow last steps of the beginner method.{" "}
+          <Link to="/learn/last-layer" className="text-accent whitespace-nowrap">
+            New to them? Read the lesson first →
+          </Link>
+        </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {setCard("pll", "2-look PLL", "Move the last-layer pieces into place in two short steps.", "2-look PLL", 11)}
           {setCard("oll", "2-look OLL", "Make the whole top one colour in two short steps.", "2-look OLL", 26)}
@@ -64,7 +69,16 @@ export default function TrainerHub() {
 
       <section>
         <div className="label mb-1">2 · Next</div>
-        <div className="text-sm text-muted mb-3">Full CFOP: solve the last layer in one look each and the first two layers in pairs.</div>
+        <div className="text-sm text-muted mb-3">
+          Full CFOP: solve the last layer in one look each and the first two layers in pairs. Lessons:{" "}
+          <Link to="/learn/f2l" className="text-accent whitespace-nowrap">
+            Cross &amp; F2L
+          </Link>
+          {" · "}
+          <Link to="/learn/oll-pll" className="text-accent whitespace-nowrap">
+            Full OLL &amp; PLL
+          </Link>
+        </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {setCard("pll", "PLL (full)", "All 21 ways to finish the cube once the top is one colour.", undefined, 11)}
           {setCard("oll", "OLL (full)", "All 57 ways to make the top one colour in one go.", undefined, 26)}

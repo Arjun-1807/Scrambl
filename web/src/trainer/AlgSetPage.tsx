@@ -35,6 +35,8 @@ export default function AlgSetPage() {
   const presetName = params.get("preset");
   const preset = set?.presets?.find((p) => p.name === presetName);
   const [moreOpen, setMoreOpen] = useState(false);
+  // the Learn lesson that teaches this set (2-look presets have their own)
+  const lesson = preset ? "/learn/last-layer" : ({ oll: "/learn/oll-pll", pll: "/learn/oll-pll", f2l: "/learn/f2l" } as Record<string, string>)[setId];
   // opening a preset with nothing selected selects it, so Train works straight away
   useEffect(() => {
     if (preset && selection.length === 0) setSelection(preset.ids);
@@ -72,7 +74,17 @@ export default function AlgSetPage() {
         </Link>
         <div>
           <h1 className="text-2xl font-bold">{preset ? preset.name : set.name}</h1>
-          <div className="text-sm text-muted">{preset ? `${preset.ids.length} beginner-friendly cases from ${set.name}` : set.description}</div>
+          <div className="text-sm text-muted">
+            {preset ? `${preset.ids.length} beginner-friendly cases from ${set.name}` : set.description}
+            {lesson && (
+              <>
+                {" "}
+                <Link to={lesson} className="text-accent whitespace-nowrap">
+                  New to these? Read the lesson →
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </div>
       {set.note && <div className="text-sm bg-warn/10 border border-warn/30 rounded-xl px-4 py-2.5 text-warn">{set.note}</div>}
