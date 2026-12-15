@@ -40,7 +40,7 @@ function Alg({ alg, name, tip }: { alg: string; name: string; tip?: string }) {
           {open ? "Hide" : "▶ Show me"}
         </button>
       </div>
-      {tip && <div className="text-xs text-muted">💡 {tip}</div>}
+      {tip && <div className="text-xs text-muted">{tip}</div>}
       {open && (
         <div className="fade-in">
           <FingertrickPanel alg={alg} />

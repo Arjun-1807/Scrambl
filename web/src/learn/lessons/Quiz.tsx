@@ -40,12 +40,12 @@ export default function Quiz({ title, intro, make, extra }: { title: string; int
   return (
     <div className="rounded-xl border border-line bg-panel2/40 p-4 flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="font-semibold text-text">🎯 {title}</div>
+        <div className="font-semibold text-text">{title}</div>
         {extra}
         <div className="ml-auto text-xs text-muted">
           {score.total > 0 && (
             <>
-              {score.right}/{score.total} right{score.streak >= 3 && <span className="text-good"> · {score.streak} in a row 🔥</span>}
+              {score.right}/{score.total} right{score.streak >= 3 && <span className="text-good"> · {score.streak} in a row</span>}
             </>
           )}
         </div>

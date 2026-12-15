@@ -86,7 +86,8 @@ export interface Settings {
   timerUpdate: "full" | "seconds" | "hidden";
   decimals: 2 | 3;
   entryMode: "timer" | "typing";
-  accent: string;
+  accent: string; // legacy, themes set the accent now
+  theme: ThemeId;
   showScrambleImage: boolean;
   scrambleFontSize: number;
   timerFontSize: number;
@@ -100,6 +101,19 @@ export interface Settings {
   trainPick: "smart" | "realistic" | "uniform";
 }
 
+export type ThemeId = "dark" | "light" | "system";
+export const THEMES: { id: ThemeId; name: string }[] = [
+  { id: "dark", name: "Dark" },
+  { id: "light", name: "Light" },
+  { id: "system", name: "System" },
+];
+/** The theme actually drawn: "system" follows the device; anything unknown (older saved values) is dark. */
+export function resolveTheme(t: string | undefined): "dark" | "light" {
+  if (t === "light") return "light";
+  if (t === "system") return typeof matchMedia !== "undefined" && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return "dark";
+}
+
 export const DEFAULT_SETTINGS: Settings = {
   inspection: false,
   inspectionVoice: true,
@@ -108,6 +122,7 @@ export const DEFAULT_SETTINGS: Settings = {
   decimals: 2,
   entryMode: "timer",
   accent: "#8b5cf6",
+  theme: "dark",
   showScrambleImage: true,
   scrambleFontSize: 22,
   timerFontSize: 120,

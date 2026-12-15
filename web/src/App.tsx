@@ -1,6 +1,6 @@
 import { lazy, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useAuth, useData, useKV, useSettings } from "./lib/store";
+import { useAuth, useData, useKV, useSettings, resolveTheme } from "./lib/store";
 import Layout from "./components/Layout";
 import LoginPage from "./pages/LoginPage";
 import TimerPage from "./pages/TimerPage";
@@ -39,8 +39,19 @@ export default function App() {
   }, [user]);
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--accent", settings.accent);
-  }, [settings.accent]);
+    const apply = () => {
+      const t = resolveTheme(settings.theme);
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f6f6f7" : "#0c0c0e");
+    };
+    apply();
+    try {
+      localStorage.setItem("scrambl-theme", settings.theme); // read by index.html before React loads, so there is no flash
+    } catch {}
+    const mq = matchMedia("(prefers-color-scheme: light)");
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [settings.theme]);
 
   if (!ready) return <Loading />;
   if (!user) return <LoginPage />;

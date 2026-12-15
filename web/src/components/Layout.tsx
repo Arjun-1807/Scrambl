@@ -13,6 +13,24 @@ const NAV: { to: string; label: string; short?: string; icon: typeof IconTimer; 
   { to: "/settings", label: "Settings", icon: IconSettings },
 ];
 
+/** Wordmark: a cube face (one sticker lit in the accent) and the name. */
+export function Wordmark({ size = 17 }: { size?: number }) {
+  const cells = [0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => ({ x: 3 + c * 6, y: 3 + r * 6, on: r === 0 && c === 0 })));
+  return (
+    <div className="flex items-center gap-2 select-none">
+      <svg width={size + 5} height={size + 5} viewBox="0 0 22 22" aria-hidden>
+        <rect width="22" height="22" rx="6" fill="var(--color-text)" />
+        {cells.map((c, i) => (
+          <rect key={i} x={c.x} y={c.y} width="4.4" height="4.4" rx="1.1" fill={c.on ? "var(--color-accent)" : "var(--color-bg)"} />
+        ))}
+      </svg>
+      <span className="font-semibold tracking-[-0.02em]" style={{ fontSize: size }}>
+        Scrambl
+      </span>
+    </div>
+  );
+}
+
 export default function Layout() {
   const { user, logout } = useAuth();
   const focus = useUI((s) => s.focus);
@@ -20,22 +38,22 @@ export default function Layout() {
   const loc = useLocation();
 
   const nav = (
-    <nav className="flex flex-col gap-1">
+    <nav className="flex flex-col gap-px">
       {NAV.map((n) => (
         <NavLink
           key={n.to}
           to={n.to}
           end={n.end}
           className={({ isActive }) =>
-            `flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-colors ${
-              isActive ? "bg-accent/15 text-white" : "text-muted hover:text-text hover:bg-panel2"
+            `flex items-center gap-2.5 h-8 px-2.5 rounded-md text-[13.5px] font-medium transition-colors ${
+              isActive ? "bg-panel2 text-text" : "text-muted hover:text-text hover:bg-panel2/60"
             }`
           }
         >
           {({ isActive }) => (
             <>
-              <n.icon className={isActive ? "text-accent" : ""} />
-              <span className="font-medium">{n.label}</span>
+              <n.icon size={16} className={isActive ? "text-text" : ""} />
+              <span>{n.label}</span>
             </>
           )}
         </NavLink>
@@ -46,20 +64,17 @@ export default function Layout() {
   return (
     <div className="h-full flex">
       <aside
-        className={`hidden md:flex flex-col w-56 shrink-0 border-r border-line bg-panel/60 p-3 transition-opacity duration-200 ${
+        className={`hidden md:flex flex-col w-52 shrink-0 border-r border-line bg-panel px-3 py-3 transition-opacity duration-200 ${
           focus ? "opacity-0 pointer-events-none" : ""
         }`}
       >
-        <div className="flex items-center gap-2 px-2 py-3 mb-3">
-          <img src="/favicon.svg" className="w-7 h-7" alt="" />
-          <span className="text-lg font-bold tracking-tight">Scrambl</span>
+        <div className="px-2.5 pt-1.5 pb-5">
+          <Wordmark />
         </div>
         {nav}
-        <div className="mt-auto flex items-center justify-between px-2 pt-3 border-t border-line">
-          <div className="text-sm truncate">
-            <div className="text-muted text-xs">Signed in as</div>
-            <div className="font-medium truncate">{user?.username}</div>
-          </div>
+        <div className="mt-auto flex items-center gap-2.5 px-2 pt-3 border-t border-line">
+          <div className="w-7 h-7 rounded-full bg-panel2 border border-line grid place-items-center text-xs font-semibold uppercase shrink-0">{user?.username?.[0]}</div>
+          <div className="text-[13px] font-medium truncate flex-1">{user?.username}</div>
           <button className="btn btn-ghost btn-sm" title="Log out" onClick={logout}>
             <IconLogout size={16} />
           </button>
@@ -76,17 +91,21 @@ export default function Layout() {
               key={n.to}
               to={n.to}
               end={n.end}
-              className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${isActive ? "text-accent" : "text-muted"}`}
+              className={({ isActive }) => `relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${isActive ? "text-text" : "text-muted"}`}
             >
-              <n.icon size={20} />
-              <span>{n.short ?? n.label}</span>
+              {({ isActive }) => (
+                <>
+                  <n.icon size={20} className={isActive ? "text-text" : ""} />
+                  <span>{n.short ?? n.label}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </div>
       </nav>
 
       {toast && (
-        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-5 left-1/2 -translate-x-1/2 z-[60] card px-4 py-2 text-sm shadow-xl fade-in">{toast}</div>
+        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 text-sm shadow-xl fade-in bg-text text-bg rounded-md font-medium">{toast}</div>
       )}
       <main key={loc.pathname.split("/")[1]} className={`flex-1 min-w-0 h-full overflow-auto overscroll-contain md:pb-0 ${focus ? "" : "pb-[calc(3.5rem+env(safe-area-inset-bottom))]"} pt-[env(safe-area-inset-top)] md:pt-0`}>
         <Suspense fallback={<div className="p-6 text-muted animate-pulse">Loading…</div>}>

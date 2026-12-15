@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { DEFAULT_SETTINGS, useAuth, useKV, useSettings } from "../lib/store";
+import { DEFAULT_SETTINGS, useAuth, useKV, useSettings, THEMES } from "../lib/store";
 import { api } from "../lib/api";
 import { useUI } from "../lib/ui";
 
@@ -19,11 +19,11 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
   return <div role="switch" aria-checked={on} className={`toggle ${on ? "on" : ""}`} onClick={() => onChange(!on)} />;
 }
 
-const ACCENTS = ["#8b5cf6", "#6366f1", "#3b82f6", "#06b6d4", "#10b981", "#22c55e", "#f59e0b", "#f97316", "#ef4444", "#ec4899"];
 const FACE_NAMES = ["Up", "Right", "Front", "Down", "Left", "Back"];
 
 export default function SettingsPage() {
   const [s, set] = useSettings();
+  const cur = THEMES.some((t) => t.id === s.theme) ? s.theme : "dark";
   const { user, logout } = useAuth();
   const toast = useUI((x) => x.showToast);
   const [oldPw, setOldPw] = useState("");
@@ -92,13 +92,31 @@ export default function SettingsPage() {
 
       <section className="card p-5">
         <div className="label mb-2">Appearance</div>
-        <Row title="Accent color">
-          <div className="flex gap-1.5 flex-wrap justify-end max-w-64">
-            {ACCENTS.map((c) => (
-              <button key={c} className={`w-6 h-6 rounded-full border-2 ${s.accent === c ? "border-white" : "border-transparent"}`} style={{ background: c }} onClick={() => set({ accent: c })} />
-            ))}
-          </div>
-        </Row>
+        <div className="grid grid-cols-3 gap-3 mb-5 mt-2 max-w-xl">
+          {/* older accounts may still have a removed theme saved: show it as Dark */}
+          {THEMES.map((t) => (
+            <button key={t.id} onClick={() => set({ theme: t.id })} className="group text-left flex flex-col gap-2">
+              <div className={`relative aspect-[16/10] rounded-lg overflow-hidden border transition-shadow ${cur === t.id ? "border-accent ring-2 ring-accent/25" : "border-line group-hover:border-muted"}`}>
+                {t.id === "system" ? (
+                  <>
+                    <MiniApp theme="dark" />
+                    <div className="absolute inset-0 [clip-path:polygon(100%_0,100%_100%,0_100%)]">
+                      <MiniApp theme="light" />
+                    </div>
+                  </>
+                ) : (
+                  <MiniApp theme={t.id} />
+                )}
+              </div>
+              <div className="flex items-center gap-2 text-[13px] font-medium">
+                <span className={`w-3.5 h-3.5 rounded-full border grid place-items-center ${cur === t.id ? "border-accent" : "border-line"}`}>
+                  {cur === t.id && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
+                </span>
+                {t.name}
+              </div>
+            </button>
+          ))}
+        </div>
         <Row title="Timer size" desc={`${s.timerFontSize}px`}>
           <input type="range" min={60} max={220} step={10} value={s.timerFontSize} onChange={(e) => set({ timerFontSize: Number(e.target.value) })} className="w-40" />
         </Row>
@@ -187,6 +205,27 @@ export default function SettingsPage() {
           </button>
         </Row>
       </section>
+    </div>
+  );
+}
+
+/** A tiny drawing of the app in one theme, for the theme picker. */
+function MiniApp({ theme }: { theme: "dark" | "light" }) {
+  return (
+    <div data-theme={theme} className="absolute inset-0 bg-bg flex">
+      <div className="w-[26%] bg-panel border-r border-line p-[6%] flex flex-col gap-[7%]">
+        <div className="h-[9%] w-[70%] rounded-sm bg-text/80" />
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className={`h-[7%] rounded-sm ${i === 0 ? "bg-panel2 w-full" : "bg-line w-[80%]"}`} />
+        ))}
+      </div>
+      <div className="flex-1 flex flex-col items-center justify-center gap-[6%]">
+        <div className="h-[5%] w-[60%] rounded-sm bg-line" />
+        <div className="font-semibold tracking-[-0.05em] text-text leading-none" style={{ fontSize: "clamp(14px, 3vw, 24px)" }}>
+          12<span className="opacity-50 text-[.62em]">.34</span>
+        </div>
+        <div className="h-[6%] w-[30%] rounded-sm bg-accent" />
+      </div>
     </div>
   );
 }

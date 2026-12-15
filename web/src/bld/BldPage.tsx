@@ -24,7 +24,7 @@ export default function BldPage() {
               key={t.to}
               to={t.to}
               end={t.end}
-              className={({ isActive }) => `px-3 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${isActive ? "border-accent text-white" : "border-transparent text-muted hover:text-text"}`}
+              className={({ isActive }) => `px-3 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${isActive ? "border-accent text-text" : "border-transparent text-muted hover:text-text"}`}
             >
               {t.label}
             </NavLink>

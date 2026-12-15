@@ -2,7 +2,8 @@ import { memo } from "react";
 import { colorOf, type State } from "./cube.ts";
 import { getSettings } from "../lib/store";
 
-export const GRAY = "#3a4152";
+// unused / hidden stickers: a theme colour (SVG fill accepts var())
+export const GRAY = "var(--t-sticker-off, #3a4152)";
 const STROKE = "#0b0d12";
 
 function palette(colors?: string[]) {

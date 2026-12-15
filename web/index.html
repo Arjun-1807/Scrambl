@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -12,6 +12,13 @@
     <meta name="apple-mobile-web-app-title" content="Scrambl" />
     <meta name="theme-color" content="#0b0d12" />
     <title>Scrambl</title>
+    <script>
+      try {
+        var t = localStorage.getItem("scrambl-theme");
+        if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

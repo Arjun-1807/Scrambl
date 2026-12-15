@@ -77,7 +77,7 @@ export default function StatsPage() {
     return out.sort((a, b) => b.date - a.date || b.i - a.i).slice(0, 15);
   }, [times, solves]);
 
-  const tick = { fill: "#8a93a6", fontSize: 11 };
+  const tick = { fill: "var(--color-muted)", fontSize: 11 };
 
   return (
     <div className="p-4 md:p-6 max-w-6xl mx-auto flex flex-col gap-5">
@@ -114,21 +114,21 @@ export default function StatsPage() {
         {chart.length > 1 ? (
           <ResponsiveContainer width="100%" height={280}>
             <LineChart data={chart} margin={{ left: -10, right: 10 }}>
-              <CartesianGrid stroke="#232836" vertical={false} />
-              <XAxis dataKey="i" tick={tick} stroke="#232836" />
-              <YAxis tick={tick} stroke="#232836" domain={["auto", "auto"]} tickFormatter={(v: number) => (v < 20 ? v.toFixed(1) : fmt(v * 1000, 0))} />
-              <Tooltip contentStyle={{ background: "#12151c", border: "1px solid #232836", borderRadius: 10 }} formatter={(v: number) => fmt(v * 1000, d)} labelFormatter={(l) => `Solve ${l}`} />
-              <Line type="monotone" dataKey="time" stroke="#4b5468" dot={false} strokeWidth={1} isAnimationActive={false} connectNulls />
+              <CartesianGrid stroke="var(--color-line)" vertical={false} />
+              <XAxis dataKey="i" tick={tick} stroke="var(--color-line)" />
+              <YAxis tick={tick} stroke="var(--color-line)" domain={["auto", "auto"]} tickFormatter={(v: number) => (v < 20 ? v.toFixed(1) : fmt(v * 1000, 0))} />
+              <Tooltip contentStyle={{ background: "var(--color-panel)", border: "1px solid var(--color-line)", borderRadius: "var(--t-r-md)", color: "var(--color-text)" }} formatter={(v: number) => fmt(v * 1000, d)} labelFormatter={(l) => `Solve ${l}`} />
+              <Line type="monotone" dataKey="time" stroke="var(--color-muted)" strokeOpacity={0.6} dot={false} strokeWidth={1} isAnimationActive={false} connectNulls />
               <Line type="monotone" dataKey="ao5" stroke="var(--color-accent)" dot={false} strokeWidth={2} isAnimationActive={false} />
-              <Line type="monotone" dataKey="ao12" stroke="#22c55e" dot={false} strokeWidth={2} isAnimationActive={false} />
-              <Line type="monotone" dataKey="ao100" stroke="#f59e0b" dot={false} strokeWidth={2} isAnimationActive={false} />
+              <Line type="monotone" dataKey="ao12" stroke="var(--color-good)" dot={false} strokeWidth={2} isAnimationActive={false} />
+              <Line type="monotone" dataKey="ao100" stroke="var(--color-warn)" dot={false} strokeWidth={2} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>
         ) : (
           <div className="text-muted text-sm py-10 text-center">Do a few solves to see your progress chart.</div>
         )}
         <div className="flex gap-4 text-xs text-muted mt-2">
-          <span><span className="inline-block w-3 h-0.5 bg-[#4b5468] align-middle mr-1" />single</span>
+          <span><span className="inline-block w-3 h-0.5 bg-muted/60 align-middle mr-1" />single</span>
           <span><span className="inline-block w-3 h-0.5 bg-accent align-middle mr-1" />ao5</span>
           <span><span className="inline-block w-3 h-0.5 bg-good align-middle mr-1" />ao12</span>
           <span><span className="inline-block w-3 h-0.5 bg-warn align-middle mr-1" />ao100</span>
@@ -166,10 +166,10 @@ export default function StatsPage() {
           {histogram.length ? (
             <ResponsiveContainer width="100%" height={230}>
               <BarChart data={histogram} margin={{ left: -20 }}>
-                <CartesianGrid stroke="#232836" vertical={false} />
-                <XAxis dataKey="bin" tick={tick} stroke="#232836" />
-                <YAxis tick={tick} stroke="#232836" allowDecimals={false} />
-                <Tooltip contentStyle={{ background: "#12151c", border: "1px solid #232836", borderRadius: 10 }} cursor={{ fill: "#ffffff08" }} />
+                <CartesianGrid stroke="var(--color-line)" vertical={false} />
+                <XAxis dataKey="bin" tick={tick} stroke="var(--color-line)" />
+                <YAxis tick={tick} stroke="var(--color-line)" allowDecimals={false} />
+                <Tooltip contentStyle={{ background: "var(--color-panel)", border: "1px solid var(--color-line)", borderRadius: "var(--t-r-md)", color: "var(--color-text)" }} cursor={{ fill: "color-mix(in srgb, var(--color-text) 6%, transparent)" }} />
                 <Bar dataKey="count" fill="var(--color-accent)" radius={[4, 4, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>

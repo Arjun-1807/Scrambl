@@ -60,7 +60,7 @@ export function AlgCard({ name, nick, alg, pic, hold, note }: { name: string; ni
           </div>
           <div className="font-mono text-accent break-words">{alg}</div>
           {hold && <div className="text-sm text-muted">{hold}</div>}
-          {note && <div className="text-xs text-muted">💡 {note}</div>}
+          {note && <div className="text-xs text-muted">{note}</div>}
         </div>
         <button className="btn btn-sm shrink-0" onClick={() => setOpen(!open)}>
           {open ? "Hide" : "▶ Show me"}

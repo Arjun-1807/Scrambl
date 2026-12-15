@@ -181,15 +181,15 @@ export default function TimerPage() {
       {sheetOpen && <div className="lg:hidden fixed inset-0 z-40 bg-black/50 fade-in" onClick={() => setSheetOpen(false)} />}
       {/* left panel: stats + solves. On phones it is a bottom sheet (swipe up on the timer, or the Times button). */}
       <section
-        className={`lg:w-80 shrink-0 lg:border-r border-line flex flex-col min-h-0 lg:order-1 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}
+        className={`lg:w-72 shrink-0 lg:border-r border-line flex flex-col min-h-0 lg:order-1 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}
           max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:h-[82dvh] max-lg:bg-panel max-lg:rounded-t-2xl max-lg:border-t max-lg:shadow-2xl max-lg:transition-transform max-lg:duration-300 max-lg:pb-[env(safe-area-inset-bottom)] ${sheetOpen ? "" : "max-lg:translate-y-full max-lg:pointer-events-none"}`}
       >
         <div ref={sheetHandle} className="lg:hidden flex flex-col items-center pt-2 pb-1 touch-none">
           <div className="w-10 h-1.5 rounded-full bg-line" />
           <div className="text-[11px] text-muted mt-1">swipe down to close</div>
         </div>
-        <div className="p-3 flex items-center gap-2 border-b border-line">
-          <select className="input !py-1.5 text-sm" value={currentId ?? ""} onChange={(e) => selectSession(Number(e.target.value))}>
+        <div className="px-4 pt-4 pb-3 flex items-center gap-2">
+          <select className="input !py-1.5 text-sm font-semibold" value={currentId ?? ""} onChange={(e) => selectSession(Number(e.target.value))}>
             {sessions.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -200,24 +200,24 @@ export default function TimerPage() {
             <IconSettings size={15} />
           </button>
         </div>
-        <div className="p-3 border-b border-line">
-          <table className="w-full text-sm tabular">
+        <div className="px-4 pb-4 border-b border-line">
+          <table className="w-full text-[15px] num">
             <thead>
-              <tr className="text-muted text-xs">
-                <th className="text-left font-medium pb-1"></th>
-                <th className="text-right font-medium pb-1">current</th>
-                <th className="text-right font-medium pb-1">best</th>
+              <tr className="label">
+                <th className="text-left font-semibold pb-1.5"></th>
+                <th className="text-right font-semibold pb-1.5">current</th>
+                <th className="text-right font-semibold pb-1.5">best</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="text-muted py-0.5">time</td>
+                <td className="text-muted py-1 font-sans text-sm">time</td>
                 <td className="text-right">{lastShown ? fmtSolve(lastShown, settings.decimals) : "-"}</td>
-                <td className="text-right">{fmt(stats.best, settings.decimals)}</td>
+                <td className="text-right text-good">{fmt(stats.best, settings.decimals)}</td>
               </tr>
               {stats.averages.map((a) => (
-                <tr key={a.n}>
-                  <td className="text-muted py-0.5">{a.label}</td>
+                <tr key={a.n} className="border-t border-line/50">
+                  <td className="text-muted py-1 font-sans text-sm">{a.label}</td>
                   <td
                     className="text-right cursor-pointer hover:text-accent"
                     onClick={() => !Number.isNaN(a.current) && setAvgModal({ start: solves.length - a.n, n: a.n })}
@@ -234,7 +234,7 @@ export default function TimerPage() {
               ))}
             </tbody>
           </table>
-          <div className="text-xs text-muted mt-2 flex justify-between">
+          <div className="text-xs text-muted mt-3 flex justify-between num">
             <span>
               solves {stats.solved}/{stats.count}
             </span>
@@ -242,13 +242,13 @@ export default function TimerPage() {
           </div>
         </div>
         <div className="flex-1 min-h-0 overflow-auto overscroll-contain">
-          <table className="w-full text-sm tabular">
-            <thead className="sticky top-0 bg-panel text-muted text-xs">
-              <tr>
-                <th className="text-left font-medium px-3 py-1.5">#</th>
-                <th className="text-right font-medium px-2">time</th>
-                <th className="text-right font-medium px-2">ao5</th>
-                <th className="text-right font-medium px-3">ao12</th>
+          <table className="w-full text-sm num">
+            <thead className="sticky top-0 bg-panel label">
+              <tr className="border-b border-line">
+                <th className="text-left font-semibold px-4 py-2">#</th>
+                <th className="text-right font-semibold px-2">time</th>
+                <th className="text-right font-semibold px-2">ao5</th>
+                <th className="text-right font-semibold px-4">ao12</th>
               </tr>
             </thead>
             <tbody>
@@ -257,12 +257,12 @@ export default function TimerPage() {
                 .reverse()
                 .map(({ s, i }) => (
                   <tr key={s.id} className={`hover:bg-panel2 cursor-pointer ${s.id === lastSolveId ? "" : ""}`} onClick={() => setModalSolve(s)}>
-                    <td className="px-3 py-1 text-muted">{i + 1}</td>
-                    <td className={`text-right px-2 ${s.penalty === -1 ? "text-bad" : ""}`}>{fmtSolve(s, settings.decimals)}</td>
+                    <td className="px-4 py-1.5 text-muted">{i + 1}</td>
+                    <td className={`text-right px-2 font-semibold ${s.penalty === -1 ? "text-bad" : ""}`}>{fmtSolve(s, settings.decimals)}</td>
                     <td className="text-right px-2 text-muted hover:text-accent" onClick={(e) => { if (!Number.isNaN(ao5[i])) { e.stopPropagation(); setAvgModal({ start: i - 4, n: 5 }); } }}>
                       {fmt(ao5[i], settings.decimals)}
                     </td>
-                    <td className="text-right px-3 text-muted hover:text-accent" onClick={(e) => { if (!Number.isNaN(ao12[i])) { e.stopPropagation(); setAvgModal({ start: i - 11, n: 12 }); } }}>
+                    <td className="text-right px-4 text-muted hover:text-accent" onClick={(e) => { if (!Number.isNaN(ao12[i])) { e.stopPropagation(); setAvgModal({ start: i - 11, n: 12 }); } }}>
                       {fmt(ao12[i], settings.decimals)}
                     </td>
                   </tr>
@@ -275,29 +275,29 @@ export default function TimerPage() {
 
       {/* main */}
       <section ref={touchRef} className="flex-1 min-w-0 min-h-0 flex flex-col lg:order-2 select-none relative max-lg:touch-none">
-        <div className={`flex flex-wrap items-center gap-2 p-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
-          <EventSelect value={event} onChange={(v) => session && updateSession(session.id, { puzzle: v })} className="!py-1.5 text-sm" />
-          <div className="flex items-center gap-1 ml-auto">
-            <button className="btn btn-ghost btn-sm" title="Previous scramble" disabled={history.length === 0 || histIdx === 0} onClick={prevScramble}>
+        <div className={`flex flex-wrap items-center gap-2 px-4 py-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
+          <EventSelect value={event} onChange={(v) => session && updateSession(session.id, { puzzle: v })} className="!w-auto font-medium" />
+          <div className="seg ml-auto [&>button]:!px-2">
+            <button title="Previous scramble" disabled={history.length === 0 || histIdx === 0} onClick={prevScramble}>
               <IconChevronLeft size={16} />
             </button>
-            <button className="btn btn-ghost btn-sm" title="Next scramble" onClick={nextScramble}>
+            <button title="Next scramble" onClick={nextScramble}>
               <IconChevronRight size={16} />
             </button>
-            <button className="btn btn-ghost btn-sm" title="New scramble (Alt+N)" onClick={() => newScramble()}>
+            <button title="New scramble (Alt+N)" onClick={() => newScramble()}>
               <IconRefresh size={15} />
             </button>
-            <button className="btn btn-ghost btn-sm" title="Copy scramble" onClick={() => { navigator.clipboard.writeText(shownScramble); toast("Scramble copied"); }}>
+            <button title="Copy scramble" onClick={() => { navigator.clipboard.writeText(shownScramble); toast("Scramble copied"); }}>
               <IconCopy size={15} />
             </button>
-            <button className="btn btn-ghost btn-sm" title="Enter your own scramble" onClick={() => setEditScr(true)}>
+            <button title="Enter your own scramble" onClick={() => setEditScr(true)}>
               <IconEdit size={15} />
             </button>
           </div>
         </div>
 
         {!focus && (
-          <div className="px-3 pb-3">
+          <div className="px-4 pb-3 max-w-3xl w-full mx-auto">
             <PageTip id="timer" title="Using the timer">
               {touch ? (
                 <>
@@ -312,7 +312,7 @@ export default function TimerPage() {
           </div>
         )}
         <div
-          className={`px-6 text-center font-mono leading-relaxed transition-opacity whitespace-pre-line ${focus ? "opacity-0" : ""} ${loadingScr && !shownScramble ? "animate-pulse text-muted" : ""}`}
+          className={`px-6 pt-4 text-center font-mono leading-relaxed transition-opacity whitespace-pre-line max-w-4xl mx-auto [word-spacing:.3em] text-text/90 ${focus ? "opacity-0" : ""} ${loadingScr && !shownScramble ? "animate-pulse text-muted" : ""}`}
           style={{ fontSize: `clamp(14px, 2.4vw, ${settings.scrambleFontSize}px)` }}
         >
           {editScr ? (
@@ -351,39 +351,42 @@ export default function TimerPage() {
               {/* while solving (or inspecting) the side panels are hidden but still take space, so the digits
                   are drawn in a full-screen layer to sit in the true centre; afterwards they return here */}
               <div className={`timer-digits transition-colors ${phaseColor} ${focus && settings.focusMode ? "invisible" : ""}`} style={{ fontSize: `clamp(64px, 14vw, ${settings.timerFontSize}px)`, lineHeight: 1 }}>
-                {display}
+                <Digits text={display} />
               </div>
               {focus && settings.focusMode && (
                 <div className="fixed inset-0 z-40 grid place-items-center pointer-events-none">
                   <div className={`timer-digits transition-colors ${phaseColor}`} style={{ fontSize: `clamp(64px, 14vw, ${settings.timerFontSize}px)`, lineHeight: 1 }}>
-                    {display}
+                    <Digits text={display} />
                   </div>
                 </div>
               )}
               {!focus && lastShown && timer.phase !== "holding" && timer.phase !== "ready" && (
-                <div className="flex gap-1 mt-4 fade-in">
+                <div className="seg mt-6 fade-in">
                   {[
                     [0, "OK"],
                     [2000, "+2"],
                     [-1, "DNF"],
                   ].map(([p, l]) => (
-                    <button key={l} className={`btn btn-sm ${lastShown.penalty === p ? "btn-primary" : "btn-ghost"}`} onClick={() => updateSolve(lastShown.id, { penalty: p as number })}>
+                    <button key={l} className={`!px-3 ${lastShown.penalty === p ? (p === -1 ? "on on-bad" : "on") : ""}`} onClick={() => updateSolve(lastShown.id, { penalty: p as number })}>
                       {l}
                     </button>
                   ))}
-                  <button className="btn btn-sm btn-ghost" title="Delete (Alt+Z)" onClick={() => deleteSolve(lastShown.id)}>
+                  <button className="hover:!text-bad" title="Delete (Alt+Z)" onClick={() => deleteSolve(lastShown.id)}>
                     <IconTrash size={14} />
                   </button>
                 </div>
               )}
               {!focus && (
-                <div className="flex gap-6 mt-5 text-muted tabular text-lg">
-                  <span>
-                    ao5 <span className="text-text">{fmt(ao5.at(-1), settings.decimals)}</span>
-                  </span>
-                  <span>
-                    ao12 <span className="text-text">{fmt(ao12.at(-1), settings.decimals)}</span>
-                  </span>
+                <div className="flex gap-12 mt-8">
+                  {[
+                    ["ao5", ao5.at(-1)],
+                    ["ao12", ao12.at(-1)],
+                  ].map(([l, v]) => (
+                    <div key={l as string} className="flex flex-col items-center">
+                      <span className="label">{l}</span>
+                      <span className="num text-[22px] font-semibold tracking-[-0.02em] mt-0.5">{fmt(v as number, settings.decimals)}</span>
+                    </div>
+                  ))}
                 </div>
               )}
               {!focus && solves.length === 0 && (
@@ -396,7 +399,7 @@ export default function TimerPage() {
           )}
         </div>
 
-        <div className={`flex items-end justify-between p-3 gap-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
+        <div className={`flex items-end justify-between px-4 py-3 gap-3 transition-opacity ${focus ? "opacity-0 pointer-events-none" : ""}`}>
           <div className="flex flex-wrap gap-2 text-xs">
             <button className="chip lg:hidden" onClick={() => setSheetOpen(true)}>
               ▴ Times · {solves.length}
@@ -409,7 +412,7 @@ export default function TimerPage() {
             </button>
           </div>
           {settings.showScrambleImage && shownScramble && (
-            <div className="card p-2 w-[min(260px,40vw)] shrink-0">
+            <div className="p-2 w-[min(240px,40vw)] shrink-0 opacity-90">
               <ScramblePreview event={event} scramble={EVENT_MAP[event]?.group === "Relays" ? "" : shownScramble} size={20} />
             </div>
           )}
@@ -420,6 +423,21 @@ export default function TimerPage() {
       <SessionManager open={manageOpen} onClose={() => setManageOpen(false)} />
       <AverageModal open={!!avgModal} start={avgModal?.start ?? 0} n={avgModal?.n ?? 5} solves={solves} onClose={() => setAvgModal(null)} />
     </div>
+  );
+}
+
+/** The time, with the hundredths set smaller and quieter (12.34 → 12 big, .34 small). Non-times are drawn as they are. */
+function Digits({ text }: { text: string }) {
+  const m = /^(\d[\d:]*)(\.\d+)(\+?)$/.exec(text);
+  if (!m) return <>{text}</>;
+  return (
+    <>
+      {m[1]}
+      <span className="frac">
+        {m[2]}
+        {m[3]}
+      </span>
+    </>
   );
 }
 

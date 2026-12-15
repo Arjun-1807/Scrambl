@@ -47,7 +47,7 @@ export default function LoginPage() {
                 onClick={() => setMode(m)}
                 disabled={m === "register" && registration === "closed"}
                 className={`flex-1 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                  mode === m ? "bg-panel2 text-white" : "text-muted"
+                  mode === m ? "bg-panel2 text-text" : "text-muted"
                 }`}
               >
                 {m === "login" ? "Sign in" : "Create account"}

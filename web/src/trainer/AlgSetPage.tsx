@@ -14,7 +14,7 @@ import { countMoves } from "../cube/cube.ts";
 import FingertrickPanel, { playerOpts } from "./FingertrickPanel";
 import { ergonomics } from "./fingertricks";
 
-const STATUS_COLOR: Record<Status, string> = { unknown: "bg-[#3a4152]", learning: "bg-warn", learned: "bg-good" };
+const STATUS_COLOR: Record<Status, string> = { unknown: "bg-line", learning: "bg-warn", learned: "bg-good" };
 
 export default function AlgSetPage() {
   const { setId = "" } = useParams();
@@ -106,7 +106,7 @@ export default function AlgSetPage() {
         <div className="flex gap-4 text-sm">
           <span><span className="inline-block w-2 h-2 rounded-full bg-good mr-1.5" />{counts.learned} learned</span>
           <span><span className="inline-block w-2 h-2 rounded-full bg-warn mr-1.5" />{counts.learning} learning</span>
-          <span><span className="inline-block w-2 h-2 rounded-full bg-[#3a4152] mr-1.5" />{counts.unknown} new</span>
+          <span><span className="inline-block w-2 h-2 rounded-full bg-line mr-1.5" />{counts.unknown} new</span>
         </div>
         <div className="text-sm text-muted ml-auto">{selectedIds.length} selected</div>
         <div className="flex gap-2">
@@ -122,7 +122,7 @@ export default function AlgSetPage() {
         </div>
       </div>
 
-      {selectedIds.length === 0 && <div className="text-sm text-accent">👆 Tap the cases you want to practise{set.presets?.length ? ", or pick a ready-made group," : ""} then press Train.</div>}
+      {selectedIds.length === 0 && <div className="text-sm text-accent">Tap the cases you want to practise{set.presets?.length ? ", or pick a ready-made group," : ""} then press Train.</div>}
       <div className="flex flex-wrap gap-2 items-center">
         {set.presets?.map((p) => (
           <button key={p.name} className="chip" onClick={() => setSelection(p.ids)}>
@@ -201,7 +201,7 @@ export default function AlgSetPage() {
               return (
                 <div
                   key={c.id}
-                  className={`card p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-colors relative ${hidden.has(c.id) ? "opacity-40" : ""} ${on ? "!border-accent bg-accent/5" : "hover:border-[#39405a]"}`}
+                  className={`card p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-colors relative ${hidden.has(c.id) ? "opacity-40" : ""} ${on ? "!border-accent bg-accent/5" : "hover:border-muted"}`}
                   onClick={() => toggle(c.id)}
                 >
                   <span className={`absolute top-2 left-2 w-2 h-2 rounded-full ${STATUS_COLOR[st]}`} />
@@ -354,7 +354,7 @@ function CaseModal({
         <div className="flex-1 flex flex-col gap-2">
           <div className="label">Algorithms (click to make default)</div>
           {all.map((a, i) => (
-            <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer ${a === chosen ? "border-accent bg-accent/10" : "border-line hover:border-[#39405a]"}`} onClick={() => update({ alg: a })}>
+            <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer ${a === chosen ? "border-accent bg-accent/10" : "border-line hover:border-muted"}`} onClick={() => update({ alg: a })}>
               <span className="font-mono text-sm flex-1">{settings.showTriggers ? bracketTriggers(a) : a}</span>
               <span className="text-xs text-muted">{countMoves(a)}m</span>
               <ErgoBadge alg={a} />

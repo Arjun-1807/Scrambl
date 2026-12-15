@@ -10,6 +10,8 @@
     "gen": "node scripts/gen-all.ts"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "cubing": "^0.66.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
