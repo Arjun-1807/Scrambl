@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { useAuth } from "../lib/store";
 import { IconTimer, IconChart, IconTarget, IconBook, IconEyeOff, IconSettings, IconLogout } from "./Icons";
 import { useUI } from "../lib/ui";
+import { useActivity } from "../lib/activity";
+import { Flame } from "../course/widgets";
 
 const NAV: { to: string; label: string; short?: string; icon: typeof IconTimer; end?: boolean }[] = [
   { to: "/", label: "Timer", icon: IconTimer, end: true },
@@ -12,6 +14,18 @@ const NAV: { to: string; label: string; short?: string; icon: typeof IconTimer; 
   { to: "/bld", label: "Blindfolded", short: "BLD", icon: IconEyeOff },
   { to: "/settings", label: "Settings", icon: IconSettings },
 ];
+
+/** Days in a row, from lessons and practice. Links to the course. */
+function StreakBadge() {
+  const { streak } = useActivity();
+  if (!streak.count) return null;
+  return (
+    <NavLink to="/learn" title={streak.today ? `${streak.count}-day streak` : "Practise today to keep your streak"} className="flex items-center gap-1 text-[13px] font-semibold num px-1.5 h-7 rounded-md hover:bg-panel2">
+      <Flame on={streak.today} size={15} />
+      {streak.count}
+    </NavLink>
+  );
+}
 
 /** Wordmark: a cube face (one sticker lit in the accent) and the name. */
 export function Wordmark({ size = 17 }: { size?: number }) {
@@ -68,8 +82,9 @@ export default function Layout() {
           focus ? "opacity-0 pointer-events-none" : ""
         }`}
       >
-        <div className="px-2.5 pt-1.5 pb-5">
+        <div className="pl-2.5 pr-1 pt-1 pb-5 flex items-center justify-between">
           <Wordmark />
+          <StreakBadge />
         </div>
         {nav}
         <div className="mt-auto flex items-center gap-2.5 px-2 pt-3 border-t border-line">

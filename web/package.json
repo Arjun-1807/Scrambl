@@ -6,8 +6,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --disable-warning=ExperimentalWarning scripts/verify.ts && node --disable-warning=ExperimentalWarning scripts/test-lessons.ts",
-    "gen": "node scripts/gen-all.ts"
+    "test": "node --disable-warning=ExperimentalWarning scripts/verify.ts && node --disable-warning=ExperimentalWarning scripts/test-lessons.ts && npm run test:course --silent",
+    "gen": "node scripts/gen-all.ts",
+    "test:course": "esbuild scripts/test-course.tsx --bundle --platform=node --format=esm --jsx=automatic --external:cubing --log-level=warning --outfile=node_modules/.cache/test-course.mjs && node node_modules/.cache/test-course.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

@@ -74,6 +74,8 @@ h1 { letter-spacing: -0.03em; }
 :focus-visible { outline: 2px solid color-mix(in srgb, var(--color-accent) 70%, transparent); outline-offset: 2px; }
 
 /* ---------- components ---------- */
+/* in the components layer, so utility classes on an element can still override them */
+@layer components {
 .card { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 10px; box-shadow: var(--t-card-shadow); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
@@ -125,6 +127,7 @@ select.input { appearance: none; cursor: pointer; background-image: url("data:im
 .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: white; box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: transform .15s; }
 .toggle.on { background: var(--color-accent); }
 .toggle.on::after { transform: translateX(14px); }
+}
 twisty-player { width: 100%; height: 100%; }
 
 /* ---------- phones & touch ---------- */
@@ -143,3 +146,16 @@ button, a, .chip, .btn, [role=switch] { touch-action: manipulation; } /* no doub
   .sheet-up { animation: sheet-up .22s ease-out; }
 }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* ---------- course ---------- */
+.pop-in { animation: pop-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes pop-in { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.burst { animation: burst .7s cubic-bezier(.15, .8, .3, 1) both; }
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(.2) rotate(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(160deg); opacity: 0; }
+}
+.node-pulse { animation: node-pulse 2.2s ease-in-out infinite; }
+@keyframes node-pulse { 0%, 100% { box-shadow: 0 4px 0 var(--t-line-strong), 0 0 0 0 color-mix(in srgb, var(--color-accent) 35%, transparent); } 50% { box-shadow: 0 4px 0 var(--t-line-strong), 0 0 0 9px color-mix(in srgb, var(--color-accent) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .pop-in, .burst, .node-pulse { animation: none; } .burst { display: none; } }

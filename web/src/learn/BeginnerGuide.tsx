@@ -217,7 +217,7 @@ export default function BeginnerGuide() {
       </Step>
 
       <div className="card p-4 text-sm text-muted">
-        Solved it? Next: learn <Link className="text-accent" to="/trainer/fingertricks">fingertricks</Link> and then the <Link className="text-accent" to="/learn/last-layer">4-look last layer</Link>. See the <Link className="text-accent" to="/learn/path">learning path</Link>.
+        Solved it? Next: learn <Link className="text-accent" to="/trainer/fingertricks">fingertricks</Link> and then the <Link className="text-accent" to="/learn/last-layer">4-look last layer</Link>. Or follow the <Link className="text-accent" to="/learn">course</Link>.
       </div>
     </div>
   );

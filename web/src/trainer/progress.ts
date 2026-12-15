@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, type TrainerResult } from "../lib/api";
 import { useKVValue } from "../lib/store";
+import { recordActivity } from "../lib/activity";
 
 export type Status = "unknown" | "learning" | "learned";
 export interface CaseProgress {
@@ -45,6 +46,7 @@ export function useResults(setId: string) {
     return out;
   }, [results]);
   const add = async (case_id: string, time_ms: number, mode: string) => {
+    recordActivity("practice", 1);
     const r = await api.post<TrainerResult>("/trainer/results", { set_id: setId, case_id, time_ms, mode });
     setResults((x) => [...x, r]);
     return r;

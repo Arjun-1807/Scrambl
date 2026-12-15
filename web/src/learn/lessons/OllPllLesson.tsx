@@ -309,7 +309,7 @@ export default function OllPllLesson() {
           All 57, grouped by shape. Learn a group, then add the next.
         </TrainCTA>
         <p>
-          After that: look-ahead and efficient F2L make the biggest difference. See the <Link className="text-accent" to="/learn/path">learning path</Link>.
+          After that: look-ahead and efficient F2L make the biggest difference. Or follow the <Link className="text-accent" to="/learn">course</Link>.
         </p>
       </Section>
     </div>

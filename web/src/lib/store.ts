@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { recordActivity } from "./activity";
 import { api, type Session, type Solve, type User } from "./api";
 
 // ---------------- auth ----------------
@@ -219,6 +220,7 @@ export const useData = create<DataState>((set, get) => ({
       ...s,
     } as Solve;
     set({ solves: [...get().solves, optimistic] });
+    recordActivity("practice", 1); // a solve keeps the daily streak going
     try {
       const saved = await api.post<Solve>(`/sessions/${sessionId}/solves`, { ...s, created_at: optimistic.created_at });
       set({ solves: get().solves.map((x) => (x.id === optimistic.id ? saved : x)) });
